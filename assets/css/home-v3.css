@@ -1,0 +1,165 @@
+/* Golden Snitch Phase 24 — refined mobile hero type + restored homepage motion */
+
+/* Hero copy: slightly more compact while retaining clear mobile readability. */
+@media (max-width:640px){
+  html body #app section.sci .sci-copy p.sci-combined-copy{
+    font-size:clamp(15px,4vw,16.5px)!important;
+    line-height:1.82!important;
+    max-width:34em!important;
+    margin-top:15px!important;
+  }
+  html body #app section.sci .sci-copy .sci-headline-inline{
+    font-size:clamp(17.5px,4.5vw,19px)!important;
+    line-height:1.55!important;
+    margin-bottom:.95em!important;
+  }
+  html body #app section.sci .sci-copy .sci-description{
+    font-size:inherit!important;
+    line-height:inherit!important;
+  }
+  html body #app section.sci .sci-copy p.typed{
+    font-size:clamp(16px,4.2vw,17.5px)!important;
+    line-height:1.55!important;
+    margin-top:13px!important;
+  }
+}
+
+/* Quranic Arabic: Noto Naskh Arabic has reliable Arabic shaping and marks. */
+#app .ah-card .ah-arabic,
+#app .hx-reflect .ah-card .ah-arabic{
+  font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif!important;
+  font-weight:500!important;
+  direction:rtl!important;
+  unicode-bidi:isolate!important;
+  font-feature-settings:"kern","liga","calt"!important;
+  font-kerning:normal!important;
+  text-align:center!important;
+  line-height:2.15!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  letter-spacing:0!important;
+}
+@media(max-width:640px){
+  #app .ah-card .ah-arabic,
+  #app .hx-reflect .ah-card .ah-arabic{
+    font-size:clamp(22px,6.2vw,28px)!important;
+    line-height:2.12!important;
+    margin:15px auto!important;
+  }
+}
+
+/* Daily Inspiration: centered editorial quote card with a subtle magical frame. */
+#app .hx-spark .hx-spark-grid{align-items:stretch}
+#app .hx-spark .hx-quote{
+  min-height:100%;
+  min-height:clamp(260px,26vw,360px);
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(14px,2vw,22px)!important;
+  padding:clamp(28px,4.3vw,52px)!important;
+  text-align:center!important;
+  border:1px solid rgba(197,161,92,.42)!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(60% 55% at 50% 0%,rgba(245,219,156,.18),transparent 78%),
+    radial-gradient(55% 60% at 0% 100%,rgba(197,161,92,.13),transparent 75%),
+    radial-gradient(45% 55% at 100% 100%,rgba(177,151,250,.10),transparent 80%),
+    var(--hx-glass)!important;
+  box-shadow:0 22px 55px -34px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 42px rgba(197,161,92,.045)!important;
+  isolation:isolate;
+}
+#app .hx-spark .hx-quote::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(197,161,92,.18);
+  border-radius:19px;
+  pointer-events:none;
+  z-index:-1;
+}
+#app .hx-spark .hx-quote::after{
+  content:"✦";
+  position:absolute;
+  top:18px;
+  right:23px;
+  color:var(--hx-hi);
+  opacity:.7;
+  font-size:15px;
+  text-shadow:0 0 16px rgba(245,219,156,.5);
+  pointer-events:none;
+}
+#app .hx-spark .hx-qmark{
+  position:static!important;
+  display:block;
+  height:45px;
+  margin:0 0 -13px!important;
+  font:400 76px/.9 Georgia,serif!important;
+  color:var(--hx-hi)!important;
+  opacity:.48!important;
+  text-align:center!important;
+}
+#app .hx-spark .hx-qlab{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:8px 15px;
+  border:1px solid rgba(197,161,92,.38);
+  border-radius:999px;
+  background:rgba(197,161,92,.095);
+  color:var(--hx-hi)!important;
+  font-size:11px!important;
+  font-weight:700;
+  letter-spacing:.2em!important;
+  text-align:center;
+}
+#app .hx-spark .hx-qlab i{box-shadow:0 0 10px rgba(245,219,156,.65)}
+#app .hx-spark .hx-quote blockquote{width:100%;max-width:35em;text-align:center!important}
+#app .hx-spark .hx-quote blockquote p{
+  font-size:clamp(22px,2.45vw,31px)!important;
+  line-height:1.65!important;
+  font-style:normal!important;
+  font-weight:500;
+  text-align:center!important;
+  text-wrap:balance;
+  text-shadow:0 2px 22px rgba(0,0,0,.18);
+}
+#app .hx-spark .hx-quote blockquote[lang="bn"] p{
+  font-size:clamp(21px,2.25vw,29px)!important;
+  line-height:1.78!important;
+  font-family:"Noto Serif Bengali","Hind Siliguri",serif!important;
+  font-style:normal!important;
+}
+#app .hx-spark .hx-quote p.hx-by{
+  width:100%;
+  margin:0!important;
+  color:var(--hx-hi)!important;
+  font-size:14px!important;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-align:center!important;
+}
+#app .hx-spark .hx-quote .hx-tw{opacity:.55}
+#app .hx-spark .hx-head{text-align:center}
+#app .hx-spark .hx-head .hx-eye{justify-content:center}
+@media(max-width:700px){
+  #app .hx-spark .hx-quote{
+    min-height:270px;
+    padding:30px 22px!important;
+    gap:16px!important;
+    border-radius:22px!important;
+  }
+  #app .hx-spark .hx-quote::before{inset:8px;border-radius:15px}
+  #app .hx-spark .hx-quote::after{top:15px;right:17px}
+  #app .hx-spark .hx-qmark{height:38px;font-size:66px!important}
+  #app .hx-spark .hx-quote blockquote p{font-size:22px!important;line-height:1.68!important}
+  #app .hx-spark .hx-quote blockquote[lang="bn"] p{font-size:21px!important;line-height:1.75!important}
+}
+
+/* Mobile: keep the original ambient and homepage motion; only hide the flying Snitch. */
+@media(max-width:899px),(pointer:coarse){
+  #gsSnitch{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app .hx-spark .hx-quote *,#app .hx-spark .hx-quote::before,#app .hx-spark .hx-quote::after{animation:none!important;transition:none!important}
+}

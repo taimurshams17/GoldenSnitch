@@ -1,0 +1,104 @@
+/* Golden Snitch — Midnight Observatory background (dark-gold theme only)
+   Styles the markup that vibrant.js builds inside #clDecor.
+   - Scoped to html[data-theme="dark"]. Light/Purple already hide #clDecor, and every rule here is inert outside Dark.
+   - #clDecor keeps its existing contract: position:fixed; z-index:0; pointer-events:none; contain:strict (bundle-2.css).
+   - Fully static: no animations, no blur/filter, no images. Palette: #C5A15C / #F5DB9C / #E9DABC / #8A6D34 on #0B1019. */
+
+/* Inert by default so nothing can render unstyled in any other theme. */
+.cl-decor.gs-bg > :is(.gs-glow,.gs-stars,.gs-orb,.gs-const,.gs-eg,.gs-construct,.gs-spark){display:none}
+
+html[data-theme="dark"] #clDecor.gs-bg{
+  --gs-gold:197,161,92;      /* antique gold  #C5A15C */
+  --gs-champ:245,219,156;    /* champagne     #F5DB9C */
+  --gs-parch:233,218,188;    /* parchment     #E9DABC */
+  --gs-bronze:138,109,52;    /* muted bronze  #8A6D34 */
+  opacity:1;filter:none;
+}
+html[data-theme="dark"] #clDecor.gs-bg > :is(.gs-glow,.gs-stars){display:block;position:absolute;inset:0}
+html[data-theme="dark"] #clDecor.gs-bg > :is(.gs-orb,.gs-const,.gs-construct,.gs-spark){display:block;position:absolute;height:auto;overflow:visible}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg{display:block;position:absolute;width:var(--s);height:var(--s);color:rgb(var(--gs-gold));opacity:.5}
+html[data-theme="dark"] #clDecor.gs-bg .gs-eg svg{display:block;width:100%;height:100%}
+
+/* 1 — Ambient light: three soft, low-alpha pools placed on the edges (no big circles, no blur filter) */
+html[data-theme="dark"] #clDecor.gs-bg > .gs-glow{
+  background:
+    radial-gradient(44% 34% at 4% 0%,rgba(var(--gs-gold),.06),transparent 72%),
+    radial-gradient(26% 40% at 100% 46%,rgba(var(--gs-gold),.05),transparent 74%),
+    radial-gradient(40% 32% at 0% 100%,rgba(var(--gs-bronze),.10),transparent 74%);
+}
+
+/* 2 — A handful of stars: one irregular, non-repeating layer (11 points) */
+html[data-theme="dark"] #clDecor.gs-bg > .gs-stars{
+  background:
+    radial-gradient(1.4px 1.4px at 9% 31%,rgba(var(--gs-champ),.75),transparent 100%),
+    radial-gradient(1px 1px at 23% 8%,rgba(var(--gs-champ),.6),transparent 100%),
+    radial-gradient(1.2px 1.2px at 37% 83%,rgba(var(--gs-gold),.65),transparent 100%),
+    radial-gradient(1px 1px at 46% 21%,rgba(var(--gs-champ),.45),transparent 100%),
+    radial-gradient(1.6px 1.6px at 61% 6%,rgba(var(--gs-champ),.7),transparent 100%),
+    radial-gradient(1px 1px at 72% 91%,rgba(var(--gs-champ),.5),transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 57%,rgba(var(--gs-gold),.6),transparent 100%),
+    radial-gradient(1px 1px at 93% 76%,rgba(var(--gs-champ),.5),transparent 100%),
+    radial-gradient(1.3px 1.3px at 17% 58%,rgba(var(--gs-gold),.5),transparent 100%),
+    radial-gradient(1px 1px at 54% 47%,rgba(var(--gs-champ),.3),transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 96%,rgba(var(--gs-champ),.45),transparent 100%);
+  opacity:.8;
+}
+
+/* 3 — Two orbital compositions, bleeding off opposite corners (different construction, not mirrored) */
+html[data-theme="dark"] #clDecor.gs-bg > .gs-orb-a{width:560px;right:-215px;top:-205px;color:rgba(var(--gs-gold),.24)}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-orb-b{width:500px;left:-235px;bottom:-235px;color:rgba(var(--gs-gold),.19)}
+
+/* 4 — Constellation (top-left edge) */
+html[data-theme="dark"] #clDecor.gs-bg > .gs-const{width:150px;left:2.6%;top:15%;color:rgba(var(--gs-champ),.46)}
+
+/* 4b — Extra geometry: third orbit (bottom-right), a compass-and-square construction (right edge), three sparkles */
+html[data-theme="dark"] #clDecor.gs-bg > .gs-orb-c{width:380px;right:-185px;bottom:-185px;color:rgba(var(--gs-gold),.2)}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-construct{width:120px;right:-46px;top:44%;color:rgba(var(--gs-gold),.26)}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-spark{width:11px;height:11px;color:rgba(var(--gs-champ),.6)}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-spark-a{left:8.5%;top:57%}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-spark-b{right:14%;top:23%}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-spark-c{left:21%;bottom:13%}
+
+/* 5 — Eight engravings, 36–54px (≈50–60% of the previous 58–92px), parked on the outer margins */
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-atom{--s:44px;left:3.4%;top:42%}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-compass{--s:46px;left:5.4%;top:68%}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-pi{--s:34px;left:13%;bottom:5%;color:rgb(var(--gs-parch));opacity:.4}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-scope{--s:52px;right:3.2%;top:33%}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-book{--s:54px;right:4.8%;top:62%;color:rgb(var(--gs-parch));opacity:.42}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-flask{--s:38px;right:11.5%;bottom:5.5%}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-prism{--s:44px;left:2.8%;top:86%;color:rgb(var(--gs-parch));opacity:.4}
+html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-cap{--s:46px;right:3.6%;top:17%}
+
+/* Narrower desktops / tablets: keep only the four strongest pieces */
+@media (max-width:1100px){
+  html[data-theme="dark"] #clDecor.gs-bg > :is(.gs-eg-compass,.gs-eg-flask,.gs-eg-pi,.gs-eg-prism,.gs-construct,.gs-spark-c){display:none}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-const{left:1.6%;width:128px}
+}
+
+/* Mobile: own composition — 4 smaller engravings, alternating sides, ~40% cropped by the screen edge */
+@media (max-width:700px){
+  html[data-theme="dark"] #clDecor.gs-bg > :is(.gs-orb-b,.gs-const,.gs-construct,.gs-spark-b,.gs-spark-c,.gs-eg-compass,.gs-eg-flask,.gs-eg-pi,.gs-eg-cap){display:none}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-orb-a{width:330px;right:-195px;top:-175px;color:rgba(var(--gs-gold),.2)}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-orb-c{width:260px;right:-140px;bottom:-130px;color:rgba(var(--gs-gold),.18)}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-spark-a{left:auto;right:7%;top:36%}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-eg{opacity:.4}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-atom{--s:32px;left:-14px;top:24%}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-scope{--s:36px;right:-15px;top:44%}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-book{--s:36px;left:-15px;right:auto;top:62%}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-eg-prism{display:block;--s:34px;left:auto;right:-13px;top:80%}
+  html[data-theme="dark"] #clDecor.gs-bg > .gs-stars{opacity:.55}
+}
+
+/* Home page, below the hero: the old multicolour aurora (teal / violet / coral / blue) becomes gold-only,
+   so the sections sit on the same dark-gold atmosphere. Dark theme only. */
+html[data-theme="dark"] .hx-home::after{
+  background:
+    radial-gradient(34% 16% at 84% 14%,rgba(197,161,92,.07),transparent 72%),
+    radial-gradient(30% 16% at 8% 46%,rgba(138,109,52,.09),transparent 72%),
+    radial-gradient(34% 16% at 92% 78%,rgba(197,161,92,.06),transparent 72%);
+}
+
+/* Home env: replace the repeating 340px four-dot tile with nothing — the new star layer is irregular instead. */
+html[data-theme="dark"][data-gs-env="hall"] body::after{background-image:none}
+
+@media (prefers-reduced-motion:reduce){html[data-theme="dark"] #clDecor.gs-bg *{animation:none!important;transition:none!important}}

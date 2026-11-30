@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240">
+<defs><radialGradient id="gb" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#e8dcff"/><stop offset=".35" stop-color="#8f6fe0"/><stop offset=".8" stop-color="#2c1a6b"/><stop offset="1" stop-color="#150b3a"/></radialGradient>
+<linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5DB9C"/><stop offset=".5" stop-color="#C5A15C"/><stop offset="1" stop-color="#7a5e26"/></linearGradient>
+<radialGradient id="aw"><stop offset="0" stop-color="#b79bff" stop-opacity=".6"/><stop offset="1" stop-color="#b79bff" stop-opacity="0"/></radialGradient></defs>
+<style>.sy{fill:#F5DB9C;font-family:Georgia,serif;font-style:italic;animation:sy 4s ease-in-out infinite;opacity:.2}@keyframes sy{0%,100%{opacity:.2;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
+.pu{animation:pu 3s ease-in-out infinite alternate}@keyframes pu{to{opacity:.55}}
+.rg{transform-box:view-box;transform-origin:110px 100px;animation:rg 14s linear infinite}@keyframes rg{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<circle cx="110" cy="100" r="98" fill="url(#aw)" class="pu"/>
+<g class="rg"><ellipse cx="110" cy="100" rx="96" ry="30" fill="none" stroke="#C5A15C" stroke-width="1" stroke-dasharray="3 6" opacity=".6"/></g>
+<path d="M60 218c10-20 24-30 50-30s40 10 50 30z" fill="url(#br)" stroke="#7a5e26" stroke-width="2"/>
+<path d="M72 192c-14 4-22 14-24 28M148 192c14 4 22 14 24 28" fill="none" stroke="url(#br)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="110" cy="176" rx="40" ry="10" fill="url(#br)" stroke="#7a5e26" stroke-width="2"/>
+<circle cx="110" cy="100" r="68" fill="url(#gb)" stroke="#C5A15C" stroke-width="2.4"/>
+<text class="sy" x="92" y="92" font-size="24" style="animation-delay:0s">∑</text><text class="sy" x="124" y="76" font-size="22" style="animation-delay:0.6s">π</text><text class="sy" x="112" y="118" font-size="26" style="animation-delay:1.2s">∫</text><text class="sy" x="80" y="120" font-size="20" style="animation-delay:1.8s">√</text><text class="sy" x="128" y="112" font-size="16" style="animation-delay:2.4s">x²</text>
+<ellipse cx="86" cy="66" rx="22" ry="11" fill="#fff" opacity=".45" transform="rotate(-30 86 66)"/>
+<path d="M60 128q50 36 100 0" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+</svg>

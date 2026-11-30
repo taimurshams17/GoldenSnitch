@@ -19,8 +19,9 @@ var LOCK=/^(Physics|Chemistry|Higher Mathematics)$/;
 function theme(root){var els=(root||D).querySelectorAll('#nav a,#nav a *,.bottom-nav a,.bottom-nav a *,h1,h2,h3,h4,.pf-link,footer a');
  els.forEach(function(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType!==3)continue;var t=c.nodeValue.trim();
   if(!t||LOCK.test(t))continue;if(MAP[t]){c.nodeValue=c.nodeValue.replace(t,MAP[t]);n.setAttribute('data-gs-orig',t);if(!n.title)n.title=t}break}})}
-var q=0,mo=new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;theme()},120)});
-function boot(){theme();mo.observe(D.body,{childList:true,subtree:true})}
+var q=0,observers=[];
+function observeThemeRoot(root){if(!root)return;var mo=new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;theme(root)},120)});mo.observe(root,{childList:true,subtree:true});observers.push(mo)}
+function boot(){theme();observeThemeRoot(D.getElementById('app'));observeThemeRoot(D.getElementById('nav'));observeThemeRoot(D.querySelector('.bottom-nav'));observeThemeRoot(D.querySelector('footer'))}
 /* 3. Optional House Cup (never gates anything). Points = +1 per 10 XP earned locally in small awards (quiz/game/mission),
       house points are separate from XP, never negative, and cloud-sync jumps (>300 XP) are ignored to avoid duplicates. */
 var HOUSES={gryffindor:['Gryffindor','#7F0909','#D3A625'],slytherin:['Slytherin','#1A472A','#AAAAAA'],ravenclaw:['Ravenclaw','#0E1A40','#946B2D'],hufflepuff:['Hufflepuff','#ECB939','#1c1c1c']};

@@ -122,3 +122,20 @@ html.intro-leaving.intro-on header,html.intro-leaving.intro-on #app,html.intro-l
 #clIntro.rm *{animation:none!important}
 #clIntro.rm .emb,#clIntro.rm .ttl h1 span span,#clIntro.rm .tag,#clIntro.rm .sub,#clIntro.rm .gs-enter,#clIntro.rm .moon{opacity:1;transform:none}
 #clIntro.rm .ttl h1 span span{-webkit-text-fill-color:#F5DB9C;background:none}#clIntro.rm .orn{width:min(70vw,420px)}
+
+/* ===== v2 mobile polish (phones only) =====
+   - Smaller SKIP INTRO button (visual size only; the tap area stays comfortable via ::after)
+   - Removes the pieces that read as glitches on small screens: 2px shimmer lines in the lake,
+     ghost "floating candle" discs sitting on the towers, blurred reflection + cloud filters (jank on phones) */
+@media(max-width:640px){
+  #clIntro .gs-skip{top:max(10px,env(safe-area-inset-top));right:10px;min-height:30px;padding:0 11px;font-size:9.5px;letter-spacing:.12em;line-height:1;background:rgba(11,16,25,.55);border-color:rgba(197,161,92,.5)}
+  #clIntro .gs-skip::after{content:"";position:absolute;inset:-8px -6px}
+  #clIntro .shim,#clIntro .cands,#clIntro .bats{display:none!important}
+  #clIntro .casvg g[filter]{display:none}
+  #clIntro .clouds{display:none}
+  #clIntro .fogA,#clIntro .fogB{animation:none}
+  #clIntro{contain:strict}
+  #clIntro .ttl{padding:0 12px}
+  #clIntro .ttl h1{font-size:clamp(34px,10.2vw,52px);letter-spacing:.04em}
+  #clIntro .sub{font-size:10.5px;letter-spacing:.18em}
+}

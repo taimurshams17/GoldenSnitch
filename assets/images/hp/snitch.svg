@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150">
+<defs>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#F7EBC8"/><stop offset=".55" stop-color="#FFF8E1"/><stop offset="1" stop-color="#D9BF84"/></linearGradient>
+<radialGradient id="bg" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#FFF9DC"/><stop offset=".3" stop-color="#F2CF6B"/><stop offset=".72" stop-color="#C08B26"/><stop offset="1" stop-color="#7A5412"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.fl{transform-box:view-box;transform-origin:120px 82px;animation:fl .22s ease-in-out infinite alternate}
+.fr{transform-box:view-box;transform-origin:120px 82px;animation:fl .22s ease-in-out infinite alternate}
+@keyframes fl{from{transform:rotate(-9deg) scaleY(1)}to{transform:rotate(13deg) scaleY(.9)}}
+.tw{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.2}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<circle cx="130" cy="82" r="62" fill="url(#gl)"/>
+<g class="fl">
+<path d="M120 80 C98 54 58 40 6 50 C24 55 38 62 48 72 C32 72 18 78 8 92 C40 86 80 88 116 94 Z" fill="url(#wg)" stroke="#B8913F" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M118 82 C96 66 66 58 30 58" fill="none" stroke="#B8913F" stroke-width="1.1" opacity=".75"/>
+<path d="M116 86 C92 78 62 74 24 78" fill="none" stroke="#B8913F" stroke-width="1.1" opacity=".75"/>
+<path d="M114 90 C90 88 62 88 30 92" fill="none" stroke="#B8913F" stroke-width="1" opacity=".6"/>
+<path d="M120 80 C100 66 70 62 44 64 C60 56 90 58 120 72Z" fill="#fff" opacity=".35"/>
+</g>
+<g transform="translate(260 0) scale(-1 1)"><g class="fr">
+<path d="M120 80 C98 54 58 40 6 50 C24 55 38 62 48 72 C32 72 18 78 8 92 C40 86 80 88 116 94 Z" fill="url(#wg)" stroke="#B8913F" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M118 82 C96 66 66 58 30 58" fill="none" stroke="#B8913F" stroke-width="1.1" opacity=".75"/>
+<path d="M116 86 C92 78 62 74 24 78" fill="none" stroke="#B8913F" stroke-width="1.1" opacity=".75"/>
+<path d="M114 90 C90 88 62 88 30 92" fill="none" stroke="#B8913F" stroke-width="1" opacity=".6"/>
+<path d="M120 80 C100 66 70 62 44 64 C60 56 90 58 120 72Z" fill="#fff" opacity=".35"/>
+</g></g>
+<circle cx="130" cy="82" r="29" fill="url(#bg)" stroke="#8A6118" stroke-width="1.4"/>
+<path d="M104 82 Q130 70 156 82 M105 90 Q130 100 155 90 M130 53 Q118 82 130 111" fill="none" stroke="#7A5412" stroke-width="1" opacity=".55"/>
+<ellipse cx="120" cy="68" rx="9" ry="5" fill="#fff" opacity=".6" transform="rotate(-28 120 68)"/>
+<g fill="#FFF3C4"><path class="tw" d="M222 28l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/><path class="tw" style="animation-delay:.6s" d="M34 118l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z"/><circle class="tw" style="animation-delay:.3s" cx="244" cy="104" r="2"/></g>
+</svg>

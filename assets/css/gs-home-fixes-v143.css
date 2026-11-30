@@ -1,0 +1,144 @@
+/* Golden Snitch v143 — final home hero and intro reliability fixes.
+   Desktop-only scale refinement; mobile hero sizing remains unchanged. */
+
+/* Keep every page layer hidden for the complete intro, including its exit fade.
+   The intro overlay is the only visible direct child of body until intro-on is removed. */
+html.intro-on body > :not(#clIntro),
+html.intro-leaving.intro-on body > :not(#clIntro){
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html.intro-on body > #clIntro{visibility:visible!important;}
+
+/* The castle is preloaded from the document head. These declarations retain a
+   solid fallback while the image is being decoded on slower mobile networks. */
+html[data-theme] body #app section.sci{
+  background-color:#050912;
+  background-repeat:no-repeat;
+}
+
+@media (min-width:900px){
+  /* Brand and introductory copy: a modest reduction from the oversized v142 layout. */
+  html[data-theme] body #app section.sci .sci-copy h1.sci-site-title.sci-t.sci-t{
+    font-size:clamp(62px,6.1vw,88px)!important;
+    line-height:1.04!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy p.sci-site-tagline{
+    font-size:clamp(29px,2.62vw,39px)!important;
+    line-height:1.28!important;
+    margin-bottom:19px!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy p.sci-combined-copy{
+    font-size:clamp(18px,1.42vw,21px)!important;
+    line-height:1.78!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy p.typed{
+    font-size:clamp(21px,1.72vw,26px)!important;
+    line-height:1.42!important;
+  }
+
+  /* Both main actions are slightly shorter and less wide while staying prominent. */
+  html[data-theme] body #app section.sci .sci-copy .sci-cta{
+    gap:16px!important;
+    margin-top:27px!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy .sci-cta .sci-btn{
+    min-height:60px!important;
+    padding-left:38px!important;
+    padding-right:38px!important;
+    font-size:1.08rem!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy ul.sci-subj{
+    gap:12px!important;
+    margin-top:25px!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy ul.sci-subj li{
+    padding:10px 18px!important;
+    font-size:.86rem!important;
+  }
+}
+
+@media (min-width:900px) and (max-width:1100px){
+  html[data-theme] body #app section.sci .sci-copy h1.sci-site-title.sci-t.sci-t{
+    font-size:clamp(58px,5.9vw,68px)!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy p.sci-site-tagline{
+    font-size:clamp(27px,2.42vw,30px)!important;
+  }
+  html[data-theme] body #app section.sci .sci-copy .sci-cta .sci-btn{
+    min-height:56px!important;
+    padding-left:28px!important;
+    padding-right:28px!important;
+    font-size:1.02rem!important;
+  }
+}
+
+/* ===== v144 fixes ===== */
+/* 1) "Start here" cards: remove the straight connector line and the travelling glowing dot */
+.hx-steps::before,
+.hx-steps::after,
+.hx-steps.is-live::after{display:none!important;content:none!important;animation:none!important}
+
+/* 2) Flying Golden Snitch: much smaller (site-wide flyby + the castle-gate one) */
+#gsSnitch{width:36px!important;height:18px!important;filter:drop-shadow(0 0 5px rgba(245,219,156,.75))!important}
+.hp-snitch{width:clamp(28px,3.4vw,44px)!important;filter:drop-shadow(0 0 7px rgba(255,214,120,.6))!important}
+@media(max-width:900px){#gsSnitch{width:28px!important;height:14px!important}}
+
+/* 3) Hero background present from the first frame: a painted (almost invisible) copy of the
+   castle image lives inside the intro overlay, so the browser decodes and rasterises it
+   while the intro plays instead of after the page is revealed. */
+#clIntro::after{
+  content:"";position:absolute;left:0;top:0;width:100%;height:100%;
+  background:url(../images/hero-castle-night.webp) center/cover no-repeat;
+  opacity:.004;pointer-events:none;z-index:-1;
+}
+
+/* ===== v144: arcade game preview scene ===== */
+.hx-svg .hg-xp{transform-box:fill-box;transform-origin:0 50%;animation:hgXp 6s ease-in-out infinite}
+.hx-svg .hg-lit{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:hgLit 6s ease-in-out infinite backwards;animation-delay:var(--d,0s)}
+.hx-svg .hg-path{animation:hgDraw 6s ease-in-out infinite}
+.hx-svg .hg-star{transform-box:fill-box;transform-origin:50% 50%;animation:hgStar 6s ease infinite backwards;animation-delay:var(--d,0s)}
+.hx-svg .hg-ring{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:hgRing 3s ease-out infinite;animation-delay:var(--d,0s)}
+.hx-svg .hg-pad{transform-box:fill-box;transform-origin:50% 50%;animation:hgPad 3.2s ease-in-out infinite alternate}
+.hx-svg .hg-b{transform-box:fill-box;transform-origin:50% 50%;animation:hgBtn 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.hx-svg .hg-xp-t{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:hgRise 4.8s ease-out infinite;animation-delay:var(--d,0s)}
+.hx-svg .hg-sp{transform-box:fill-box;transform-origin:50% 50%;animation:hgTw 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.hx-svg .hg-combo{animation:hgCombo 1.6s ease-in-out infinite}
+@keyframes hgXp{0%{transform:scaleX(.06)}80%,92%{transform:scaleX(1)}100%{transform:scaleX(.06)}}
+@keyframes hgLit{0%{opacity:0;transform:scale(.8)}5%{opacity:1;transform:scale(1.07)}14%{opacity:.95;transform:scale(1)}24%,100%{opacity:0;transform:scale(.9)}}
+@keyframes hgDraw{0%{stroke-dashoffset:1;opacity:0}6%{opacity:.9}62%{stroke-dashoffset:0;opacity:.9}86%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hgStar{0%,6%{opacity:.18;transform:scale(.55) rotate(-20deg)}16%{opacity:1;transform:scale(1.35) rotate(8deg)}24%,88%{opacity:1;transform:scale(1) rotate(0)}96%,100%{opacity:.18;transform:scale(.55) rotate(-20deg)}}
+@keyframes hgRing{0%{opacity:.55;transform:scale(.55)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes hgPad{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
+@keyframes hgBtn{0%,70%,100%{transform:scale(1);opacity:.85}80%{transform:scale(1.5);opacity:1}}
+@keyframes hgRise{0%{opacity:0;transform:translateY(12px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.08)}60%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+@keyframes hgTw{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes hgCombo{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.hx-svg .hg-combo{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.hx-svg [class*="hg-"]{animation:none!important}.hx-svg .hg-ring{opacity:.25}}
+
+/* ===== v146: no extra layers behind sections - only the dark page, the gold glow and the line-art decor ===== */
+html[data-theme] .hx-home::before,
+html[data-theme] .hx-home::after,
+html[data-theme="dark"] .hx-home::after,
+html[data-theme] .hp-gate::before,
+html[data-theme] .hp-sky,
+html[data-theme] .ayat-hadith-section::before,
+html[data-theme] .motivation-section::before,
+html[data-theme] .footer-formula-motion::before,
+html[data-theme] .footer-formula-motion::after{
+  content:none!important;display:none!important;background:none!important;
+}
+html[data-theme] .footer-formula-motion,
+html[data-theme] .site-footer,
+html[data-theme] .hx-home,
+html[data-theme] .hp-gate,
+html[data-theme] .hp-classes,
+html[data-theme] .ayat-hadith-section,
+html[data-theme] .motivation-section{
+  background:none!important;background-image:none!important;
+}
+
+/* ===== v146: menu rows keep only their boxed icon (the extra left icon is removed) ===== */
+.menu-tile > svg.gs-ico,
+#clNavSearch svg.gs-ico{display:none!important}
