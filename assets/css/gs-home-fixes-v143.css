@@ -142,3 +142,10 @@ html[data-theme] .motivation-section{
 /* ===== v146: menu rows keep only their boxed icon (the extra left icon is removed) ===== */
 .menu-tile > svg.gs-ico,
 #clNavSearch svg.gs-ico{display:none!important}
+
+/* ===== v150: hero castle background present from the very first frame after the intro =====
+   ~2.6s into the intro the page layers are made paintable BEHIND the intro (which stays 99.5% opaque
+   so nothing is seen, but is no longer an opaque occluder), so the browser decodes + rasterises the
+   hero background while the intro plays. The intro only starts leaving once that has happened. */
+html.intro-on.intro-prepaint.intro-prepaint body > :not(#clIntro){visibility:visible!important;pointer-events:none!important}
+html.intro-on.intro-prepaint #clIntro:not(.cli-out){opacity:.995}

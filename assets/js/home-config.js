@@ -7,7 +7,8 @@ window.GS_HOME_CONFIG = {
     showcase: true,
     featureGrid: true,
     utilityLinks: true,
-    dailySpark: true
+    dailySpark: true,
+    hubShowcase: true
   },
   showcaseAutoplayMs: 6500
 };

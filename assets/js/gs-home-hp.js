@@ -10,8 +10,7 @@ function build(){
  +card('hp-c-chem','cauldron.svg','Potions Classroom','রসায়ন','বিক্রিয়া, মৌল আর দ্রবণ — ফুটন্ত কড়াইয়ের মতোই জীবন্ত।')
  +card('hp-c-math','crystal.svg','Arithmancy Chamber','উচ্চতর গণিত','ফাংশন, ক্যালকুলাস আর গ্রাফ — চলক বদলান, রেখা নাচবে।')
  +'</div></section>');
- var owl=el('<section class="hp-owl hp-rise" aria-label="Get started"><div class="hp-owl-card"><div class="hp-owl-copy"><span class="hp-eye">Owl post</span><h2>আপনার চিঠি এসে গেছে!</h2><p>আজই শুরু করুন — প্রথম সিমুলেশন চালান, একটা কুইজ দিন, আর দেখুন অগ্রগতি কীভাবে জমে ওঠে।</p><div class="hp-btns"><a class="hp-btn pri" href="#/lab">যাত্রা শুরু করুন →</a><a class="hp-btn" href="#/account/signup">অ্যাকাউন্ট খুলুন</a></div></div><div class="hp-owl-art"><img src="'+IMG+'owl.svg" alt="" loading="lazy" decoding="async"></div></div></section>');
- return [gate,cls,owl]}
+ return [gate,cls]}
 function card(c,img,sm,t,p){return '<div class="hp-class hp-rise '+c+'"><img src="'+IMG+img+'" alt="" loading="lazy" decoding="async"><small>'+sm+'</small><h3>'+t+'</h3><p>'+p+'</p></div>'}
 function recolor(){document.querySelectorAll('.hx-home [style*="--pc"]').forEach(function(n){var s=n.getAttribute('style');var r=s.replace(/#[0-9a-fA-F]{6}/g,function(m){return MAP[m.toUpperCase()]||m});if(r!==s)n.setAttribute('style',r)})}
 var io;function reveal(root){
@@ -32,7 +31,6 @@ function decorate(){
  var hero=app.querySelector(':scope > .sci'),hx=app.querySelectorAll(':scope > .hx-home');
  if(!hero||!hx.length||app.querySelector('.hp-gate'))return;
  var p=build();hero.after(p[0]);p[0].after(p[1]);
- var tail=hx[hx.length-1];if(hx.length>1)app.insertBefore(p[2],tail);else tail.after(p[2]);
  recolor();reveal(app);setTimeout(fixTour,120);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixTour)}
 var t;function sched(){clearTimeout(t);t=setTimeout(decorate,60)}
 function start(){var app=document.getElementById('app');if(!app)return;new MutationObserver(sched).observe(app,{childList:true});decorate()}

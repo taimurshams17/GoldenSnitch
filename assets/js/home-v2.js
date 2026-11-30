@@ -1,5 +1,5 @@
 /* GOLDEN SNITCH — Homepage (everything BELOW the hero).
- * Renders: onboarding path · interactive feature tour · feature grid · utility links ·
+ * Renders: onboarding path · interactive feature tour · feature grid · utility links · Student Hub showcase (hs9) ·
  * daily inspiration + ayah/hadith. Retired homepage sections are not rendered.
  * The hero is rendered by app.js (secHero) and is not touched here.
  * Pure CSS/SVG animation; no libraries. Animations only run while on-screen, tab visible and
@@ -11,7 +11,7 @@
   var CFG = {
     useNewHomepage: U.useNewHomepage !== false,
     autoplay: +U.showcaseAutoplayMs > 1500 ? +U.showcaseAutoplayMs : 6500,
-    nw: Object.assign({ onboarding: true, showcase: true, featureGrid: true, utilityLinks: true, dailySpark: true }, U['new'] || {})
+    nw: Object.assign({ onboarding: true, showcase: true, featureGrid: true, utilityLinks: true, dailySpark: true, hubShowcase: true }, U['new'] || {})
   };
   var X = null; // render context supplied by app.js
 
@@ -259,6 +259,192 @@
       '<div class="hx-spark-grid' + (qHtml && ahHtml ? '' : ' is-one') + '">' + qHtml + ahHtml + '</div></div></section>';
   }
 
+  /* ---------- PART 4 · Student Hub showcase — "The Room of Requirement" ----------
+   * Nine real Student Hub tools (routes verified) + four secondary links + the full-hub CTA.
+   * Every preview is an illustrative sample (labelled "নমুনা"), never presented as user data.
+   * All class names are prefixed hs9- so nothing here can collide with the existing homepage. */
+  var HSI = {
+    focus: '<path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/><path d="M10.5 18.2h3"/>',
+    plan: '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="m8.4 9 1.4 1.4 2.6-2.8M8.4 15l1.4 1.4 2.6-2.8M15 9.3h1.2M15 15.3h1.2"/>',
+    monthly: '<rect x="4" y="5" width="16" height="15" rx="2.2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M14.2 17.2a2.6 2.6 0 1 1-2.2-4.2 2.1 2.1 0 0 0 2.2 4.2z"/>',
+    syllabus: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5V4.5M9 8h6M9 11.5h4"/><path d="m13 16 1.3 1.3L17 14.6"/>',
+    shortcuts: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+    scores: '<path d="M4 4v16h16"/><path d="m7.5 15 3.5-4 3 2.5 4.5-6"/><circle cx="18.5" cy="7.5" r="1.1"/>',
+    notes: '<path d="M20 4c-7 0-12 4-13 11l-2 5 5-2c7-1 11-6 10-14z"/><path d="m9 15 6-6"/>',
+    hab: '<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1-3 0-6 1-9.5z"/>',
+    exam: '<circle cx="12" cy="13.2" r="7"/><path d="M12 9.2v4l2.6 1.6M9 3h6M5 5.2 3.6 6.6M19 5.2l1.4 1.4"/>',
+    week: '<rect x="3.5" y="5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M9 10v10M15 10v10"/>',
+    cards: '<rect x="4" y="8" width="12.5" height="12" rx="2"/><path d="M8 4.5h9.5A2.5 2.5 0 0 1 20 7v9.5"/>',
+    form: '<path d="M6 20 11 4M7.5 12h6M14.5 13.5l5 6.5M19.5 13.5l-5 6.5"/>',
+    gpa: '<rect x="5" y="2.8" width="14" height="18.4" rx="2.2"/><path d="M8 6.5h8M8.3 11h.1M12 11h.1M15.7 11h.1M8.3 15h.1M12 15h.1M15.7 15h.1M8.3 18.5h.1M12 18.5h.1"/>',
+    go: '<path d="M7 17 17 7M9 7h8v8"/>'
+  };
+  function hsi(n, c) { return '<svg class="' + (c || 'hs9-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (HSI[n] || '') + '</svg>'; }
+
+  /* illustrative mini-interfaces (static markup; animation is CSS only) */
+  var HU = {};
+  HU.focus = function () {
+    return '<div class="hs9-u hs9-u-focus"><div class="hs9-ring"><svg viewBox="0 0 140 140" focusable="false" aria-hidden="true"><circle class="trk" cx="70" cy="70" r="58"/><circle class="arc" cx="70" cy="70" r="58" pathLength="1" transform="rotate(-90 70 70)"/><g class="orb"><circle cx="70" cy="12" r="5"/></g></svg><div class="hs9-ring-c"><b>২৫:০০</b><small>Pomodoro</small></div></div>' +
+      '<div class="hs9-side"><p class="hs9-k">সাবজেক্ট</p><div class="hs9-tags"><span class="on">পদার্থবিজ্ঞান</span><span>রসায়ন</span><span>উচ্চতর গণিত</span></div>' +
+      '<p class="hs9-k">টাইমার মোড</p><div class="hs9-tags"><span>স্টপওয়াচ</span><span>কাউন্টডাউন</span><span class="on">পোমোডোরো</span></div>' +
+      '<p class="hs9-k">আজকের লক্ষ্য · নমুনা</p><div class="hs9-bar"><i style="--w:62%"></i></div>' +
+      '<div class="hs9-dots"><i class="on"></i><i class="on"></i><i></i><i></i><small>ফোকাস সেশন</small></div></div></div>';
+  };
+  HU.plan = function () {
+    var R = [['ভেক্টর — অনুশীলনী', 'পদার্থবিজ্ঞান ১ম পত্র · ভেক্টর', 'High', 'h', 1], ['গতিবিদ্যা — সূত্র ঝালাই', 'পদার্থবিজ্ঞান ১ম পত্র · গতিবিদ্যা', 'Medium', 'm', 1], ['রসায়নের নোট সংক্ষেপ', 'রসায়ন ১ম পত্র', 'Medium', 'm', 0], ['MCQ অনুশীলন', 'উচ্চতর গণিত ১ম পত্র', 'Low', 'l', 0]];
+    return '<div class="hs9-u hs9-u-plan"><div class="hs9-utop"><b>আজকের কাজ</b><span class="hs9-meter" aria-hidden="true"><i style="--w:50%"></i></span><em>২/৪</em></div>' +
+      R.map(function (r, i) { return '<div class="hs9-row' + (r[4] ? ' is-done' : '') + '" style="--i:' + i + '"><span class="hs9-chk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span class="hs9-rt"><b>' + r[0] + '</b><small>' + r[1] + '</small></span><span class="hs9-pr hs9-pr-' + r[3] + '">' + r[2] + '</span></div>'; }).join('') + '</div>';
+  };
+  HU.monthly = function () {
+    var P = [['পদার্থবিজ্ঞান ১ম পত্র', 'নিউটনিয়ান বলবিদ্যা', 100, '#7F9FE0'], ['রসায়ন ১ম পত্র', 'গুণগত রসায়ন', 70, '#4FB88B'], ['উচ্চতর গণিত ১ম পত্র', 'ম্যাট্রিক্স', 40, '#A98BE6'], ['English 1st Paper', 'Reading Comprehension', 15, '#E9C77B']], cal = '', i;
+    for (i = 0; i < 28; i++) cal += '<i class="' + (i < 11 ? 'd' : '') + ([6, 13, 20, 26].indexOf(i) > -1 ? ' g' : '') + '"></i>';
+    return '<div class="hs9-u hs9-u-month"><div class="hs9-mcal"><p class="hs9-k">এই মাসের লক্ষ্য · নমুনা</p><div class="hs9-cal" aria-hidden="true">' + cal + '</div><div class="hs9-ring hs9-ring-s"><svg viewBox="0 0 80 80" focusable="false" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="32"/><circle class="arc" cx="40" cy="40" r="32" pathLength="1" style="--o:.59" transform="rotate(-90 40 40)"/></svg><div class="hs9-ring-c"><b>৪১%</b></div></div></div>' +
+      '<div class="hs9-plist">' + P.map(function (p, i) { return '<div class="hs9-pl" style="--i:' + i + ';--c:' + p[3] + '"><span><b>' + p[1] + '</b><small>' + p[0] + '</small></span><div class="hs9-bar"><i style="--w:' + p[2] + '%"></i></div></div>'; }).join('') + '</div></div>';
+  };
+  HU.syllabus = function () {
+    var C = [['ভেক্টর', 'Mastered', 'm', 5], ['গতিবিদ্যা', 'Need Revision', 'r', 3], ['নিউটনিয়ান বলবিদ্যা', 'শিখছি', 'l', 1], ['কাজ, শক্তি ও ক্ষমতা', 'শুরু হয়নি', 'n', 0]], gaps = ['১', '৩', '৭', '১৪', '৩০'];
+    return '<div class="hs9-u hs9-u-syl"><div class="hs9-stages" aria-hidden="true"><span class="n">শুরু হয়নি</span><i></i><span class="l">শিখছি</span><i></i><span class="r">Need Revision</span><i></i><span class="m">Mastered</span></div>' +
+      C.map(function (c, i) { var d = ''; for (var j = 0; j < 5; j++) d += '<i class="' + (j < c[3] ? 'on' : '') + '" style="--j:' + j + '"></i>'; return '<div class="hs9-sy hs9-st-' + c[2] + '" style="--i:' + i + '"><span class="hs9-rt"><b>' + c[0] + '</b><small>পদার্থবিজ্ঞান ১ম পত্র</small></span><span class="hs9-stg">' + c[1] + '</span><span class="hs9-rev" title="">' + d + '</span></div>'; }).join('') +
+      '<p class="hs9-foot">রিভিশন ব্যবধান: ' + gaps.join(' → ') + ' দিন · স্বয়ংক্রিয়</p></div>';
+  };
+  HU.shortcuts = function () {
+    var F = [['v² = u² + 2as', 'গতিবিদ্যা', 'সময় ছাড়াই বেগ ও সরণের সম্পর্ক'], ['T = 2π√(l/g)', 'পর্যায়বৃত্ত গতি', 'দৈর্ঘ্য চার গুণ হলে periodও দ্বিগুণ'], ['x = −b ± √(b²−4ac) / 2a', 'দ্বিঘাত সমীকরণ', 'আগে discriminant দেখে নিন']];
+    return '<div class="hs9-u hs9-u-short">' + F.map(function (f, i) { return '<div class="hs9-fm" style="--i:' + i + '"><span class="hs9-bolt" aria-hidden="true">' + hsi('shortcuts') + '</span><span class="hs9-fmt"><code>' + f[0] + '</code><small>' + f[1] + '</small></span><em>' + f[2] + '</em></div>'; }).join('') +
+      '<div class="hs9-tip"><b>পরীক্ষার কৌশল</b><span>প্রতিটি কৌশলের সঙ্গে লেখা থাকে—কখন কাজ করে, কখন নয়।</span></div></div>';
+  };
+  HU.scores = function () {
+    var pts = [[18, 118], [66, 104], [114, 110], [162, 80], [210, 68], [258, 46]], d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(' ');
+    return '<div class="hs9-u hs9-u-score"><div class="hs9-chart"><svg viewBox="0 0 280 150" focusable="false" aria-hidden="true"><path class="gr" d="M10 30H270M10 70H270M10 110H270"/><path class="tg" d="M10 52H270"/><text x="14" y="44">টার্গেট</text><path class="fill" d="' + d + ' L258 140 L18 140Z"/><path class="ln" pathLength="1" d="' + d + '"/>' + pts.map(function (p, i) { return '<circle class="pt" style="--j:' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="4.2"/>'; }).join('') + '</svg></div>' +
+      '<div class="hs9-weak"><p class="hs9-k">দুর্বল বিষয় · নমুনা</p>' + [['রসায়ন ২য় পত্র', 38], ['উচ্চতর গণিত ২য় পত্র', 52], ['পদার্থবিজ্ঞান ১ম পত্র', 71]].map(function (w, i) { return '<div class="hs9-wk' + (i === 0 ? ' is-low' : '') + '" style="--i:' + i + '"><span>' + w[0] + '</span><div class="hs9-bar"><i style="--w:' + w[1] + '%"></i></div></div>'; }).join('') + '</div></div>';
+  };
+  HU.notes = function () {
+    return '<div class="hs9-u hs9-u-notes"><div class="hs9-ntypes" aria-hidden="true"><span>Quick Notes</span><span class="on">Cornell</span><span>Feynman</span><span>Study Journal</span></div>' +
+      '<div class="hs9-page"><div class="hs9-cue"><b>Cue</b><i></i><i></i><i></i><i></i></div><div class="hs9-nbody"><b>ভেক্টর — Cornell Note</b><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:88%"></i><i style="--w:56%"></i><i style="--w:70%"></i></div><div class="hs9-sum"><b>Summary</b><i style="--w:64%"></i></div></div>' +
+      '<p class="hs9-foot">সার্চ · ফোল্ডার · পিন · সূত্র · এক্সপোর্ট</p></div>';
+  };
+  HU.hab = function () {
+    var H = [['৬+ ঘণ্টা পড়া', [1, 1, 1, 0, 1, 1, 1]], ['পানি ২ লিটার', [1, 0, 1, 1, 1, 0, 1]], ['৭ ঘণ্টা ঘুম', [1, 1, 0, 1, 0, 1, 1]], ['ব্যায়াম / হাঁটা', [0, 1, 1, 0, 1, 1, 0]], ['রিভিশন ১ চ্যাপ্টার', [1, 1, 1, 1, 1, 0, 1]]], dn = ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'];
+    return '<div class="hs9-u hs9-u-hab"><div class="hs9-habs"><div class="hs9-hd"><span></span>' + dn.map(function (x) { return '<small>' + x + '</small>'; }).join('') + '</div>' + H.map(function (h, r) { return '<div class="hs9-hr" style="--r:' + r + '"><b>' + h[0] + '</b>' + h[1].map(function (v, c) { return '<i class="' + (v ? 'on' : '') + '" style="--c:' + c + '"></i>'; }).join('') + '</div>'; }).join('') + '</div>' +
+      '<div class="hs9-streak"><span class="hs9-flame" aria-hidden="true">' + hsi('hab') + '</span><b>৫ দিন</b><small>স্ট্রিক · নমুনা</small></div></div>';
+  };
+  HU.exam = function () {
+    return '<div class="hs9-u hs9-u-exam"><div class="hs9-cd" aria-hidden="true"><div><b>১২</b><small>দিন</small></div><span>:</span><div><b>০৬</b><small>ঘণ্টা</small></div><span>:</span><div><b>৩০</b><small>মিনিট</small></div></div>' +
+      '<p class="hs9-k">পরীক্ষা: নমুনা মডেল টেস্ট · পদার্থবিজ্ঞান</p>' +
+      '<div class="hs9-ex"><div><small>সিলেবাস প্রস্তুতি</small><div class="hs9-bar"><i style="--w:65%"></i></div></div><div><small>লক্ষ্য ৮০% · পূর্ণমান ১০০</small><div class="hs9-bar hs9-bar-g"><i style="--w:80%"></i></div></div></div>' +
+      '<div class="hs9-need"><b>৮০</b><span>নম্বর পেতে হবে<small>লক্ষ্য ও পূর্ণমান থেকে হিসাব</small></span></div></div>';
+  };
+
+  var HSF = [
+    { id: 'study-room', ic: 'focus', c: '#3FBF8A', en: 'Study Room', bn: 'স্টাডি রুম', tag: 'ফোকাস · পোমোডোরো', t: 'মনোযোগের জাদুকরী কক্ষ', d: 'সাবজেক্ট বেছে স্টপওয়াচ, কাউন্টডাউন বা পোমোডোরো চালান—কোন বিষয়ে কতক্ষণ পড়লেন, তার নিখুঁত হিসাব থাকবে।', pts: ['ফোকাস সেশন', 'পোমোডোরো টাইমার', 'পড়ার সময়ের হিসাব'], href: '#/hub/study-room', cta: 'Open Study Room', ui: HU.focus, art: 'hourglass' },
+    { id: 'plan', ic: 'plan', c: '#E9C77B', en: 'Study Planner', bn: 'স্টাডি প্ল্যানার', tag: 'দৈনিক টাস্ক', t: 'আজকের পড়া, সাজানো', d: 'বিষয়, অধ্যায় ও অগ্রাধিকার দিয়ে প্রতিদিনের পড়ার কাজ এক জায়গায় রাখুন, সম্পন্ন হলে টিক দিন।', pts: ['বিষয় ও অধ্যায়', 'অগ্রাধিকার', 'সম্পন্নের হিসাব'], href: '#/hub/plan', cta: 'Open Study Planner', ui: HU.plan, art: 'scroll' },
+    { id: 'monthly', ic: 'monthly', c: '#7F9FE0', en: 'Monthly Planner', bn: 'মান্থলি প্ল্যানার', tag: 'মাসিক লক্ষ্য', t: 'মাসের বড় ছবি', d: 'দিনভিত্তিক চাপ নয়—এই মাসে কোন বিষয়ের কোন অধ্যায় শেষ করবেন, তা ঠিক করুন এবং অগ্রগতি দেখুন।', pts: ['মাসিক লক্ষ্য', 'অধ্যায় পরিকল্পনা', 'সম্পন্নের শতাংশ'], href: '#/hub/monthly', cta: 'Open Monthly Planner', ui: HU.monthly, art: 'telescope.svg' },
+    { id: 'syllabus', ic: 'syllabus', c: '#A98BE6', en: 'Syllabus Tracker', bn: 'সিলেবাস ট্র্যাকার', tag: 'রিভিশন অগ্রগতি', t: 'সিলেবাস, ধাপে ধাপে', d: 'প্রতিটি অধ্যায় চার ধাপে এগোয়: শুরু হয়নি → শিখছি → Need Revision → Mastered। রিভিশন কিউ নিজেই তৈরি হয়।', pts: ['অধ্যায়ভিত্তিক ধাপ', 'স্বয়ংক্রিয় রিভিশন', 'বিষয়ভিত্তিক শতাংশ'], href: '#/hub/syllabus', cta: 'Open Syllabus Tracker', ui: HU.syllabus, art: 'book' },
+    { id: 'shortcuts', ic: 'shortcuts', c: '#E0795A', en: 'MCQ Shortcuts', bn: 'MCQ শর্টকাট', tag: 'সূত্র ও কৌশল', t: 'পরীক্ষার হলের দ্রুত জাদু', d: 'বিষয় ও অধ্যায়ভিত্তিক সূত্র এবং দ্রুত হিসাবের কৌশল—প্রতিটির সঙ্গে লেখা থাকে কখন কাজ করে।', pts: ['অধ্যায়ভিত্তিক কৌশল', 'দ্রুত সূত্র', 'পরীক্ষার ট্রিকস'], href: '#/shortcuts', cta: 'Open MCQ Shortcuts', ui: HU.shortcuts, art: 'cauldron.svg' },
+    { id: 'scores', ic: 'scores', c: '#6FC7D6', en: 'Score Tracker', bn: 'স্কোর ট্র্যাকার', tag: 'ফল ও টার্গেট', t: 'ফল দেখে পথ ঠিক করুন', d: 'পরীক্ষার ফল যোগ করুন; দেখুন প্রগ্রেস গ্রাফ, কোন বিষয় দুর্বল এবং টার্গেট স্কোর থেকে আপনি কতটা দূরে।', pts: ['প্রগ্রেস গ্রাফ', 'দুর্বল বিষয়', 'টার্গেট স্কোর'], href: '#/hub/scores', cta: 'Open Score Tracker', ui: HU.scores, art: 'crystal.svg' },
+    { id: 'notes', ic: 'notes', c: '#E6D3A3', en: 'Notes Center', bn: 'নোটস সেন্টার', tag: 'Cornell · Feynman', t: 'আপনার নিজস্ব পাণ্ডুলিপি', d: 'Quick Notes, Cornell Notes, Feynman Notes ও Study Journal—সার্চ, ফোল্ডার, পিন ও এক্সপোর্টসহ এক জায়গায়।', pts: ['Cornell ও Feynman', 'Quick Notes', 'Study Journal'], href: '#/hub/notes', cta: 'Open Notes Center', ui: HU.notes, art: 'quill' },
+    { id: 'hab', ic: 'hab', c: '#E8A35A', en: 'Habit Tracker', bn: 'হ্যাবিট ট্র্যাকার', tag: 'স্ট্রিক ও অভ্যাস', t: 'অভ্যাসই আসল জাদু', d: 'দৈনিক পড়ার অভ্যাস, স্ট্রিক এবং Study Room থেকে আসা স্বয়ংক্রিয় স্টাডি পরিসংখ্যান—সব একসঙ্গে।', pts: ['দৈনিক অভ্যাস', 'স্ট্রিক', 'স্টাডি পরিসংখ্যান'], href: '#/hub/hab', cta: 'Open Habit Tracker', ui: HU.hab, art: 'candle' },
+    { id: 'exam-center', ic: 'exam', c: '#C75B73', en: 'Exam Center', bn: 'এক্সাম সেন্টার', tag: 'কাউন্টডাউন ও লক্ষ্য', t: 'পরীক্ষার আগের প্রস্তুতি', d: 'পরীক্ষার কাউন্টডাউন, প্রস্তুতির পরিকল্পনা ও লক্ষ্য নম্বর—সিলেবাস ও স্কোরের সঙ্গে যুক্ত।', pts: ['কাউন্টডাউন', 'প্রস্তুতি পরিকল্পনা', 'লক্ষ্য নম্বর'], href: '#/hub/exam-center', cta: 'Open Exam Center', ui: HU.exam, art: 'castle' }
+  ];
+  var HSX = [
+    ['week', 'Weekly Planner', 'Day by Day ও Whole Week', '#/hub/week'],
+    ['cards', 'Flashcards', 'নিজের ফ্ল্যাশকার্ড বানান', '#/hub/cards'],
+    ['form', 'Formula Library', 'অধ্যায়ভিত্তিক সূত্র, উদাহরণসহ', '#/hub/form'],
+    ['gpa', 'GPA Calculator', 'SSC / HSC ও টার্গেট GPA', '#/hub/gpa']
+  ];
+  /* original CSS/SVG corner pieces for features that have no ready-made illustration */
+  var HSA = {
+    hourglass: '<svg viewBox="0 0 80 96" class="hs9-artsvg" focusable="false" aria-hidden="true"><defs><linearGradient id="hs9g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5DB9C"/><stop offset="1" stop-color="#9a7a34"/></linearGradient></defs><rect x="8" y="6" width="64" height="8" rx="4" fill="url(#hs9g1)"/><rect x="8" y="82" width="64" height="8" rx="4" fill="url(#hs9g1)"/><path d="M16 14h48c0 20-14 26-14 34s14 14 14 34H16c0-20 14-26 14-34S16 34 16 14z" fill="rgba(143,176,242,.14)" stroke="#E9C77B" stroke-width="2"/><path class="hs9-sand" d="M26 78h28c-3-8-10-10-14-10s-11 2-14 10z" fill="#F5DB9C"/><path d="M38 40h4v28h-4z" class="hs9-grain" fill="#F5DB9C"/></svg>',
+    scroll: '<svg viewBox="0 0 90 96" class="hs9-artsvg" focusable="false" aria-hidden="true"><path d="M20 10h52a6 6 0 0 1 6 6v58a8 8 0 0 0 8 8H30a8 8 0 0 1-8-8V16a6 6 0 0 0-6-6z" fill="#EBD9AE" stroke="#9a7a34" stroke-width="2"/><path d="M30 28h40M30 40h34M30 52h38M30 64h24" stroke="#8a6a2a" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M16 10a6 6 0 0 0 0 12h8" fill="none" stroke="#9a7a34" stroke-width="2"/></svg>',
+    book: '<svg viewBox="0 0 96 90" class="hs9-artsvg" focusable="false" aria-hidden="true"><path d="M48 18C38 10 22 10 10 14v56c12-4 28-4 38 4 10-8 26-8 38-4V14C74 10 58 10 48 18z" fill="#2a1a4c" stroke="#E9C77B" stroke-width="2"/><path d="M48 18v56" stroke="#E9C77B" stroke-width="2"/><path d="M18 26c8-2 18-1 26 4M18 38c8-2 18-1 26 4M18 50c8-2 18-1 26 4M78 26c-8-2-18-1-26 4M78 38c-8-2-18-1-26 4" stroke="#C5A15C" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/><circle class="hs9-rune" cx="48" cy="8" r="3.4" fill="#F5DB9C"/></svg>',
+    quill: '<svg viewBox="0 0 90 96" class="hs9-artsvg" focusable="false" aria-hidden="true"><path d="M76 8C48 8 28 26 26 52L16 84l30-10C72 70 86 42 76 8z" fill="#F4EAD0" stroke="#9a7a34" stroke-width="2"/><path d="M26 52 62 22M34 60l30-26M42 66l26-24" stroke="#C5A15C" stroke-width="2" opacity=".7"/><path d="M16 84l12-16" stroke="#9a7a34" stroke-width="3" stroke-linecap="round"/></svg>',
+    candle: '<svg viewBox="0 0 60 96" class="hs9-artsvg" focusable="false" aria-hidden="true"><rect x="16" y="40" width="28" height="46" rx="5" fill="#F1E4C4" stroke="#9a7a34" stroke-width="2"/><path d="M16 52c6 6 10-2 14 4s10-2 14 2" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/><path d="M30 38v-6" stroke="#5a4520" stroke-width="2.4" stroke-linecap="round"/><g class="hs9-fl"><path d="M30 6c4 8 10 12 10 20a10 10 0 0 1-20 0c0-6 4-9 6-13 1 4 3 5 4 5 1-4 0-8 0-12z" fill="#F7C95C"/><path d="M30 18c2 4 5 6 5 10a5 5 0 0 1-10 0c0-3 2-5 3-7 1 2 2 3 2 3z" fill="#fff4cf"/></g></svg>',
+    castle: '<svg viewBox="0 0 110 90" class="hs9-artsvg" focusable="false" aria-hidden="true"><path d="M6 86V46l8-8v-14l4-6 4 6v14l6 6V30l6-8 6 8v16l8 6V16l6-10 6 10v36l8-6V30l6-8 6 8v16l6-6v-14l4-6 4 6v14l8 8v40z" fill="#17274a" stroke="#E9C77B" stroke-width="1.8" stroke-linejoin="round"/><path d="M48 86V68a7 7 0 0 1 14 0v18z" fill="#0B1019" stroke="#E9C77B" stroke-width="1.6"/><circle cx="55" cy="28" r="2.4" fill="#F5DB9C" class="hs9-rune"/><circle cx="29" cy="44" r="1.8" fill="#F5DB9C"/><circle cx="81" cy="44" r="1.8" fill="#F5DB9C"/></svg>'
+  };
+  function hsArt(a) {
+    if (/\.svg$/.test(a)) return '<img class="hs9-artimg" src="assets/images/hp/' + a + '" alt="" width="96" height="96" loading="lazy" decoding="async">';
+    return HSA[a] || '';
+  }
+
+  function hubShowcase() {
+    var n = HSF.length, parts = '', i;
+    for (i = 0; i < 16; i++) parts += '<i style="--x:' + ((i * 41 + 7) % 97) + '%;--y:' + ((i * 29 + 11) % 92) + '%;--d:' + (i * .55).toFixed(2) + 's;--s:' + (3 + (i % 4)) + 'px"></i>';
+    var tabs = HSF.map(function (f, k) {
+      return '<button type="button" role="tab" class="hs9-tab' + (k ? '' : ' is-on') + '" id="hs9T' + k + '" aria-controls="hs9P' + k + '" aria-selected="' + (k ? 'false' : 'true') + '" tabindex="' + (k ? '-1' : '0') + '" data-i="' + k + '" style="--hs:' + f.c + ';--k:' + k + '">' +
+        '<span class="hs9-no" aria-hidden="true">' + bn('0' + (k + 1)) + '</span><span class="hs9-med">' + hsi(f.ic) + '</span><span class="hs9-tn"><b>' + E(f.en) + '</b><small>' + E(f.tag) + '</small></span><span class="hs9-chev" aria-hidden="true">' + hsi('go') + '</span></button>';
+    }).join('');
+    var panels = HSF.map(function (f, k) {
+      return '<div class="hs9-p' + (k ? '' : ' is-on') + '" role="tabpanel" id="hs9P' + k + '" aria-labelledby="hs9T' + k + '" style="--hs:' + f.c + '">' +
+        '<div class="hs9-ph"><div class="hs9-pht"><span class="hs9-cnt">' + bn('0' + (k + 1)) + ' / ' + bn('0' + n) + ' · ' + E(f.bn) + '</span><h3>' + E(f.t) + '</h3><p>' + E(f.d) + '</p></div><div class="hs9-art" aria-hidden="true">' + hsArt(f.art) + '</div></div>' +
+        '<div class="hs9-uw"><span class="hs9-ribbon">নমুনা প্রিভিউ · আপনার ডেটা নয়</span>' + f.ui() + '</div>' +
+        '<div class="hs9-pf"><ul class="hs9-pts">' + f.pts.map(function (p) { return '<li>' + E(p) + '</li>'; }).join('') + '</ul><a class="hs9-open" href="' + f.href + '">' + E(f.cta) + ' ' + hsi('go', 'hs9-i hs9-open-i') + '</a></div></div>';
+    }).join('');
+    var more = HSX.map(function (x, k) {
+      return '<a class="hs9-more" style="--i:' + k + '" href="' + x[3] + '">' + '<span class="hs9-mi">' + hsi(x[0]) + '</span><span><b>' + E(x[1]) + '</b><small>' + E(x[2]) + '</small></span>' + hsi('go', 'hs9-i hs9-mgo') + '</a>';
+    }).join('');
+    return '<section class="hx-sec hs9" aria-labelledby="hs9T" data-hx-live data-hs9><div class="w"><div class="hs9-room hx-rise">' +
+      '<div class="hs9-fx" aria-hidden="true"><div class="hs9-arches"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMin slice" focusable="false"><g fill="none" stroke="rgba(233,199,123,.2)" stroke-width="1.4"><path d="M60 150V70a60 60 0 0 1 120 0v80M80 150V74a40 40 0 0 1 80 0v76"/><path d="M360 150V60a60 60 0 0 1 120 0v90M380 150V64a40 40 0 0 1 80 0v86"/><path d="M720 150V60a60 60 0 0 1 120 0v90M740 150V64a40 40 0 0 1 80 0v86"/><path d="M1020 150V70a60 60 0 0 1 120 0v80M1040 150V74a40 40 0 0 1 80 0v76"/></g></svg></div>' +
+      '<div class="hs9-parts">' + parts + '</div>' +
+      '</div>' +
+      '<div class="hs9-head"><svg class="hs9-trail" viewBox="0 0 320 70" focusable="false" aria-hidden="true"><path pathLength="1" d="M4 58C60 56 90 8 150 20S240 60 316 12"/></svg>' +
+      '<span class="hs9-eye"><i></i>THE ROOM OF REQUIREMENT</span><h2 class="hs9-h" id="hs9T">পড়াশোনার জন্য আপনার নিজস্ব <em>জাদুকরী জায়গা</em></h2>' +
+      '<p class="hs9-lead">পরিকল্পনা থেকে শুরু করে মনোযোগ, রিভিশন, নোট আর অগ্রগতি—আপনার পড়াশোনার প্রতিটি প্রয়োজনের জন্য রয়েছে একটি সম্পূর্ণ Student Hub। দরকার যা, Room of Requirement তা-ই হয়ে ওঠে।</p></div>' +
+      '<div class="hs9-stage" data-hs9-stage><div class="hs9-lw"><div class="hs9-list" role="tablist" aria-orientation="vertical" aria-label="Student Hub-এর মূল টুল">' + tabs + '</div></div>' +
+      '<div class="hs9-view"><i class="hs9-cn hs9-cn1"></i><i class="hs9-cn hs9-cn2"></i><i class="hs9-cn hs9-cn3"></i><i class="hs9-cn hs9-cn4"></i><div class="hs9-panels">' + panels + '</div></div></div>' +
+      '<div class="hs9-cta"><img class="hs9-castle" src="assets/images/hp/castle.svg" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="hs9-portal" aria-hidden="true"></div><p class="hs9-cl">এক ক্লিকেই খুলে যাবে আপনার নিজস্ব স্টাডি জগৎ</p><a class="hs9-enter" href="#/hub"><span class="hs9-ring-b" aria-hidden="true"></span><span class="hs9-et">EXPLORE THE STUDENT HUB</span><span class="hs9-ea" aria-hidden="true">→</span></a><p class="hs9-cs">আপনার প্ল্যান, নোট ও অগ্রগতি এই ব্রাউজারেই সংরক্ষিত থাকে</p></div>' +
+      '</div></div></section>';
+  }
+
+  function mountHub(sec, rm) {
+    var tabs = [].slice.call(sec.querySelectorAll('.hs9-tab')), panels = [].slice.call(sec.querySelectorAll('.hs9-p')), list = sec.querySelector('.hs9-list'), view = sec.querySelector('.hs9-view');
+    var n = tabs.length, cur = 0, vertical = function () { return window.matchMedia && window.matchMedia('(min-width:1000px)').matches; };
+    function center(t) {
+      if (vertical() || !list) return;
+      var l = t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2;
+      try { list.scrollTo({ left: l, behavior: rm ? 'auto' : 'smooth' }); } catch (e) { list.scrollLeft = l; }
+    }
+    function sel(i, focus) {
+      i = (i + n) % n; if (i === cur) { if (focus) tabs[i].focus(); return; }
+      tabs[cur].classList.remove('is-on'); tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].tabIndex = -1; panels[cur].classList.remove('is-on');
+      cur = i;
+      tabs[cur].classList.add('is-on'); tabs[cur].setAttribute('aria-selected', 'true'); tabs[cur].tabIndex = 0; panels[cur].classList.add('is-on');
+      if (focus) tabs[cur].focus({ preventScroll: true });
+      center(tabs[cur]);
+    }
+    /* auto-advance: every 5s, only while the stage is on screen and the tab is visible.
+       Far from the section there is no timer, so nothing changes or animates. */
+    var AUTO_MS = 5000, timer = 0, seen = false, stage = sec.querySelector('[data-hs9-stage]') || sec;
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+    function go() { stop(); if (rm || !seen || document.hidden) return; timer = setInterval(function () { sel(cur + 1); }, AUTO_MS); }
+    if ('IntersectionObserver' in window) {
+      var aio = new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v !== seen) { seen = v; go(); } }, { threshold: .3 });
+      aio.observe(stage);
+      cleanup.push(function () { aio.disconnect(); stop(); });
+    }
+    var avc = function () { go(); }; document.addEventListener('visibilitychange', avc);
+    cleanup.push(function () { document.removeEventListener('visibilitychange', avc); });
+    sec.addEventListener('focusin', function (e) { try { if (e.target.matches(':focus-visible')) stop(); } catch (x) { } });
+    sec.addEventListener('focusout', function (e) { if (!sec.contains(e.relatedTarget)) go(); });
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { sel(i); go(); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); sel(cur + 1, true); }
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); sel(cur - 1, true); }
+        else if (k === 'Home') { e.preventDefault(); sel(0, true); } else if (k === 'End') { e.preventDefault(); sel(n - 1, true); }
+      });
+    });
+    /* desktop only: soft pointer glow + tiny 3D tilt on the preview frame */
+    if (!rm && view && mql('(hover:hover) and (pointer:fine)').matches) {
+      var raf = 0, px = 0, py = 0;
+      var paint = function () { raf = 0; view.style.setProperty('--ry', ((px - .5) * 3.2).toFixed(2) + 'deg'); view.style.setProperty('--rx', ((.5 - py) * 2.6).toFixed(2) + 'deg'); view.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); view.style.setProperty('--my', (py * 100).toFixed(1) + '%'); };
+      var mv = function (e) { var r = view.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height; if (!raf) raf = requestAnimationFrame(paint); };
+      var lv = function () { px = .5; py = .5; view.classList.remove('is-tilt'); if (!raf) raf = requestAnimationFrame(paint); };
+      var en = function () { view.classList.add('is-tilt'); };
+      view.addEventListener('pointermove', mv); view.addEventListener('pointerenter', en); view.addEventListener('pointerleave', lv);
+      cleanup.push(function () { view.removeEventListener('pointermove', mv); view.removeEventListener('pointerenter', en); view.removeEventListener('pointerleave', lv); if (raf) cancelAnimationFrame(raf); });
+    }
+  }
+
   /* ---------- assemble ---------- */
   function render(p) {
     X = p.ctx || X || {};
@@ -268,6 +454,7 @@
     if (CFG.nw.onboarding) out += onboarding(s);
     if (CFG.nw.showcase) out += tour(s);
     if (CFG.nw.featureGrid || CFG.nw.utilityLinks) out += grid(s);
+    if (CFG.nw.hubShowcase) out += hubShowcase();
     out += '</div>';
     out += '<div class="hx-home hx-home-b" data-hx-home data-hx-live>';
     if (CFG.nw.dailySpark) out += spark(byId);
@@ -340,6 +527,7 @@
 
     var t = scope.querySelector('[data-hx-tour]');
     if (t) mountTour(t, rm, IO);
+    [].forEach.call(scope.querySelectorAll('[data-hs9]'), function (s) { mountHub(s, rm); });
   }
 
   function mountTour(el, rm, IO) {
