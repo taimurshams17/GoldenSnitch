@@ -41,8 +41,15 @@ var BN={
  cup:['The House Cup','Progress & rankings \u00b7 earn your place',function(){var h=[['#7F0909','#D3A625'],['#1A472A','#AAAAAA'],['#0E1A40','#946B2D'],['#ECB939','#222']],s='';h.forEach(function(c,i){var x=90+i*110;s+='<path d="M'+x+' 24h70v50q0 34-35 48-35-14-35-48z" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="4"/><circle cx="'+(x+35)+'" cy="58" r="12" fill="'+c[1]+'"/>'});return '<rect width="600" height="150" fill="#1a1318"/>'+s+'<g fill="'+C+'" stroke="#8a6d34"><path d="M520 30h40v24q0 22-20 26-20-4-20-26z"/><rect x="532" y="82" width="16" height="22"/><rect x="520" y="104" width="40" height="8"/></g>'}],
  hall:['The Great Hall','Welcome back \u00b7 your journey continues',function(){var c='';for(var i=0;i<9;i++){var x=40+i*66;c+='<g><rect x="'+x+'" y="'+(30+rnd(i)*40)+'" width="8" height="28" fill="#F5DB9C"/><ellipse class="gs-flame" cx="'+(x+4)+'" cy="'+(24+rnd(i)*40)+'" rx="4" ry="8" fill="#ffb84a"/></g>'}return '<rect width="600" height="150" fill="#0f1524"/><g fill="#702B35"><path d="M30 0h60v90l-30-14-30 14z"/><path d="M510 0h60v90l-30-14-30 14z"/></g>'+c+'<path d="M0 150V120Q300 90 600 120V150z" fill="#241C17"/>'}]
 };
-function banner(){var a=D.getElementById('app');if(!a||a.getAttribute('data-page')==='home')return;
- var old=a.querySelector(':scope > .gs-banner'),e=R.getAttribute('data-gs-env')||'hall',b=BN[e]||BN.hall;
+function isRoomDetail(){
+ var hash=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0],parts=hash.split('/').filter(Boolean),root=parts[0]||'';
+ /* Room banners belong to the catalog pages only, not to an opened simulation, game, quiz or graph. */
+ return ((root==='lab'||root==='play'||root==='graphs')&&parts.length>1)||root==='quiz';
+}
+function banner(){var a=D.getElementById('app');if(!a)return;
+ var old=a.querySelector(':scope > .gs-banner');
+ if(a.getAttribute('data-page')==='home'||isRoomDetail()){if(old)old.remove();return;}
+ var e=R.getAttribute('data-gs-env')||'hall',b=BN[e]||BN.hall;
  if(old&&old.getAttribute('data-e')===e)return;if(old)old.remove();
  var d=D.createElement('div');d.className='gs-banner';d.setAttribute('data-e',e);
  d.innerHTML='<svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+b[2]()+'</svg><div class="gs-bt"><span class="gs-bk">GOLDEN SNITCH</span><b>'+b[0]+'</b><small>'+b[1]+'</small></div>';

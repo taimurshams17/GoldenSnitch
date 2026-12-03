@@ -7,9 +7,6 @@ var chapterNames={
 };
 var S=window.CL_SIMS||(window.CL_SIMS={});
 var configs={
-'measurement-uncertainty':{t:'Measurement Uncertainty Lab',chapter:'measurement',icon:'🎯',kind:'measure',desc:'একই রাশির পুনরাবৃত্ত পরিমাপ, গড় মান, পরম ত্রুটি ও অনিশ্চয়তার প্রভাব পরীক্ষা করুন।',formula:'গড় মান x̄ = Σx / n; সর্বোচ্চ পরম ত্রুটি = max |xᵢ − x̄|',curve:'mean',controls:[['n','পরিমাপের সংখ্যা',2,20,1,8,'টি'],['true','প্রকৃত মান',10,50,1,25,'একক'],['noise','পরিমাপের বিচ্যুতি',0.1,5,0.1,2,'একক']]},
-'dimensional-analysis':{t:'Dimensional Analysis Builder',chapter:'measurement',icon:'🧮',kind:'measure',desc:'একটি সমীকরণের দুই পাশে মাত্রা মিলিয়ে সূত্র যাচাই এবং অজানা ঘাতের শর্ত বোঝুন।',formula:'মাত্রিক সমজাতীয়তা: [বামপক্ষ] = [ডানপক্ষ]',curve:'dimension',controls:[['m','ভর-সূচক',-3,3,1,1,''],['l','দৈর্ঘ্য-সূচক',-3,3,1,2,''],['t','সময়-সূচক',-3,3,1,-2,'']]},
-'unit-conversion-lab':{t:'Unit Conversion Playground',chapter:'measurement',icon:'↔️',kind:'measure',desc:'SI ও CGS এককের গুণক, ক্ষেত্রফল-আয়তন এবং যৌগিক এককের রূপান্তর তুলনা করুন।',formula:'নতুন মান = পুরোনো মান × রূপান্তর গুণক',curve:'conversion',controls:[['v','প্রাথমিক মান',1,100,1,25,'একক'],['pow','এককের ঘাত',1,3,1,2,''],['factor','রূপান্তর গুণক',0.01,100,0.01,0.01,'']]},
 'vector-components-lab':{t:'Vector Components Explorer',chapter:'vectors',icon:'↕️',kind:'vector',desc:'একটি ভেক্টরকে অনুভূমিক ও উল্লম্ব উপাংশে ভাগ করে মান ও দিক পরিবর্তনের প্রভাব দেখুন।',formula:'Aₓ = A cos θ; Aᵧ = A sin θ',curve:'components',controls:[['a','ভেক্টরের মান',1,100,1,40,'একক'],['ang','কোণ',0,360,1,35,'°']]},
 'vector-equilibrium-lab':{t:'Vector Equilibrium Challenge',chapter:'vectors',icon:'⚖️',kind:'vector',desc:'দুটি বলের লব্ধিকে শূন্য করতে তৃতীয় বলের মান ও দিক নির্ণয় করুন।',formula:'ΣFₓ = 0 এবং ΣFᵧ = 0',curve:'resultant',controls:[['a','প্রথম বল',5,100,1,40,'N'],['b','দ্বিতীয় বল',5,100,1,30,'N'],['ang','মধ্যবর্তী কোণ',0,180,1,70,'°']]},
 'motion-graph-studio':{t:'Motion Track & Graph Studio',chapter:'kinematics',icon:'📊',kind:'motion',desc:'একই গতির অবস্থান, বেগ ও ত্বরণ বিশ্লেষণ করুন; সময় ও প্রাথমিক মান বদলে গ্রাফের ঢাল বুঝুন।',formula:'x = x₀ + ut + ½at²; v = u + at',curve:'motion',controls:[['u','প্রাথমিক বেগ',-20,30,1,4,'m/s'],['a','ত্বরণ',-5,5,0.1,1,'m/s²'],['t','সময়ের সীমা',2,20,1,10,'s']]},
@@ -18,7 +15,6 @@ var configs={
 'free-body-builder':{t:'Free-Body Diagram Builder',chapter:'dynamics',icon:'🗜️',kind:'force',desc:'একটি বস্তুর ওজন, লম্ব প্রতিক্রিয়া, প্রয়োগকৃত বল, টান ও ঘর্ষণের ভেক্টর একত্রে দেখুন।',formula:'ΣF = ma; অনুভূমিক ও উল্লম্ব উপাংশ আলাদাভাবে যোগ করতে হয়',curve:'force',controls:[['m','বস্তুর ভর',1,200,1,20,'kg'],['f','প্রয়োগকৃত অনুভূমিক বল',0,1000,1,80,'N'],['mu','ঘর্ষণ সহগ',0,1.5,0.05,0.3,'']]},
 'pulley-system-lab':{t:'Connected Bodies & Pulley Lab',chapter:'dynamics',icon:'🪝',kind:'force',desc:'আদর্শ পুলি, সংযুক্ত ভর ও টানের সাহায্যে ত্বরণ নির্ণয় করুন।',formula:'a = (m₂ − m₁)g / (m₁ + m₂); আদর্শ দড়িতে টান সমান',curve:'pulley',controls:[['m1','বাম পাশের ভর m₁',0.1,200,0.1,10,'kg'],['m2','ডান পাশের ভর m₂',0.1,200,0.1,15,'kg'],['g','অভিকর্ষজ ত্বরণ g',1,20,0.1,9.8,'m/s²']]},
 'elevator-weight-lab':{t:'Elevator & Apparent Weight',chapter:'dynamics',icon:'🛗',kind:'force',desc:'লিফটের ত্বরণ উপরের বা নিচের দিকে হলে দাঁড়িপাল্লার পাঠ কীভাবে বদলায় দেখুন।',formula:'N = m(g + a) ঊর্ধ্বমুখী ত্বরণে; N = m(g − a) নিম্নমুখী ত্বরণে',curve:'elevator',controls:[['m','ব্যক্তির ভর m',1,250,1,60,'kg'],['a','লিফটের স্বাক্ষরিত ত্বরণ a (উপরে +)',-15,15,0.1,2,'m/s²'],['g','অভিকর্ষজ ত্বরণ g',1,20,0.1,9.8,'m/s²']]},
-'collision-momentum-lab':{t:'Collision & Momentum Lab',chapter:'dynamics',icon:'💥',kind:'collision',desc:'দুটি কার্টের ভর ও প্রাথমিক বেগ বদলে সংঘর্ষের আগে-পরে ভরবেগ ও গতিশক্তি তুলনা করুন।',formula:'m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂; বিচ্ছিন্ন ব্যবস্থায় ভরবেগ সংরক্ষিত',curve:'collision',controls:[['m1','প্রথম ভর',1,50,1,10,'kg'],['m2','দ্বিতীয় ভর',1,50,1,15,'kg'],['v','প্রথম বেগ',-20,30,1,12,'m/s']]},
 'impulse-force-time-lab':{t:'Impulse & Force-Time Lab',chapter:'dynamics',icon:'🥊',kind:'collision',desc:'বল প্রয়োগের সময় ও বলের মান বদলে অভিঘাত এবং ভরবেগের পরিবর্তন নির্ণয় করুন।',formula:'J = ∫F dt = Δp; ধ্রুব বল হলে J = FΔt',curve:'impulse',controls:[['f','ধ্রুব বল',1,500,1,80,'N'],['t','বল প্রয়োগের সময়',0.01,2,0.01,0.3,'s'],['m','বস্তুর ভর',1,100,1,10,'kg']]},
 'vertical-circle-lab':{t:'Vertical Circular Motion',chapter:'dynamics',icon:'🎡',kind:'circle',desc:'উল্লম্ব বৃত্তে বস্তু চলার সময় অবস্থানভেদে বেগ ও সুতার টান পর্যবেক্ষণ করুন।',formula:'T + mg cos θ = mv²/r (θ নিচের দিক থেকে মাপা হলে চিহ্ন-রীতি অনুযায়ী)',curve:'verticalCircle',controls:[['m','বস্তুর ভর',0.1,10,0.1,1,'kg'],['r','বৃত্তের ব্যাসার্ধ',0.2,5,0.1,1.5,'m'],['v','নিচের বিন্দুর বেগ',2,20,0.5,8,'m/s']]},
 'work-force-displacement-lab':{t:'Work & Force-Displacement Lab',chapter:'energy',icon:'🧱',kind:'energy',desc:'বল, সরণ ও বল-সরণের কোণ বদলে কাজের মান এবং ধনাত্মক/ঋণাত্মক কাজ বোঝুন।',formula:'W = Fs cos θ; পরিবর্তনশীল বলের ক্ষেত্রে W হলো F–x গ্রাফের ক্ষেত্রফল',curve:'work',controls:[['f','বল',1,200,1,50,'N'],['x','সরণ',0,20,0.5,8,'m'],['ang','বল ও সরণের কোণ',0,180,1,30,'°']]},
@@ -71,7 +67,6 @@ window.CL_PHYSICS_CATALOG={chapters:chapterNames,additions:meta,apply:applyPhysi
 /* Add the catalog before app.js merges saved content; the app later applies chapter metadata after deduplication. */
 var extraPhysicsLabs=[
  {id:'hsc-phy-falling-object',sim:'fallingObject',on:true,icon:'🍃',t:'পড়ন্ত বস্তু: Free Fall',sub:'Physics',d:'উচ্চতা ও অভিকর্ষজ ত্বরণ বদলে পতনের সময়, বেগ ও মাটিতে পৌঁছানোর শর্ত পরীক্ষা করুন।',tip:'স্থির অবস্থা থেকে পড়লে t = √(2h/g), আঘাতের ঠিক আগে v = √(2gh)।',chapter:chapterNames.kinematics,physicsChapter:chapterNames.kinematics,concept:'Free Fall',hsc:true},
- {id:'hsc-phy-drop-vs-projectile',sim:'dropVsProjectile',on:true,icon:'🪂',t:'পড়ন্ত বনাম নিক্ষিপ্ত বস্তু',sub:'Physics',d:'একটি বস্তু উচ্চতা থেকে ছেড়ে দিন, অন্যটিকে ভূমি থেকে সোজা উপরের দিকে নিক্ষেপ করুন। পতনের সময় ও মোট উড্ডয়নকাল তুলনা করুন।',tip:'স্থির অবস্থা থেকে h উচ্চতা হতে পতনের সময় √(2h/g); ভূমি থেকে u বেগে উল্লম্ব নিক্ষেপের মোট উড্ডয়নকাল 2u/g।',chapter:chapterNames.kinematics,physicsChapter:chapterNames.kinematics,concept:'Free Fall vs Vertical Throw from Ground',hsc:true},
  {id:'hsc-phy-gun-bullet-recoil',sim:'gunBullet',on:true,icon:'💨',t:'বন্দুক ও গুলি: ভরবেগ সংরক্ষণ',sub:'Physics',d:'শুধু আদর্শ ভরবেগ সংরক্ষণ মডেল: বুলেট সামনের দিকে গেলে বন্দুকের পশ্চাৎবেগ ও ভরবেগের সম্পর্ক দেখুন।',tip:'প্রাথমিক মোট ভরবেগ শূন্য হলে Mv_g + mv_b = 0।',chapter:chapterNames.dynamics,physicsChapter:chapterNames.dynamics,concept:'Momentum Conservation & Recoil',hsc:true}
 ];
 if(window.CL_DEF){window.CL_DEF.labs=window.CL_DEF.labs||[];meta.forEach(function(m){if(!window.CL_DEF.labs.some(function(l){return l.id===m.id;}))window.CL_DEF.labs.push(m);});extraPhysicsLabs.forEach(function(m){if(!window.CL_DEF.labs.some(function(l){return l.id===m.id||l.sim===m.sim;}))window.CL_DEF.labs.push(m);});window.CL_DEF.navigation=window.CL_DEF.navigation||[];if(!window.CL_DEF.navigation.some(function(n){return n.id==='graphs';}))window.CL_DEF.navigation.push({id:'graphs',href:'#/graphs',label:'গ্রাফ',description:'অধ্যায়ভিত্তিক ইন্টারঅ্যাকটিভ গ্রাফ ল্যাব',enabled:true});if(!window.CL_DEF.navigation.some(function(n){return n.id==='shortcuts';}))window.CL_DEF.navigation.push({id:'shortcuts',href:'#/shortcuts',label:'Shortcut Tricks',description:'সব অধ্যায়ের দ্রুত সূত্র ও পরীক্ষার কৌশল',enabled:true});}
@@ -81,9 +76,6 @@ function fmt(n,d){return Number.isFinite(n)?n.toFixed(d==null?2:d):'—';}
 function pv(p,k,d){return p[k]===undefined||p[k]===null?d:p[k];}
 function curveValue(key,x,p){p=p||{};var g=9.8,ang=pv(p,'ang',0)*Math.PI/180,a=pv(p,'a',1),b=pv(p,'b',1),k=pv(p,'k',1),u=pv(p,'u',0);
  switch(key){
- case'mean':return (p.true||25)+((Math.sin(x*12.9898)*(p.noise||1)) / Math.sqrt(Math.max(1,p.n||8)));
- case'dimension':return Math.pow(Math.abs(x)+.1,pv(p,'l',2))*Math.pow(Math.max(.1,pv(p,'t',1)),-1);
- case'conversion':return (p.v||25)*Math.pow(p.factor||.01,p.pow||2)*(x/10);
  case'components':return (p.a||40)*Math.sin(x*Math.PI/180);
  case'resultant':return Math.sqrt(Math.max(0,(p.a||40)**2+(p.b||30)**2+2*(p.a||40)*(p.b||30)*Math.cos(x*Math.PI/180)));
  case'motion':return pv(p,'u',4)*x+.5*pv(p,'a',1)*x*x;
@@ -91,7 +83,6 @@ function curveValue(key,x,p){p=p||{};var g=9.8,ang=pv(p,'ang',0)*Math.PI/180,a=p
  case'force':return pv(p,'f',80)-pv(p,'mu',.3)*pv(p,'m',20)*g;
  case'pulley':return ((p.m2||15)-(p.m1||10))*g/((p.m1||10)+(p.m2||15));
  case'elevator':return pv(p,'m',60)*(pv(p,'g',9.8)+pv(p,'a',2));
- case'collision':return pv(p,'m1',10)*pv(p,'v',12);
  case'impulse':return (p.f||80)*x;
  case'verticalCircle':return Math.max(0,(p.m||1)*((p.v||8)**2-2*g*(p.r||1.5)*(1-Math.cos(x)))/(p.r||1.5));
  case'work':return pv(p,'f',50)*x*Math.cos(pv(p,'ang',30)*Math.PI/180);
@@ -168,9 +159,6 @@ function renderMechanicsLab(id,root,done,c){
 }
 function physicsMissionText(c){
  var m={
-  mean:'পরিমাপের সংখ্যা ৮ থেকে ২০ করুন। এরপর বিচ্যুতি বাড়িয়ে দেখুন—আরও বেশি পাঠ নিলে গড়ের অনিশ্চয়তা কীভাবে বদলায়।',
-  dimension:'একবারে একটি মাত্রা-সূচক বদলান। দেখুন, সমীকরণের দুই পাশে একই M, L ও T ঘাত রাখা কেন জরুরি।',
-  conversion:'একই প্রাথমিক মান রেখে এককের ঘাত ১, ২ ও ৩ করুন। দৈর্ঘ্য, ক্ষেত্রফল ও আয়তনের রূপান্তর তুলনা করুন।',
   components:'মিশনের মান A = 60 এবং θ = 60° বসাবে। এরপর A স্থির রেখে θ = 30°, 60° ও 90° করুন; মূল তীর ও Aₓ/Aᵧ উপাংশ কীভাবে বদলায় দেখুন।',
   resultant:'দুটি বল স্থির রেখে কোণ 0° থেকে 180° করুন। কোন অবস্থায় লব্ধি সবচেয়ে বড় বা ছোট হয় দেখুন।',
   motion:'প্রথমে a = 0, পরে ধনাত্মক ও ঋণাত্মক ত্বরণ দিন। একই সময়ে সরণ ও বেগের পরিবর্তন তুলনা করুন।',
@@ -178,7 +166,6 @@ function physicsMissionText(c){
   force:'প্রয়োগকৃত বল ধীরে বাড়ান। কখন বল ঘর্ষণকে অতিক্রম করে এবং নিট বল/ত্বরণ তৈরি হয় লক্ষ্য করুন।',
   pulley:'দুই ভর সমান করুন, তারপর একটি ভর বাড়ান। ত্বরণের দিক ও মান কীভাবে বদলায় দেখুন।',
   elevator:'লিফটের ত্বরণ +g, 0 এবং −g-এর কাছাকাছি করে স্কেলের পাঠ তুলনা করুন।',
-  collision:'প্রথম কার্টের বেগের চিহ্ন পাল্টান। মোট ভরবেগের দিক কীভাবে বদলায় দেখুন।',
   impulse:'বল স্থির রেখে বল প্রয়োগের সময় দ্বিগুণ করুন। অভিঘাত J = FΔt কীভাবে বদলায় যাচাই করুন।',
   verticalCircle:'নিচের বিন্দুর বেগ বাড়ান। ওপরের বিন্দুতে দড়ির টান বজায় রাখার শর্তের সঙ্গে তুলনা করুন।',
   work:'বল ও সরণের কোণ 0°, 60° ও 90° করুন। একই বল ও সরণে কাজ কেন বদলায় দেখুন।',
@@ -215,11 +202,11 @@ function physicsMissionText(c){
 }
 function physicsMissionPreset(c){
  var p={
-  'measurement-uncertainty':{n:20,noise:5},'dimensional-analysis':{m:1,l:1,t:-2},'unit-conversion-lab':{pow:3,factor:.01},
+  
   'vector-components-lab':{a:60,ang:60},'vector-equilibrium-lab':{a:40,b:30,ang:120},
   'motion-graph-studio':{u:4,a:2,t:15},'free-fall-lab':{h:100,u:0,g:9.8},'motion-graph-match':{u:5,a:1,t:15,mode:'velocity'},
   'free-body-builder':{m:20,f:200,mu:.3},'pulley-system-lab':{m1:20,m2:20},'elevator-weight-lab':{a:0},
-  'collision-momentum-lab':{v:-12},'impulse-force-time-lab':{f:200,t:1},'vertical-circle-lab':{v:12},
+  'impulse-force-time-lab':{f:200,t:1},'vertical-circle-lab':{v:12},
   'work-force-displacement-lab':{ang:90},'energy-conservation-lab':{loss:.5},'spring-energy-lab':{x:.6},'power-efficiency-lab':{eta:60},
   'universal-gravitation-lab':{r:10},'gravity-profile-lab':{h:-3000},'gravitational-potential-lab':{r:8},'satellite-orbit-lab':{r:8},'escape-velocity-lab':{h:10},
   'elasticity-hooke-lab':{f:200},'hydraulic-press-lab':{a2:200},'buoyancy-floating-lab':{obj:1200},'bernoulli-flow-lab':{a:25,v:10},
@@ -250,15 +237,11 @@ function labStat(label,value){return '<div class="physics-model-stat"><small>'+l
 function physicsResult(c,p){
  var g=9.8,fmtN=function(n,d){return Number.isFinite(n)?n.toFixed(d==null?3:d):'—';};
  switch(c.curve){
- case'mean':{var uncertainty=(+p.noise||0)/Math.sqrt(Math.max(1,+p.n||1));return{a:'আনুমানিক গড় মান',av:fmtN(+p.true,2)+' ± '+fmtN(uncertainty,2)+' একক',b:'পরিমাপের সংখ্যা',bv:(p.n||0)+' টি',note:'এখানে অনিশ্চয়তার স্কেল noise/√n হিসেবে দেখানো হয়েছে; এটি বাস্তব পরিমাপ-তথ্য নয়, একটি সরল শিক্ষামডেল।'};}
- case'dimension':return{a:'মাত্রাগত রূপ',av:'M^'+p.m+' L^'+p.l+' T^'+p.t,b:'সমীকরণ যাচাই',bv:'দুই পাশে ঘাত মেলান',note:'মাত্রিক বিশ্লেষণ সূত্রের মাত্রাগত সামঞ্জস্য যাচাই করে; একা এটি সমীকরণটি সম্পূর্ণ প্রমাণ করে না।'};
- case'conversion':{var cv=(+p.v)*Math.pow(+p.factor,+p.pow);return{a:'রূপান্তরিত মান',av:fmtN(cv,5),b:'রূপান্তর গুণক',bv:fmtN(+p.factor,5)+'^'+p.pow,note:'রূপান্তর গুণকটি উদাহরণ হিসেবে দেওয়া; সঠিক একক-জোড়ার জন্য সঠিক গুণক বেছে নিন।'};}
  case'motion':{var t=+p.t,u=+p.u,a=+p.a,x=u*t+.5*a*t*t,v=u+a*t,match={position:'অবস্থান–সময় (x–t)',velocity:'বেগ–সময় (v–t)',acceleration:'ত্বরণ–সময় (a–t)'};return{a:'t সময়ে সরণ (x − x₀)',av:fmtN(x,2)+' m',b:'t সময়ে বেগ',bv:fmtN(v,2)+' m/s',note:c.id==='motion-graph-match'?'নির্বাচিত গ্রাফ: '+(match[p.mode]||match.position)+'. x–t-এর ঢাল বেগ, v–t-এর ঢাল ত্বরণ এবং v–t-এর ক্ষেত্রফল সরণ দেয়।':'x₀ = 0 ধরে সরণ দেখানো হয়েছে। বেগের চিহ্ন দিক নির্দেশ করে।'};}
  case'freefall':{var h=+p.h,u=+p.u,gg=+p.g,thit=(u+Math.sqrt(u*u+2*gg*h))/gg,vhit=u-gg*thit;return{a:'ভূমিতে পৌঁছানোর সময়',av:fmtN(thit,2)+' s',b:'আঘাতের ঠিক আগের বেগ',bv:fmtN(vhit,2)+' m/s',note:'উপরের দিককে ধনাত্মক ধরা; বাতাসের বাধা উপেক্ষা করা হয়েছে।'};}
  case'force':{var m=+p.m,F=+p.f,frMax=+p.mu*m*g,fr=Math.min(F,frMax),net=F-fr,acc=net/m;return{a:'ঘর্ষণ বলের মডেল',av:fmtN(fr,2)+' N',b:'নিট বল / ত্বরণ',bv:fmtN(net,2)+' N / '+fmtN(acc,3)+' m/s²',note:F<=frMax?'স্থিতিঘর্ষণ প্রয়োগকৃত বলের সমান ধরে বস্তু স্থির থাকে।':'ঘর্ষণের সীমা পেরিয়েছে; এই সরল মডেলে বস্তু ডানে ত্বরিত হয়।'};}
  case'pulley':{var m1=+p.m1,m2=+p.m2,acc=(m2-m1)*gg/(m1+m2),T=2*m1*m2*gg/(m1+m2);return{a:'সিস্টেমের ত্বরণ',av:fmtN(acc,3)+' m/s²',b:'দড়ির টান',bv:fmtN(T,2)+' N',note:'আদর্শ, ঘর্ষণহীন পুলি ও ভরহীন দড়ি ধরা হয়েছে।'};}
  case'elevator':{var n=+p.m*(+p.g+ +p.a);return{a:'আপাত ওজন / স্কেল পাঠ',av:fmtN(Math.max(0,n),2)+' N',b:'প্রকৃত ওজন',bv:fmtN(+p.m*+p.g,2)+' N',note:n<=0?'মডেল অনুযায়ী সংস্পর্শ হারানোর পরিস্থিতি; স্কেলের পাঠ ০ N ধরা হয়েছে।':'উপরের দিককে ধনাত্মক ধরা হয়েছে।'};}
- case'collision':{var momentum=+p.m1*+p.v,mt=+p.m1+ +p.m2,vafter=momentum/mt,ke=.5*+p.m1*(+p.v)**2;return{a:'প্রাথমিক মোট ভরবেগ*',av:fmtN(momentum,2)+' kg·m/s',b:'একসাথে চললে বেগ*',bv:fmtN(vafter,3)+' m/s',note:'*সংখ্যাগত তুলনার জন্য দ্বিতীয় কার্ট শুরুতে স্থির এবং সংঘর্ষের পর দুটি কার্ট একসঙ্গে চলে—এই অনুমান ধরা হয়েছে।'};}
  case'impulse':{var J=+p.f*+p.t,delta=J/+p.m;return{a:'অভিঘাত J = FΔt',av:fmtN(J,2)+' N·s',b:'ভরবেগ পরিবর্তনে বেগের বদল',bv:fmtN(delta,3)+' m/s',note:'ধ্রুব বল এবং স্থির ভর ধরে হিসাব করা হয়েছে।'};}
  case'verticalCircle':{var mc=+p.m,rad=+p.r,vb=+p.v,vtop2=vb*vb-4*gg*rad,tTop=mc*(vtop2/rad-gg),vmin=Math.sqrt(5*gg*rad);return{a:'নিচে কেন্দ্রাভিমুখী বলের মান',av:fmtN(mc*vb*vb/rad,2)+' N',b:'পূর্ণ লুপের আনুমানিক ন্যূনতম নিচের বেগ',bv:fmtN(vmin,2)+' m/s',note:tTop>=0?'এই বেগে আদর্শ মডেলে ওপরের দিকে দড়ির টান থাকতে পারে।':'এই বেগে ওপরের বিন্দুতে দড়ি টানটান থাকার শর্ত পূরণ নাও হতে পারে।'};}
  case'work':{var W=+p.f*+p.x*Math.cos(+p.ang*Math.PI/180);return{a:'কাজ W = Fs cosθ',av:fmtN(W,2)+' J',b:'বল–সরণ কোণ',bv:fmtN(+p.ang,0)+'°',note:Math.abs(+p.ang-90)<1e-6?'বল সরণের লম্ব হওয়ায় কাজ প্রায় শূন্য।':W<0?'বল সরণের বিপরীত দিকে উপাংশ রাখে, তাই কাজ ঋণাত্মক।':'কাজের চিহ্ন বলের সরণ-সমান্তরাল উপাংশের দিকের ওপর নির্ভর করে।'};}
@@ -335,7 +318,6 @@ function renderPhysicsLab(id,root,done){
  function draw(){var W=900,H=340,split=300,P={bg:'#081827',grid:'rgba(125,190,230,.13)',axis:'rgba(160,200,225,.65)',line:'#38bdf8',accent:'#fbbf24',green:'#34d399',text:'#d9e7f2'};x.clearRect(0,0,W,H);x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.fillStyle=P.text;x.font='bold 15px system-ui';x.textAlign='left';x.fillText(c.t,20,26);x.strokeStyle='rgba(125,190,230,.2)';x.beginPath();x.moveTo(split,42);x.lineTo(split,H-18);x.stroke();drawSketch(x,c.kind,state,split,H,P,c);
   if(c.curve==='thermo')drawThermoGraph(x,state,P);
   else if(c.curve==='cycle')drawPVCycleGraph(x,state,P);
-  else if(c.curve==='collision')drawCollisionGraph(x,state,P);
   else if(c.curve==='power')drawPowerGraph(x,state,P);
   else drawPhysicsCurve(x,c,state,P);
   var r=physicsResult(c,state);stats.innerHTML=labStat(r.a,r.av)+labStat(r.b,r.bv);note.textContent=r.note+' মডেলটি আদর্শীকৃত; বাস্তব পরীক্ষার সব প্রভাব এতে নেই.';
@@ -344,8 +326,7 @@ function renderPhysicsLab(id,root,done){
 }
 function drawPhysicsCurve(x,c,p,P){
  var xmin=0,xmax=10,curve=c.curve;
- if(curve==='mean'){xmin=1;xmax=Math.max(2,+p.n||8);}
- else if(curve==='motion'){xmin=0;xmax=Math.max(1,+p.t||10);}
+ if(curve==='motion'){xmin=0;xmax=Math.max(1,+p.t||10);}
  else if(curve==='freefall'){xmin=0;var flight=(+p.u+Math.sqrt(Math.max(0,(+p.u)**2+2*(+p.g)*(+p.h))))/Math.max(.001,+p.g);xmax=Math.max(.1,flight);}
  else if(curve==='impulse'){xmin=0;xmax=Math.max(.01,+p.t||1);}
  else if(curve==='verticalCircle'){xmin=0;xmax=Math.PI*2;}
@@ -377,7 +358,7 @@ function drawPhysicsCurve(x,c,p,P){
  for(i=0;i<=5;i++){var gy=py0+(py1-py0)*i/5,val=ymax-(ymax-ymin)*i/5;x.beginPath();x.moveTo(px0,gy);x.lineTo(px1,gy);x.stroke();x.fillStyle=P.text;x.textAlign='right';x.fillText(Number(val.toPrecision(3)).toString(),px0-8,gy+3);}
  for(i=0;i<=5;i++){var gx=xmin+(xmax-xmin)*i/5;x.beginPath();x.moveTo(X(gx),py0);x.lineTo(X(gx),py1);x.stroke();x.fillStyle=P.text;x.textAlign='center';var label=Number(gx.toPrecision(3)).toString();x.fillText(label,X(gx),py1+16);}
  x.strokeStyle=P.axis;x.lineWidth=1.3;x.beginPath();x.moveTo(px0,py1);x.lineTo(px1,py1);x.moveTo(px0,py0);x.lineTo(px0,py1);x.stroke();
- var xlabels={mean:'পরিমাপের নমুনা n →',dimension:'পরিবর্তনশীল রাশি →',conversion:'ইনপুট মান (স্কেল) →',motion:'সময় t (s) →',freefall:'সময় t (s) →',force:'সময় (s) →',pulley:'সময় (s) →',elevator:'সময় (s) →',impulse:'সময় t (s) →',verticalCircle:'কোণ θ (rad) →',work:'সরণ x (m) →',energy:'পথের অগ্রগতি (0–1) →',springEnergy:'প্রসারণ x (m) →',gravitation:'দূরত্ব r (m) →',gravityProfile:'কেন্দ্র থেকে উচ্চতা / গভীরতা →',potential:'দূরত্ব r (আপেক্ষিক) →',orbit:'কক্ষীয় ব্যাসার্ধ r →',escape:'উচ্চতা h →',elastic:'প্রসারণ ΔL (m) →',hydraulic:'প্রয়োগ বলের গুণক →',buoyancy:'নিমজ্জিত অংশের ভগ্নাংশ →',bernoulli:'নির্বাচিত বেগের ভগ্নাংশ →',viscosity:'ব্যাসার্ধের গুণক →',capillary:'কৈশিক ব্যাসার্ধের গুণক →',torricelli:'তরল-স্তম্ভের উচ্চতা h (m) →',shm:'সময় t (s) →',shmEnergy:'তাৎক্ষণিক সরণ x (m) →',phase:'দশা পার্থক্য δ (°) →',superposition:'অবস্থান / পর্যায় kx−ωt →',airColumn:'হারমোনিক সূচক n →',beats:'সময় t (s) →',doppler:'উৎসের বেগ vₛ (m/s) →',sound:'দূরত্ব r (m) →',maxwell:'আণবিক বেগ v (m/s) →',kineticPressure:'RMS বেগের ভগ্নাংশ →',internalEnergy:'সম্পর্কের স্কেল × →'};
+ var xlabels={motion:'সময় t (s) →',freefall:'সময় t (s) →',force:'সময় (s) →',pulley:'সময় (s) →',elevator:'সময় (s) →',impulse:'সময় t (s) →',verticalCircle:'কোণ θ (rad) →',work:'সরণ x (m) →',energy:'পথের অগ্রগতি (0–1) →',springEnergy:'প্রসারণ x (m) →',gravitation:'দূরত্ব r (m) →',gravityProfile:'কেন্দ্র থেকে উচ্চতা / গভীরতা →',potential:'দূরত্ব r (আপেক্ষিক) →',orbit:'কক্ষীয় ব্যাসার্ধ r →',escape:'উচ্চতা h →',elastic:'প্রসারণ ΔL (m) →',hydraulic:'প্রয়োগ বলের গুণক →',buoyancy:'নিমজ্জিত অংশের ভগ্নাংশ →',bernoulli:'নির্বাচিত বেগের ভগ্নাংশ →',viscosity:'ব্যাসার্ধের গুণক →',capillary:'কৈশিক ব্যাসার্ধের গুণক →',torricelli:'তরল-স্তম্ভের উচ্চতা h (m) →',shm:'সময় t (s) →',shmEnergy:'তাৎক্ষণিক সরণ x (m) →',phase:'দশা পার্থক্য δ (°) →',superposition:'অবস্থান / পর্যায় kx−ωt →',airColumn:'হারমোনিক সূচক n →',beats:'সময় t (s) →',doppler:'উৎসের বেগ vₛ (m/s) →',sound:'দূরত্ব r (m) →',maxwell:'আণবিক বেগ v (m/s) →',kineticPressure:'RMS বেগের ভগ্নাংশ →',internalEnergy:'সম্পর্কের স্কেল × →'};
  x.textAlign='left';x.font='12px system-ui';x.fillStyle=P.text;x.fillText(xlabels[curve]||(c.id==='motion-graph-match'?({position:'সময় t (s) →',velocity:'সময় t (s) →',acceleration:'সময় t (s) →'}[p.mode]||'সময় t (s) →'):'পরিবর্তনশীল x →'),px0,43);
  x.strokeStyle=P.line;x.lineWidth=2.5;x.beginPath();var started=false;values.forEach(function(v){if(!Number.isFinite(v.y)){started=false;return;}if(!started){x.moveTo(X(v.x),Y(v.y));started=true;}else x.lineTo(X(v.x),Y(v.y));});x.stroke();
  var marker=null;
@@ -392,15 +373,8 @@ function drawPhysicsCurve(x,c,p,P){
  else if(curve==='shmEnergy')marker=+p.x;
  if(marker!==null&&marker>=xmin&&marker<=xmax){var my=graphValue(marker);if(Number.isFinite(my)){x.save();x.strokeStyle='rgba(251,191,36,.45)';x.setLineDash([4,4]);x.beginPath();x.moveTo(X(marker),py0);x.lineTo(X(marker),py1);x.stroke();x.setLineDash([]);x.fillStyle=P.accent;x.beginPath();x.arc(X(marker),Y(my),5,0,Math.PI*2);x.fill();x.restore();}}
  x.fillStyle=P.accent;x.font='11px system-ui';x.fillText('স্লাইডার বদলালে গ্রাফ ও ফলাফল একসঙ্গে আপডেট হয়',px0,309);
- var ylabels={mean:'গড়ের চারপাশে পাঠ',dimension:'মাত্রার অনুপাত',conversion:'রূপান্তরিত মান',motion:'অবস্থান x (m)',freefall:'উচ্চতা y (m)',force:'নিট বল (N)',pulley:'ত্বরণ (m/s²)',elevator:'আপাত ওজন (N)',impulse:'অভিঘাত J (N·s)',verticalCircle:'কেন্দ্রাভিমুখী বল (N)',work:'কাজ W (J)',energy:'যান্ত্রিক শক্তি (J)',springEnergy:'স্থিতিস্থাপক শক্তি U (J)',gravitation:'মহাকর্ষ বল F (N)',gravityProfile:'অভিকর্ষজ ত্বরণ g (m/s²)',potential:'বিভবশক্তি (আপেক্ষিক)',orbit:'কক্ষীয় বেগ (আপেক্ষিক)',escape:'মুক্তিবেগ (আপেক্ষিক)',elastic:'স্থিতিস্থাপক বল F (N)',hydraulic:'আউটপুট বল (N)',buoyancy:'প্লব বল (N)',bernoulli:'স্থির চাপ (Pa)',viscosity:'টার্মিনাল বেগ (m/s)',capillary:'কৈশিক উচ্চতা (cm)',torricelli:'নির্গমন বেগ (m/s)',shm:'সরণ x (m)',shmEnergy:'গতিশক্তি K (J)',phase:'লব্ধি বিস্তার',superposition:'লব্ধি সরণ y',airColumn:'কম্পাঙ্ক f (Hz)',beats:'লব্ধি বিস্তার',doppler:'পর্যবেক্ষিত কম্পাঙ্ক f′ (Hz)',sound:'শব্দের স্তর (dB)',maxwell:'আপেক্ষিক সম্ভাব্যতা',kineticPressure:'চাপ P (Pa)',internalEnergy:'অভ্যন্তরীণ শক্তি U (J)'};
+ var ylabels={motion:'অবস্থান x (m)',freefall:'উচ্চতা y (m)',force:'নিট বল (N)',pulley:'ত্বরণ (m/s²)',elevator:'আপাত ওজন (N)',impulse:'অভিঘাত J (N·s)',verticalCircle:'কেন্দ্রাভিমুখী বল (N)',work:'কাজ W (J)',energy:'যান্ত্রিক শক্তি (J)',springEnergy:'স্থিতিস্থাপক শক্তি U (J)',gravitation:'মহাকর্ষ বল F (N)',gravityProfile:'অভিকর্ষজ ত্বরণ g (m/s²)',potential:'বিভবশক্তি (আপেক্ষিক)',orbit:'কক্ষীয় বেগ (আপেক্ষিক)',escape:'মুক্তিবেগ (আপেক্ষিক)',elastic:'স্থিতিস্থাপক বল F (N)',hydraulic:'আউটপুট বল (N)',buoyancy:'প্লব বল (N)',bernoulli:'স্থির চাপ (Pa)',viscosity:'টার্মিনাল বেগ (m/s)',capillary:'কৈশিক উচ্চতা (cm)',torricelli:'নির্গমন বেগ (m/s)',shm:'সরণ x (m)',shmEnergy:'গতিশক্তি K (J)',phase:'লব্ধি বিস্তার',superposition:'লব্ধি সরণ y',airColumn:'কম্পাঙ্ক f (Hz)',beats:'লব্ধি বিস্তার',doppler:'পর্যবেক্ষিত কম্পাঙ্ক f′ (Hz)',sound:'শব্দের স্তর (dB)',maxwell:'আপেক্ষিক সম্ভাব্যতা',kineticPressure:'চাপ P (Pa)',internalEnergy:'অভ্যন্তরীণ শক্তি U (J)'};
  x.fillStyle=P.text;x.font='10px system-ui';x.textAlign='left';x.fillText(ylabels[curve]||'নির্বাচিত সম্পর্ক অনুযায়ী মান',px0,327);
-}
-function drawCollisionGraph(x,p,P){
- var x0=360,x1=870,m1=+p.m1,m2=+p.m2,v=+p.v,total=m1+m2,p0=m1*v,vAfter=p0/Math.max(.001,total),ke0=.5*m1*v*v,ke1=.5*total*vAfter*vAfter;
- x.fillStyle=P.text;x.font='bold 13px system-ui';x.textAlign='left';x.fillText('সংঘর্ষের আগে ও পরে তুলনা',x0,43);
- x.strokeStyle=P.grid;x.beginPath();x.moveTo(615,60);x.lineTo(615,296);x.stroke();
- function bars(left,right,title,a,b,unit,signed){x.fillStyle=P.text;x.font='bold 12px system-ui';x.fillText(title,left,70);var max=Math.max(Math.abs(a),Math.abs(b),.001);var base=left+15,barMax=right-left-110;if(signed){base=left+(right-left)/2;x.strokeStyle=P.axis;x.beginPath();x.moveTo(base,88);x.lineTo(base,270);x.stroke();barMax=(right-left)/2-35;}[['আগে',a,104,P.line],['পরে',b,166,P.green]].forEach(function(o){x.fillStyle=P.text;x.font='11px system-ui';x.textAlign='left';x.fillText(o[0],left,o[2]-8);var len=Math.abs(o[1])/max*barMax,yy=o[2];x.fillStyle=o[3];x.fillRect(signed?(o[1]<0?base-len:base):(base),yy,len,16);x.fillStyle=P.text;x.font='10px system-ui';x.fillText(fmt(o[1],2)+' '+unit,left,yy+29);});}
- bars(365,605,'মোট ভরবেগ',p0,p0,'kg·m/s',true);bars(630,865,'গতিশক্তি',ke0,ke1,'J',false);x.fillStyle=P.green;x.font='11px system-ui';x.fillText('সম্পূর্ণ অনাস্থিতিস্থাপক সংঘর্ষে ভরবেগ সংরক্ষিত; গতিশক্তি কমতে পারে।',365,309);
 }
 function drawPowerGraph(x,p,P){
  var out=+p.m*9.8*+p.v,input=out/Math.max(.01,+p.eta/100),max=Math.max(input,out,1),x0=390,x1=850;
@@ -419,13 +393,7 @@ function drawSketch(x,kind,p,split,H,P,c){
  function box(x0,y0,w,h,fill,stroke){x.fillStyle=fill;x.fillRect(x0,y0,w,h);if(stroke){x.strokeStyle=stroke;x.strokeRect(x0,y0,w,h);}}
  function arrow(x1,y1,x2,y2,color,label){arrowCanvas(x,x1,y1,x2,y2,color);if(label){x.fillStyle=color;x.font='bold 10px system-ui';x.textAlign='center';x.fillText(label,(x1+x2)/2,(y1+y2)/2-8);}}
  function small(text,y,color){x.fillStyle=color||P.text;x.font='11px system-ui';x.textAlign='center';x.fillText(text,148,y);x.textAlign='left';}
- if(curve==='mean'||curve==='dimension'||curve==='conversion'||kind==='measure'){
-  line(42,145,255,145,P.axis,2);var n=clamp(Math.round(v('n',8)),2,20);for(var i=0;i<=10;i++){var tx=48+i*19;line(tx,135,tx, i%5===0?161:151,P.axis,1);if(i%5===0){x.fillStyle=P.text;x.font='9px system-ui';x.fillText(String(i*10),tx-3,173);}}
-  if(curve==='mean'){var pos=clamp(48+(v('true',25)-10)/40*190,48,238);x.fillStyle=P.accent;x.beginPath();x.arc(pos,145,7,0,Math.PI*2);x.fill();for(i=0;i<Math.min(n,12);i++){var jitter=Math.sin((i+1)*12.9898)*v('noise',2)*5; x.fillStyle='rgba(56,189,248,.8)';x.beginPath();x.arc(clamp(pos+jitter,45,250),192+(i%3)*7,2.8,0,Math.PI*2);x.fill();}small('n = '+n+' · বিচ্যুতি ±'+fmt(v('noise',2),1),250);}
-  else if(curve==='dimension'){small('M^'+v('m',1)+' · L^'+v('l',2)+' · T^'+v('t',-2),220);small('মাত্রার ঘাত বদলান',250,P.accent);}
-  else{var val=v('v',25)*Math.pow(v('factor',.01),v('pow',2));x.fillStyle=P.accent;x.beginPath();x.arc(clamp(48+(Math.log(Math.max(.0001,Math.abs(val))+1)-Math.log(1.0001))/Math.log(1001)*190,48,238),145,7,0,Math.PI*2);x.fill();small('রূপান্তরিত মান = '+fmt(val,3),215);small('ঘাত = '+v('pow',2),245);}
- }
- else if(kind==='motion'){
+ if(kind==='motion'){
   if(curve==='freefall'){
    line(65,95,65,244,P.axis,3);line(42,244,255,244,P.axis,2);var h=Math.max(1,v('h',60)),u=v('u',10),g0=Math.max(.1,v('g',9.8)),thit=(u+Math.sqrt(Math.max(0,u*u+2*g0*h)))/g0,ts=.45*thit,yNow=clamp(h+u*ts-.5*g0*ts*ts,0,h),ballY=244-yNow/h*125;line(65,118,65,235,'rgba(125,190,230,.25)',1);x.fillStyle=P.accent;x.beginPath();x.arc(65,ballY,8,0,Math.PI*2);x.fill();arrow(90,ballY-12,90,ballY+24,P.green,'g');small('h = '+fmt(h,1)+' m · tভূমি ≈ '+fmt(thit,2)+' s',277);
   }else{
@@ -437,10 +405,7 @@ function drawSketch(x,kind,p,split,H,P,c){
   if(curve==='pulley'){
    x.strokeStyle=P.axis;x.lineWidth=3;x.beginPath();x.arc(148,105,22,Math.PI,Math.PI*2);x.stroke();line(126,105,126,166,P.line,2);line(170,105,170,174,P.line,2);line(126,166,126,179,P.line,2);line(170,174,170,187,P.line,2);box(107,178,38,29,'rgba(56,189,248,.22)',P.line);box(151,186,38,29,'rgba(251,191,36,.2)',P.accent);small('m₁ = '+fmt(v('m1',10),1)+' kg',244);small('m₂ = '+fmt(v('m2',15),1)+' kg · a = '+fmt((v('m2',15)-v('m1',10))*v('g',9.8)/(v('m1',10)+v('m2',15)),2)+' m/s²',271);
   }else if(curve==='elevator'){
-   box(76,90,145,153,'rgba(125,190,230,.025)',P.axis);box(119,149,58,58,'rgba(56,189,248,.22)',P.line);arrow(148,149,148,112,P.green,'N');arrow(148,207,148,238,'#f87171','mg');arrow(188,178,188,178+clamp(v('a',2)*3,-32,32),P.accent,'a');small('a = '+fmt(v('a',2),1)+' m/s² · উপরে +',274);
-  }else if(curve==='collision'){
-   line(38,231,260,231,P.axis,2);var v1=v('v',12),dir=v1<0?-1:1;box(69,183,47,35,'rgba(56,189,248,.23)',P.line);box(181,183,47,35,'rgba(251,191,36,.23)',P.accent);arrow(92,174,92+dir*clamp(Math.abs(v1)*3,8,60),174,P.line,'u₁');arrow(205,174,205+dir*clamp(Math.abs(v1)*2,8,45),174,P.accent,'u₂=0');small('m₁ = '+fmt(v('m1',10),0)+' · m₂ = '+fmt(v('m2',15),0),267);
-  }else if(curve==='impulse'){
+   box(76,90,145,153,'rgba(125,190,230,.025)',P.axis);box(119,149,58,58,'rgba(56,189,248,.22)',P.line);arrow(148,149,148,112,P.green,'N');arrow(148,207,148,238,'#f87171','mg');arrow(188,178,188,178+clamp(v('a',2)*3,-32,32),P.accent,'a');small('a = '+fmt(v('a',2),1)+' m/s² · উপরে +',274);}else if(curve==='impulse'){
    box(104,157,80,55,'rgba(56,189,248,.2)',P.line);var fl=clamp(v('f',80)/8,6,90);arrow(184,183,184+fl,183,P.green,'F');line(45,248,255,248,P.axis,2);for(var q=0;q<=5;q++)line(48+q*40,242,48+q*40,254,P.axis,1);small('Δt = '+fmt(v('t',.3),2)+' s · J = FΔt',279);
   }else{
    var forceLen=clamp(Math.abs(force)/5,15,85),frLen=clamp(Math.abs(friction)/5,4,72);box(105,150,82,58,'rgba(56,189,248,.2)',P.line);arrow(145,150,145,104,P.accent,'N');arrow(105,180,105-forceLen,180,'#f87171','f');arrow(187,180,187+forceLen,180,P.green,'F');arrow(187,204,187+frLen,204,P.accent,'fᵣ');small('ঘর্ষণ ≈ '+fmt(Math.min(force,friction),1)+' N',267);small('ΣF = ma',287);

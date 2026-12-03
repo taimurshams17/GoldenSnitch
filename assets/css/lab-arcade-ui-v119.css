@@ -1,0 +1,56 @@
+/* v119 — Simulation identity, subject selection clarity and non-gold Arcade choices. */
+#app .lab-page .lab-page-title{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:0 auto 20px;padding:8px 8px 14px;text-align:center}
+#app .lab-page .lab-page-title h1{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(7px,1.8vw,15px);margin:0;font-family:Inter,Manrope,system-ui,sans-serif;font-size:clamp(25px,4.2vw,40px);font-weight:900;line-height:1.1;letter-spacing:.035em;text-align:center;color:#eaf4ff;text-shadow:0 5px 26px rgba(37,99,235,.18)}
+#app .lab-page .lab-title-name{background:linear-gradient(100deg,#f1f7ff 5%,#a9d5ff 47%,#d7c9ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .lab-page .lab-title-divider{color:#6ee7d8;font-weight:500;opacity:.9}
+#app .lab-page .lab-title-section{background:linear-gradient(100deg,#6ee7d8,#60a5fa 54%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.105em}
+#app .lab-page .lab-page-title:after{content:"";display:block;width:min(240px,54vw);height:2px;margin-top:5px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(96,165,250,.9),rgba(110,231,216,.9),transparent);box-shadow:0 0 18px rgba(96,165,250,.28)}
+#app .lab-page .lab-page-hint{margin:0;color:var(--muted,#aabed1);font-size:clamp(12px,1.7vw,14px);font-weight:600;letter-spacing:.015em}
+#app .lab-page .subject-chooser{gap:12px}
+#app .lab-page .subject-choice{--subject-accent:#60a5fa;--subject-deep:#1d4ed8;position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:13px 14px;border:1px solid color-mix(in srgb,var(--subject-accent) 43%,transparent);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--subject-accent) 13%,rgba(11,20,34,.96)),rgba(8,15,27,.94) 72%);box-shadow:0 9px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;}
+#app .lab-page .subject-choice:before{content:"";position:absolute;inset:auto -20% -65% 20%;height:90px;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--subject-accent) 29%,transparent),transparent 70%);opacity:.7;z-index:-1;transition:transform .3s ease,opacity .3s ease}
+#app .lab-page .subject-choice:after{content:"↗";position:absolute;right:11px;top:9px;display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:color-mix(in srgb,var(--subject-accent) 17%,transparent);color:var(--subject-accent);font-size:14px;font-weight:900;animation:labChoiceNudge 2.6s ease-in-out infinite}
+#app .lab-page .subject-choice-phy{--subject-accent:#60a5fa;--subject-deep:#2563eb}
+#app .lab-page .subject-choice-chem{--subject-accent:#34d399;--subject-deep:#0f766e}
+#app .lab-page .subject-choice-math{--subject-accent:#c4b5fd;--subject-deep:#7c3aed}
+#app .lab-page .subject-choice b{color:var(--subject-accent);font-weight:850}
+#app .lab-page .subject-choice small{color:color-mix(in srgb,var(--subject-accent) 73%,#e5edf7);font-weight:700}
+#app .lab-page .subject-choice:focus-visible{outline:3px solid var(--subject-accent);outline-offset:3px}
+#app .lab-page .subject-choice:hover{transform:translateY(-3px);border-color:var(--subject-accent);box-shadow:0 13px 28px color-mix(in srgb,var(--subject-accent) 20%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
+#app .lab-page .subject-choice:hover:before{transform:translateY(-10px) scale(1.1);opacity:1}
+#app .lab-page .subject-choice.on{border-color:var(--subject-accent);background:linear-gradient(145deg,color-mix(in srgb,var(--subject-accent) 21%,rgba(11,20,34,.96)),rgba(8,15,27,.96) 74%);box-shadow:0 0 0 1px color-mix(in srgb,var(--subject-accent) 25%,transparent),0 12px 28px color-mix(in srgb,var(--subject-accent) 18%,transparent)}
+#app .lab-page .subject-choice-visual{border:1px solid color-mix(in srgb,var(--subject-accent) 36%,transparent);border-radius:14px;background:color-mix(in srgb,var(--subject-accent) 10%,rgba(4,12,22,.5));}
+#app .lab-page .subject-choice-visual svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--subject-accent) 30%,transparent))}
+#app .lab-page .subject-choice-phy .atom-orbit,#app .lab-page .subject-choice-phy .atom-electron{stroke:#60a5fa;fill:#60a5fa}
+#app .lab-page .subject-choice-chem .chem-bond{stroke:#34d399}
+#app .lab-page .subject-choice-chem .chem-node{fill:#34d399}
+#app .lab-page .subject-choice-math .math-axis,#app .lab-page .subject-choice-math .math-grid{stroke:#a78bfa}
+#app .lab-page .subject-choice-math .math-curve{stroke:#c4b5fd}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"]{--mc:#60a5fa!important;--mc2:#8b5cf6!important;border-color:rgba(96,165,250,.55)!important;background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(139,92,246,.11))!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"]{--mc:#34d399!important;--mc2:#06b6d4!important;border-color:rgba(52,211,153,.55)!important;background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(6,182,212,.11))!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"] .ga-mode-icon{background:rgba(96,165,250,.18)!important;color:#93c5fd!important;box-shadow:0 0 20px rgba(96,165,250,.16)}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"] .ga-mode-icon{background:rgba(52,211,153,.18)!important;color:#6ee7b7!important;box-shadow:0 0 20px rgba(52,211,153,.16)}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"]:hover{box-shadow:0 12px 28px rgba(37,99,235,.2)!important}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"]:hover{box-shadow:0 12px 28px rgba(16,185,129,.2)!important}
+@keyframes labChoiceNudge{0%,75%,100%{transform:translateY(0);opacity:.68}84%{transform:translateY(-3px);opacity:1}92%{transform:translateY(0);opacity:.9}}
+/* Make both animal photographs visible even when the browser serves them from cache immediately. */
+#app .chase-motion-stage .chase-animal img[data-loaded="1"]{display:block!important;opacity:1!important;visibility:visible!important}
+#app .chase-motion-stage .chase-animal:not(.chase-image-missing) .chase-animal-fallback{display:none!important}
+#app .chase-motion-stage .chase-animal.chase-image-missing .chase-animal-fallback{display:grid!important;opacity:1!important}
+#app .chase-motion-stage .chase-animal.chase-running img{animation:chaseImageStride .26s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes chaseImageStride{from{transform:translateY(0) rotate(-.7deg) scaleY(.985)}to{transform:translateY(-2px) rotate(.7deg) scaleY(1.01)}}
+@media(max-width:600px){#app .lab-page .lab-page-title{margin-bottom:14px;padding-bottom:10px}#app .lab-page .subject-chooser{gap:8px}#app .lab-page .subject-choice{min-height:100px;padding:10px 9px;border-radius:15px}#app .lab-page .subject-choice:after{right:7px;top:7px;width:20px;height:20px}#app .lab-page .subject-choice-visual{width:47px;height:47px}}
+@media(prefers-reduced-motion:reduce){#app .lab-page .subject-choice:after{animation:none!important}#app .lab-page .subject-choice{transition:none!important}#app .chase-motion-stage .chase-animal img{animation:none!important}}
+
+
+/* Two clearly distinct, centered Arcade choices (Games and Quiz). */
+#app .arcade-page .ga-mode-deck{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:min(100%,760px)!important;margin:0 auto 18px!important;}
+#app .arcade-page .ga-mode-deck>.ga-mode-card{display:grid!important;grid-template-columns:46px minmax(0,1fr) auto!important;align-items:center!important;justify-content:stretch!important;min-height:92px!important;padding:14px 16px!important;border-radius:18px!important;text-align:left!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"] .ga-mode-copy b{color:#bfdbfe!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"] .ga-mode-copy b{color:#a7f3d0!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"]>strong{background:rgba(96,165,250,.18)!important;color:#bfdbfe!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"]>strong{background:rgba(52,211,153,.18)!important;color:#a7f3d0!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card.is-active{box-shadow:0 0 0 1px currentColor,0 12px 28px rgba(15,23,42,.2)!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card:hover{transform:translateY(-3px)!important;}
+@media(max-width:600px){#app .arcade-page .ga-mode-deck{gap:9px!important;margin-bottom:14px!important}#app .arcade-page .ga-mode-deck>.ga-mode-card{grid-template-columns:34px minmax(0,1fr) auto!important;min-height:76px!important;padding:10px 9px!important;border-radius:14px!important;gap:7px!important}#app .arcade-page .ga-mode-deck .ga-mode-icon{width:31px!important;height:31px!important;font-size:16px!important}#app .arcade-page .ga-mode-deck .ga-mode-copy b{font-size:12px!important}#app .arcade-page .ga-mode-deck .ga-mode-card>strong{min-width:20px!important;height:20px!important}}
+@media(prefers-reduced-motion:reduce){#app .arcade-page .ga-mode-deck .ga-mode-card{transition:none!important}#app .arcade-page .ga-mode-deck .ga-mode-card:hover{transform:none!important}}

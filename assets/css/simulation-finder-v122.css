@@ -1,0 +1,99 @@
+/* Golden Snitch v122 — Simulation finder (search + chapter dropdown) and refined simulation card titles. */
+
+/* ---------- LIVE / ✓ chips removed everywhere ---------- */
+.sx-live,.sx-done{display:none!important}
+
+/* ---------- filter helpers ---------- */
+.sim-hide,#app .lab-page .sim-hide:not(#A):not(#B):not(#C):not(#D):not(#E):not(#F):not(#G){display:none!important}
+#app .lab-page.sim-filtering .lab-subject-panel[hidden]:not(#A):not(#B):not(#C){display:block!important}
+.sim-empty{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0;padding:34px 18px;text-align:center;border-radius:20px;
+  border:1px dashed rgba(245,219,156,.35);background:rgba(245,219,156,.05);color:#f1e6c8}
+.sim-empty[hidden]{display:none}
+.sim-empty span{font-size:34px;line-height:1}.sim-empty b{font-size:16px;font-weight:800;color:#F5DB9C}.sim-empty small{font-size:13px;opacity:.75}
+
+/* ---------- finder bar ---------- */
+#app .lab-page .sim-finder{padding:13px!important;min-height:0!important;height:auto!important}
+@media (max-width:700px){#app .lab-page .sim-finder{padding:11px!important}}
+.sim-finder{position:relative;margin:16px 0 8px;padding:14px;border-radius:22px;isolation:isolate;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(245,219,156,.12),transparent 55%),linear-gradient(150deg,rgba(34,27,14,.88),rgba(13,11,8,.94));
+  border:1px solid rgba(245,219,156,.3);
+  box-shadow:0 22px 44px -28px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,236,185,.14);
+  transition:border-color .25s ease,box-shadow .25s ease}
+.sim-finder::before{content:"";position:absolute;z-index:-1;left:18px;right:18px;top:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#C5A15C,#fff1c4,#C5A15C,transparent);opacity:.95}
+.sim-finder.on{border-color:rgba(245,219,156,.55);box-shadow:0 22px 44px -28px rgba(0,0,0,.9),0 0 30px -10px rgba(245,219,156,.35),inset 0 1px 0 rgba(255,236,185,.18)}
+.sim-finder-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.sim-search,.sim-chapter{position:relative;display:block;min-width:0}
+.sim-ico{position:absolute;z-index:2;left:14px;top:50%;width:19px;height:19px;transform:translateY(-50%);pointer-events:none;color:#F5DB9C;display:grid;place-items:center}
+.sim-ico svg,.sim-chev svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sim-chev{position:absolute;z-index:2;right:13px;top:50%;width:17px;height:17px;transform:translateY(-50%);pointer-events:none;color:#F5DB9C}
+
+#app .sim-finder input[type=search],#app .sim-finder select{
+  -webkit-appearance:none;appearance:none;width:100%;height:50px;margin:0;border-radius:15px;box-sizing:border-box;
+  font:600 14.5px/1.2 inherit;font-family:inherit;color:#fbf3df;color-scheme:dark;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  border:1px solid rgba(245,219,156,.26);outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.35);
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+#app .sim-finder input[type=search]{padding:0 42px 0 44px}
+#app .sim-finder select{padding:0 38px 0 44px;cursor:pointer;text-overflow:ellipsis;white-space:nowrap}
+#app .sim-finder select option,#app .sim-finder select optgroup{background:#17130b;color:#fbf3df;font-weight:600}
+#app .sim-finder select optgroup{color:#F5DB9C;font-weight:800}
+#app .sim-finder input::placeholder{color:rgba(251,243,223,.5);font-weight:500}
+#app .sim-finder input[type=search]::-webkit-search-cancel-button,#app .sim-finder input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#app .sim-finder input[type=search]:focus,#app .sim-finder select:focus{border-color:#F5DB9C;
+  background:linear-gradient(180deg,rgba(245,219,156,.12),rgba(245,219,156,.05));
+  box-shadow:0 0 0 3px rgba(245,219,156,.17),0 0 26px -6px rgba(245,219,156,.45),inset 0 2px 8px rgba(0,0,0,.3)}
+.sim-clear{position:absolute;z-index:3;right:9px;top:50%;width:28px;height:28px;transform:translateY(-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  font-size:12px;font-weight:800;color:#1d180d;background:linear-gradient(135deg,#fff1c4,#C5A15C);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sim-clear[hidden],.sim-reset[hidden]{display:none}
+
+.sim-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:0 3px;min-height:22px}
+.sim-count{font-size:12.5px;line-height:1.4;color:rgba(251,243,223,.72)}
+.sim-count b{color:#F5DB9C;font-weight:900;font-size:14px;margin-right:2px}
+.sim-reset{flex:none;padding:5px 12px;border-radius:99px;font:700 12px/1 inherit;font-family:inherit;color:#F5DB9C;cursor:pointer;
+  background:rgba(245,219,156,.08);border:1px solid rgba(245,219,156,.35);-webkit-tap-highlight-color:transparent}
+
+@media (max-width:700px){
+  .sim-finder{margin:12px 0 6px;padding:11px;border-radius:19px}
+  .sim-finder-row{grid-template-columns:minmax(0,1fr);gap:9px}
+  #app .sim-finder input[type=search],#app .sim-finder select{height:48px;font-size:14px}
+  .sim-meta{margin-top:9px}
+}
+
+/* light theme */
+html[data-theme="light"] .sim-finder{background:linear-gradient(150deg,#fffdf6,#f6eed8);border-color:rgba(160,120,40,.4);box-shadow:0 18px 36px -26px rgba(120,90,20,.55),inset 0 1px 0 #fff}
+html[data-theme="light"] .sim-ico,html[data-theme="light"] .sim-chev{color:#8a6416}
+html[data-theme="light"] #app .sim-finder input[type=search],html[data-theme="light"] #app .sim-finder select{color:#2a2110;color-scheme:light;background:#fff;border-color:rgba(160,120,40,.35);box-shadow:inset 0 1px 4px rgba(120,90,20,.12)}
+html[data-theme="light"] #app .sim-finder select option,html[data-theme="light"] #app .sim-finder select optgroup{background:#fff;color:#2a2110}
+html[data-theme="light"] #app .sim-finder select optgroup{color:#8a6416}
+html[data-theme="light"] #app .sim-finder input::placeholder{color:rgba(42,33,16,.45)}
+html[data-theme="light"] .sim-count{color:#6b5a38}html[data-theme="light"] .sim-count b{color:#8a6416}
+html[data-theme="light"] .sim-reset{color:#8a6416;background:rgba(160,120,40,.08);border-color:rgba(160,120,40,.4)}
+html[data-theme="light"] .sim-empty{color:#3a2f18;background:rgba(160,120,40,.06);border-color:rgba(160,120,40,.4)}html[data-theme="light"] .sim-empty b{color:#8a6416}
+
+/* ---------- simulation card titles: serif Bengali, soft gold gradient, ornament underline ---------- */
+#app .lab-page .sx-card h3{
+  font-family:"Noto Serif Bengali","Hind Siliguri","Noto Sans Bengali",serif!important;font-weight:700!important;letter-spacing:.005em;
+  color:transparent!important;background:linear-gradient(180deg,#fffaf0 0%,#ffe7a3 52%,#e9bd62 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 7px rgba(233,189,98,.38))}
+#app .lab-page .sx-head{position:relative}
+#app .lab-page .sx-body{position:relative}
+#app .lab-page .sx-card h3::after{content:none}
+#app .lab-page .sx-head::after{content:"";display:block;position:absolute;left:50%;bottom:-6px;width:44px;height:3px;border-radius:3px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,#e9bd62,#fff1c4,#e9bd62,transparent);opacity:.95}
+html[data-theme="light"] #app .lab-page .sx-card h3{background:linear-gradient(180deg,#1c1608 0%,hsl(var(--h) 70% 24%) 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+
+@media (max-width:620px){
+  #app .lab-page .sx-card h3{font-size:13.5px!important;line-height:1.35!important}
+  #app .lab-page .sx-head{padding-bottom:6px;margin-bottom:2px}
+  #app .lab-page .sx-head::after{bottom:0}
+  /* subject badge stays top-left; right side is now clean */
+  #app .lab-page .sx-stage{height:104px}
+}
+@media (min-width:621px){
+  #app .lab-page .sx-card h3{font-size:17.5px;line-height:1.4}
+  #app .lab-page .sx-head{padding-bottom:8px}
+  #app .lab-page .sx-head::after{left:44px;transform:none;bottom:0}
+}
+#app .lab-page.sim-filtering #labCatalogStatus{visibility:hidden}

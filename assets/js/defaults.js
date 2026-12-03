@@ -151,8 +151,7 @@ chapters: [
 ],
 
 home: { sections: [
- {id:'s-ayat-hadith',type:'ayatHadith',on:true,pill:'DAILY REFLECTION',h:'আয়াত/হাদিস',p:'কুরআন ও হাদিস থেকে জ্ঞান, অধ্যবসায় ও নৈতিকতার অনুপ্রেরণা।'},
- {id:'s-motivation',type:'motivation',on:true,pill:'DAILY INSPIRATION',h:'আজকের অনুপ্রেরণা'}
+ {id:'s-ayat-hadith',type:'ayatHadith',on:true,pill:'DAILY AYAT & HADITH',h:'আজকের আয়াত ও হাদিস',p:'কুরআন ও হাদিসের বাণী থেকে প্রতিদিনের শিক্ষা ও অনুপ্রেরণা।'}
 ]},
 
 games: [

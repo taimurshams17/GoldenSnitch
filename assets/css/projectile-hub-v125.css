@@ -1,0 +1,25 @@
+/* Golden Snitch v125 — unified projectile-motion simulation: mode chooser */
+.pmh{display:flex;flex-direction:column;gap:10px;min-width:0}
+#app .pmh-modes{order:0;padding:10px;border-radius:18px;border:1px solid rgba(245,219,156,.28);
+ background:linear-gradient(160deg,rgba(245,219,156,.09),rgba(255,255,255,.015));box-shadow:0 10px 26px -18px rgba(0,0,0,.9)}
+#app .pmh-modes-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px;color:#F5DB9C;font-size:12px;font-weight:800;letter-spacing:.03em}
+#app .pmh-modes-head b{padding:2px 9px;border-radius:999px;background:rgba(245,219,156,.14);border:1px solid rgba(245,219,156,.3);font-size:11px}
+#app .pmh-modes-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:760px){#app .pmh-modes-grid{grid-template-columns:repeat(4,1fr)}}
+#app .gs-sim-page .pmh-mode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:0!important;width:100%;
+ padding:10px 10px 11px!important;text-align:left;border-radius:14px!important;cursor:pointer;color:rgba(242,235,221,.85)!important;
+ border:1px solid rgba(245,219,156,.2)!important;background:rgba(255,255,255,.03)!important;box-shadow:none!important;transition:border-color .2s,background .2s,transform .15s}
+#app .gs-sim-page .pmh-mode:active{transform:scale(.98)}
+#app .gs-sim-page .pmh-mode.on{border-color:rgba(245,219,156,.85)!important;background:linear-gradient(160deg,rgba(245,219,156,.22),rgba(245,219,156,.06))!important;
+ box-shadow:0 0 0 1px rgba(245,219,156,.35),0 8px 20px -12px rgba(245,219,156,.6)!important;color:#fff!important}
+#app .pmh-ico{width:30px;height:30px;color:#F5DB9C;display:block}
+#app .pmh-ico svg{width:100%;height:100%;display:block}
+#app .pmh-mt{display:flex;flex-direction:column;gap:2px;min-width:0}
+#app .pmh-mt b{font-size:13px;line-height:1.35;font-weight:800;color:inherit}
+#app .pmh-mt small{font-size:10.5px;line-height:1.35;color:rgba(242,235,221,.62)}
+#app .pmh-no{position:absolute;top:8px;right:9px;font-style:normal;font-size:11px;font-weight:800;color:rgba(245,219,156,.7)}
+#app .pmh-mode.on .pmh-no{color:#F5DB9C}
+#app .pmh-concept{padding:12px 14px;border-radius:16px;border:1px solid rgba(245,219,156,.2);background:linear-gradient(160deg,rgba(245,219,156,.07),rgba(255,255,255,.015))}
+#app .pmh-concept h4{margin:0 0 6px;font-size:14px;color:#F5DB9C}
+#app .pmh-concept p{margin:4px 0;font-size:12.5px;line-height:1.65;color:rgba(242,235,221,.85)}
+#app .pmh-concept b{color:#F5DB9C}

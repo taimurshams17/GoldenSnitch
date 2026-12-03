@@ -1,6 +1,6 @@
 /* GOLDEN SNITCH — Homepage (everything BELOW the hero).
- * Renders: onboarding path · interactive feature tour · feature grid · utility links · Student Hub showcase (hs9) ·
- * daily inspiration + ayah/hadith. Retired homepage sections are not rendered.
+ * Renders: onboarding path · auto-playing feature previews · Student Hub showcase (hs9) · daily Ayah/Hadith.
+ * Retired homepage sections are not rendered.
  * The hero is rendered by app.js (secHero) and is not touched here.
  * Pure CSS/SVG animation; no libraries. Animations only run while on-screen, tab visible and
  * motion allowed. Every route used here exists in the site (Labs, Graph Lab, Game Room, Library,
@@ -11,7 +11,7 @@
   var CFG = {
     useNewHomepage: U.useNewHomepage !== false,
     autoplay: +U.showcaseAutoplayMs > 1500 ? +U.showcaseAutoplayMs : 6500,
-    nw: Object.assign({ onboarding: true, showcase: true, featureGrid: true, utilityLinks: true, dailySpark: true, hubShowcase: true }, U['new'] || {})
+    nw: Object.assign({ onboarding: true, showcase: true, dailySpark: true, hubShowcase: true }, U['new'] || {})
   };
   var X = null; // render context supplied by app.js
 
@@ -28,13 +28,6 @@
     pad: '<path d="M7 8h10a4 4 0 0 1 4 4.3l-.5 3.4a2.4 2.4 0 0 1-4.2 1.2L15 15.5H9L7.7 17a2.4 2.4 0 0 1-4.2-1.2L3 12.3A4 4 0 0 1 7 8Z"/><path d="M8 10.8v2.4M6.8 12h2.4M15.5 11.2h.01M17.5 13h.01"/>',
     graph: '<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5 4.5-6"/>',
     hub: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.3v4.4c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.4"/>',
-    calc: '<rect x="5" y="2.8" width="14" height="18.4" rx="2.2"/><path d="M8 6.5h8M8.3 11h.1M12 11h.1M15.7 11h.1M8.3 15h.1M12 15h.1M15.7 15h.1M8.3 18.5h.1M12 18.5h.1"/>',
-    mark: '<path d="M7 4h10v16l-5-3.5L7 20z"/>',
-    shelf: '<path d="M5 4v16M10 4v16M15 5l3.5 15"/><path d="M3 20h18"/>',
-    bolt: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
-    medal: '<circle cx="12" cy="15" r="5"/><path d="M8.5 10 6.5 3h4l1.5 3 1.5-3h4l-2 7"/>',
-    pulse: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
-    crown: '<path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.5 9.5h-14z"/>',
     arrow: '<path d="M7 17 17 7M9 7h8v8"/>'
   };
   function ico(n, c) { return '<svg class="' + (c || 'hx-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (IC[n] || '') + '</svg>'; }
@@ -191,72 +184,31 @@
       { k: 'prog', tab: 'Progress', bn: 'অগ্রগতি', ic: 'bars', t: 'অগ্রগতি চোখের সামনে', d: 'XP, লেভেল, ব্যাজ ও গত ৭ দিনের শেখায় নিজের পথচলা অনুসরণ করুন।', pts: ['XP ও লেভেল', 'ব্যাজ', '৭ দিনের শেখা'], cta: 'View My Progress', href: '#/progress', sc: SC.prog, live: true }
     ];
     var tabs = T.map(function (x, i) {
-      return '<button type="button" role="tab" class="hx-tab' + (i ? '' : ' is-on') + '" style="--pc:' + AC[x.k] + '" id="hxTab' + i + '" aria-controls="hxPanel' + i + '" aria-selected="' + (i ? 'false' : 'true') + '" tabindex="' + (i ? '-1' : '0') + '" data-i="' + i + '">' + ico(x.ic, 'hx-i hx-tab-i') + '<b>' + x.tab + '</b><small>' + E(x.bn) + '</small><i class="hx-bar" aria-hidden="true"><u></u></i></button>';
+      return '<div class="hx-tab' + (i ? '' : ' is-on') + '" role="listitem" style="--pc:' + AC[x.k] + '">' + ico(x.ic, 'hx-i hx-tab-i') + '<b>' + x.tab + '</b><small>' + E(x.bn) + '</small><i class="hx-bar" aria-hidden="true"><u></u></i></div>';
     }).join('');
     var panels = T.map(function (x, i) {
       var live = x.live ? '<p class="hx-liveline">আপনার এখনকার লেভেল: <b>Lv ' + bn(s.level) + '</b> · <b>' + bn(s.xp) + ' XP</b>' + (s.streak ? ' · স্ট্রিক <b>' + bn(s.streak) + '</b>' : '') + '</p>' : '';
-      return '<div class="hx-panel' + (i ? '' : ' is-on') + '" style="--pc:' + AC[x.k] + '" role="tabpanel" id="hxPanel' + i + '" aria-labelledby="hxTab' + i + '"' + (i ? ' hidden' : '') + '>' +
+      return '<div class="hx-panel' + (i ? '' : ' is-on') + '" style="--pc:' + AC[x.k] + '"' + (i ? ' hidden' : '') + '>' +
         '<div class="hx-info"><span class="hx-count">' + bn(String(i + 1).padStart(2, '0')) + ' / ' + bn('06') + '</span><h3 class="hx-ph">' + E(x.t) + '</h3><p class="hx-pd">' + E(x.d) + '</p>' +
         '<ul class="hx-pts">' + x.pts.map(function (p) { return '<li>' + E(p) + '</li>'; }).join('') + '</ul>' + live +
         '<a class="hx-cta hx-cta-t" href="' + x.href + '">' + E(x.cta) + ' ' + ico('arrow', 'hx-i hx-cta-i') + '</a></div>' +
         '<div class="hx-stage" aria-hidden="true">' + x.sc() + '</div></div>';
     }).join('');
     return '<section class="hx-sec hx-tour" aria-labelledby="hxTourT"><div class="w">' +
-      head('INTERACTIVE TOUR', 'এক নজরে দেখে নিন, কীভাবে শেখা যায়', 'ট্যাব বদলে প্রতিটি ফিচারের একটি ছোট প্রিভিউ দেখুন।', 'hxTourT') +
-      '<div class="hx-show hx-glass hx-rise is-off" data-hx-tour style="--hx-dur:' + CFG.autoplay + 'ms"><div class="hx-tabs" role="tablist" aria-label="Golden Snitch features">' + tabs + '</div><div class="hx-panels">' + panels + '</div></div>' +
+      head('INTERACTIVE TOUR', 'এক নজরে দেখে নিন, কীভাবে শেখা যায়', 'প্রতিটি ফিচারের অ্যানিমেটেড প্রিভিউ নিজে থেকেই বদলাবে।', 'hxTourT') +
+      '<div class="hx-show hx-glass hx-rise is-off" data-hx-tour style="--hx-dur:' + CFG.autoplay + 'ms"><div class="hx-tabs" role="list" aria-label="ফিচার প্রিভিউ">' + tabs + '</div><div class="hx-panels">' + panels + '</div></div>' +
       '</div></section>';
   }
 
-  /* ---------- PART 3 · feature grid (+ utilities) ---------- */
-  var ART = {
-    sim: '<svg viewBox="0 0 96 56" class="hx-art" focusable="false"><path class="faint" d="M22 44A30 30 0 0 1 74 44" fill="none" stroke-width="1.6" stroke-dasharray="2 4"/><g class="pn"><path class="ac-s" d="M48 6V38" stroke-width="2"/><circle class="hi-f" cx="48" cy="42" r="7"/></g><circle class="ac-f" cx="48" cy="6" r="3"/><path class="ax" d="M20 52H76" stroke-width="2" stroke-linecap="round"/></svg>',
-    graph: '<svg viewBox="0 0 96 56" class="hx-art" focusable="false"><path class="ax" d="M12 6V48H88" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="trail ac-s" pathLength="1" stroke-dasharray="1 0" d="M14 40C26 40 30 14 44 18S58 42 68 30 80 12 88 12" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="hi-f" cx="88" cy="12" r="3.2"/></svg>',
-    game: '<svg viewBox="0 0 96 56" class="hx-art" focusable="false"><path class="ac-s" d="M26 14h44a14 14 0 0 1 14 15l-2 13a8 8 0 0 1-14 4l-5-7H33l-5 7a8 8 0 0 1-14-4L12 29a14 14 0 0 1 14-15Z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path class="hi-s" d="M30 24v10M25 29h10" stroke-width="2.4" stroke-linecap="round"/><circle class="hs-bl hi-f" style="--k:0" cx="64" cy="26" r="3.6"/><circle class="hs-bl ac-f" style="--k:1" cx="72" cy="33" r="3.6"/></svg>',
-    hub: '<svg viewBox="0 0 96 56" class="hx-art" focusable="false"><circle class="trk-s" cx="26" cy="28" r="17" fill="none" stroke-width="5"/><circle class="rg ac-s" cx="26" cy="28" r="17" fill="none" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-90 26 28)"/><rect class="trk" x="54" y="14" width="34" height="6" rx="3"/><rect class="trk" x="54" y="26" width="26" height="6" rx="3"/><rect class="trk" x="54" y="38" width="30" height="6" rx="3"/></svg>',
-    short: '<svg viewBox="0 0 96 56" class="hx-art" focusable="false"><g class="bm"><path class="hi-f" d="M30 4 14 32h13l-4 20 24-30H34z"/></g><rect class="hs-ln" style="--k:0" x="54" y="14" width="30" height="5" rx="2.5"/><rect class="hs-ln" style="--k:1" x="54" y="26" width="24" height="5" rx="2.5"/><rect class="hs-ln" style="--k:2" x="54" y="38" width="28" height="5" rx="2.5"/></svg>',
-    prog: '<svg viewBox="0 0 96 56" class="hx-art" focusable="false"><path class="ax" d="M10 50H86" stroke-width="2" stroke-linecap="round"/><rect class="br ac-f" style="--k:0" x="16" y="30" width="12" height="20" rx="3"/><rect class="br ac-f" style="--k:1" x="34" y="22" width="12" height="28" rx="3"/><rect class="br ac-f" style="--k:2" x="52" y="26" width="12" height="24" rx="3"/><rect class="br hi-f" style="--k:3" x="70" y="8" width="12" height="42" rx="3"/></svg>'
-  };
-  function grid(s) {
-    var F = [
-      { k: 'sim', ic: 'flask', t: 'ইন্টারঅ্যাক্টিভ ল্যাব', en: 'Enchanted Labs', d: 'চলক বদলে নিজেই পরীক্ষা চালান, ফল দেখুন।', m: cnt(s.labs, 'টি সিমুলেশন'), href: '#/lab' },
-      { k: 'graph', ic: 'graph', t: 'গ্রাফ ল্যাব', en: 'Graph Lab', d: 'গ্রাফ এঁকে ফাংশনের আচরণ চোখে দেখুন।', m: cnt(s.graphs, 'টি গ্রাফ'), href: '#/graphs' },
-      { k: 'game', ic: 'pad', t: 'গেম রুম', en: 'Game Room', d: 'গেম ও কুইজে খেলতে খেলতে জ্ঞান যাচাই করুন।', m: cnt(s.games + s.quiz, 'টি গেম ও কুইজ'), href: '#/play' },
-      { k: 'hub', ic: 'hub', t: 'স্টুডেন্ট হাব', en: 'Library', d: 'প্ল্যানার, ফোকাস টাইমার, এক্সাম সেন্টারসহ টুল।', m: cnt(s.tools, 'টি টুল'), href: '#/hub' },
-      { k: 'short', ic: 'bolt', t: 'শর্টকাট ট্রিকস', en: 'Shortcut Tricks', d: 'দ্রুত সূত্র ও পরীক্ষার কৌশল, সব অধ্যায়ের।', m: 'দ্রুত সূত্র', href: '#/shortcuts' },
-      { k: 'prog', ic: 'bars', t: 'আমার অগ্রগতি', en: 'Progress', d: 'XP, লেভেল ও ব্যাজে শেখার পথ অনুসরণ করুন।', m: 'Lv ' + bn(s.level) + ' · ' + bn(s.xp) + ' XP', href: '#/progress' }
-    ];
-    var U2 = [
-      ['mark', 'Common Room', '#/study-space'], ['pulse', 'Oracle Insights', '#/analytics'], ['calc', 'Formula Solver', '#/solver'],
-      ['shelf', 'Reference Shelf', '#/reference'], ['crown', 'House Cup', '#/leaderboard'], ['medal', 'Progress Card', '#/share-card']
-    ];
-    return '<section class="hx-sec hx-feat" aria-labelledby="hxFeatT"><div class="w">' +
-      head('EVERYTHING IN ONE PLACE', 'Golden Snitch-এ যা যা করা যায়', 'ছয়টি মূল ফিচার ও কয়েকটি দরকারি টুল—এক নজরে।', 'hxFeatT') +
-      (CFG.nw.featureGrid ? '<div class="hx-grid" data-hx-live>' + F.map(function (f, i) {
-        return '<a class="hx-tile hx-rise" style="--i:' + i + ';--fc:' + AC[f.k] + '" href="' + f.href + '" aria-label="' + E(f.t + ' — ' + f.d) + '"><span class="hx-art-wrap" aria-hidden="true">' + ART[f.k] + '</span>' +
-          '<span class="hx-trow"><b>' + E(f.t) + '</b></span><span class="hx-tmeta">' + (f.m ? E(f.m) : E(f.en)) + '</span>' +
-          '<span class="hx-td">' + E(f.d) + '</span><span class="hx-go">Explore ' + ico('arrow', 'hx-i hx-go-i') + '</span></a>';
-      }).join('') + '</div>' : '') +
-      (CFG.nw.utilityLinks ? '<div class="hx-utils hx-rise" aria-label="দরকারি টুল"><span class="hx-ulab">আরও দরকারি</span>' + U2.map(function (u) {
-        return '<a class="hx-util" href="' + u[2] + '">' + ico(u[0]) + '<span>' + E(u[1]) + '</span></a>';
-      }).join('') + '</div>' : '') +
-      '</div></section>';
-  }
-
-  /* ---------- PART 4 · selected old sections, redesigned ---------- */
+  /* ---------- PART 3 · Daily Ayat & Hadith ---------- */
   function spark(byId) {
-    var mot = byId['s-motivation'], ah = byId['s-ayat-hadith'] && window.CL_AH;
-    if (!mot && !ah) return '';
-    var q = safe(function () { return X.quote(); }, null);
-    var qHtml = '';
-    if (mot && q) {
-      var lang = /[ঀ-৿]/.test(q[0]) ? 'bn' : 'en';
-      qHtml = '<article class="hx-quote hx-glass hx-rise"><span class="hx-qmark" aria-hidden="true">“</span><i class="hx-tw hx-tw1" aria-hidden="true"></i><i class="hx-tw hx-tw2" aria-hidden="true"></i><span class="hx-qlab"><i></i>' + E(mot.pill || 'DAILY INSPIRATION') + '</span><blockquote lang="' + lang + '"><p>' + E(q[0]) + '</p></blockquote><p class="hx-by">— ' + E(q[1]) + '</p></article>';
-    }
-    var ahHtml = '';
-    if (ah) { ahHtml = '<div class="hx-reflect hx-rise" style="--i:1">' + safe(function () { return window.CL_AH.render(byId['s-ayat-hadith']); }, '') + '</div>'; }
+    var section = byId['s-ayat-hadith'];
+    if (!section || !window.CL_AH) return '';
+    var content = safe(function () { return window.CL_AH.render(section); }, '');
+    if (!content) return '';
     return '<section class="hx-sec hx-spark" aria-labelledby="hxSparkT"><div class="w">' +
-      head('DAILY SPARK', 'আজকের অনুপ্রেরণা', '', 'hxSparkT') +
-      '<div class="hx-spark-grid' + (qHtml && ahHtml ? '' : ' is-one') + '">' + qHtml + ahHtml + '</div></div></section>';
+      head('DAILY AYAT & HADITH', 'আজকের আয়াত ও হাদিস', 'কুরআন ও হাদিসের বাণী থেকে প্রতিদিনের শিক্ষা ও অনুপ্রেরণা।', 'hxSparkT') +
+      '<div class="hx-spark-grid is-one"><div class="hx-reflect hx-rise">' + content + '</div></div></div></section>';
   }
 
   /* ---------- PART 4 · Student Hub showcase — "The Room of Requirement" ----------
@@ -449,11 +401,10 @@
   function render(p) {
     X = p.ctx || X || {};
     var secs = p.sections || [], byId = {}, out = '', s = stats();
-    secs.forEach(function (x) { if (x && (x.id === 's-ayat-hadith' || x.id === 's-motivation')) byId[x.id] = x; });
+    secs.forEach(function (x) { if (x && x.id === 's-ayat-hadith') byId[x.id] = x; });
     out += '<div class="hx-home" data-hx-home data-hx-live>';
     if (CFG.nw.onboarding) out += onboarding(s);
     if (CFG.nw.showcase) out += tour(s);
-    if (CFG.nw.featureGrid || CFG.nw.utilityLinks) out += grid(s);
     if (CFG.nw.hubShowcase) out += hubShowcase();
     out += '</div>';
     out += '<div class="hx-home hx-home-b" data-hx-home data-hx-live>';
@@ -511,19 +462,6 @@
     document.addEventListener('visibilitychange', liveSync);
     cleanup.push(function () { document.removeEventListener('visibilitychange', liveSync); });
 
-    /* pointer-follow glow + soft tilt on feature tiles (fine pointers only) */
-    var g = scope.querySelector('.hx-grid');
-    if (g && !rm && mql('(hover:hover) and (pointer:fine)').matches) {
-      var mv = function (e) {
-        var t = e.target.closest && e.target.closest('.hx-tile'); if (!t) return;
-        var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        t.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        t.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg');
-      };
-      var lv = function (e) { var t = e.target.closest && e.target.closest('.hx-tile'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); } };
-      g.addEventListener('pointermove', mv); g.addEventListener('pointerout', lv);
-      cleanup.push(function () { g.removeEventListener('pointermove', mv); g.removeEventListener('pointerout', lv); });
-    }
 
     var t = scope.querySelector('[data-hx-tour]');
     if (t) mountTour(t, rm, IO);
@@ -532,29 +470,20 @@
 
   function mountTour(el, rm, IO) {
     var tabs = [].slice.call(el.querySelectorAll('.hx-tab')), panels = [].slice.call(el.querySelectorAll('.hx-panel'));
-    var n = tabs.length, cur = 0, hold = false, vis = false, fine = mql('(hover:hover) and (pointer:fine)').matches;
+    var n = tabs.length, cur = 0, hold = false, vis = false;
     function smil(on) { var sv = panels[cur] && panels[cur].querySelectorAll('svg'); if (!sv) return; [].forEach.call(sv, function (s) { try { on ? s.unpauseAnimations() : s.pauseAnimations(); } catch (e) { } }); }
     function sync() {
       var off = !vis || document.hidden || rm;
       el.classList.toggle('is-off', off); el.classList.toggle('is-hold', hold); el.classList.toggle('is-static', rm);
       smil(!off);
     }
-    function sel(i, focus) {
-      i = (i + n) % n; if (i === cur) { if (focus) tabs[i].focus(); return; }
-      tabs[cur].classList.remove('is-on'); tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].tabIndex = -1; panels[cur].classList.remove('is-on'); panels[cur].hidden = true;
+    function sel(i) {
+      i = (i + n) % n; if (i === cur) return;
+      tabs[cur].classList.remove('is-on'); panels[cur].classList.remove('is-on'); panels[cur].hidden = true;
       cur = i;
-      tabs[cur].classList.add('is-on'); tabs[cur].setAttribute('aria-selected', 'true'); tabs[cur].tabIndex = 0; panels[cur].hidden = false; panels[cur].classList.add('is-on');
-      if (focus) tabs[cur].focus();
+      tabs[cur].classList.add('is-on'); panels[cur].hidden = false; panels[cur].classList.add('is-on');
       sync();
     }
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { sel(i); });
-      b.addEventListener('keydown', function (e) {
-        var k = e.key; if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); sel(cur + 1, true); }
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); sel(cur - 1, true); }
-        else if (k === 'Home') { e.preventDefault(); sel(0, true); } else if (k === 'End') { e.preventDefault(); sel(n - 1, true); }
-      });
-    });
     el.addEventListener('animationend', function (e) { if (e.animationName === 'hxTabFill' && e.target.closest('.hx-tab') === tabs[cur]) sel(cur + 1); });
     /* v144: hovering the box no longer pauses the auto-advance (keyboard focus still does) */
     el.addEventListener('focusin', function (e) { try { if (e.target.matches(':focus-visible')) { hold = true; sync(); } } catch (x) { } });

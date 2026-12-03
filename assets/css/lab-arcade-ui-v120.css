@@ -1,0 +1,163 @@
+/* v119 — Simulation identity, subject selection clarity and non-gold Arcade choices. */
+#app .lab-page .lab-page-title{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:0 auto 20px;padding:8px 8px 14px;text-align:center}
+#app .lab-page .lab-page-title h1{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(7px,1.8vw,15px);margin:0;font-family:Inter,Manrope,system-ui,sans-serif;font-size:clamp(25px,4.2vw,40px);font-weight:900;line-height:1.1;letter-spacing:.035em;text-align:center;color:#eaf4ff;text-shadow:0 5px 26px rgba(37,99,235,.18)}
+#app .lab-page .lab-title-name{background:linear-gradient(100deg,#f1f7ff 5%,#a9d5ff 47%,#d7c9ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .lab-page .lab-title-divider{color:#6ee7d8;font-weight:500;opacity:.9}
+#app .lab-page .lab-title-section{background:linear-gradient(100deg,#6ee7d8,#60a5fa 54%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.105em}
+#app .lab-page .lab-page-title:after{content:"";display:block;width:min(240px,54vw);height:2px;margin-top:5px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(96,165,250,.9),rgba(110,231,216,.9),transparent);box-shadow:0 0 18px rgba(96,165,250,.28)}
+#app .lab-page .lab-page-hint{margin:0;color:var(--muted,#aabed1);font-size:clamp(12px,1.7vw,14px);font-weight:600;letter-spacing:.015em}
+#app .lab-page .subject-chooser{gap:12px}
+#app .lab-page .subject-choice{--subject-accent:#60a5fa;--subject-deep:#1d4ed8;position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:13px 14px;border:1px solid color-mix(in srgb,var(--subject-accent) 43%,transparent);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--subject-accent) 13%,rgba(11,20,34,.96)),rgba(8,15,27,.94) 72%);box-shadow:0 9px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;}
+#app .lab-page .subject-choice:before{content:"";position:absolute;inset:auto -20% -65% 20%;height:90px;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--subject-accent) 29%,transparent),transparent 70%);opacity:.7;z-index:-1;transition:transform .3s ease,opacity .3s ease}
+#app .lab-page .subject-choice:after{content:"↗";position:absolute;right:11px;top:9px;display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:color-mix(in srgb,var(--subject-accent) 17%,transparent);color:var(--subject-accent);font-size:14px;font-weight:900;animation:labChoiceNudge 2.6s ease-in-out infinite}
+#app .lab-page .subject-choice-phy{--subject-accent:#60a5fa;--subject-deep:#2563eb}
+#app .lab-page .subject-choice-chem{--subject-accent:#34d399;--subject-deep:#0f766e}
+#app .lab-page .subject-choice-math{--subject-accent:#c4b5fd;--subject-deep:#7c3aed}
+#app .lab-page .subject-choice b{color:var(--subject-accent);font-weight:850}
+#app .lab-page .subject-choice small{color:color-mix(in srgb,var(--subject-accent) 73%,#e5edf7);font-weight:700}
+#app .lab-page .subject-choice:focus-visible{outline:3px solid var(--subject-accent);outline-offset:3px}
+#app .lab-page .subject-choice:hover{transform:translateY(-3px);border-color:var(--subject-accent);box-shadow:0 13px 28px color-mix(in srgb,var(--subject-accent) 20%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
+#app .lab-page .subject-choice:hover:before{transform:translateY(-10px) scale(1.1);opacity:1}
+#app .lab-page .subject-choice.on{border-color:var(--subject-accent);background:linear-gradient(145deg,color-mix(in srgb,var(--subject-accent) 21%,rgba(11,20,34,.96)),rgba(8,15,27,.96) 74%);box-shadow:0 0 0 1px color-mix(in srgb,var(--subject-accent) 25%,transparent),0 12px 28px color-mix(in srgb,var(--subject-accent) 18%,transparent)}
+#app .lab-page .subject-choice-visual{border:1px solid color-mix(in srgb,var(--subject-accent) 36%,transparent);border-radius:14px;background:color-mix(in srgb,var(--subject-accent) 10%,rgba(4,12,22,.5));}
+#app .lab-page .subject-choice-visual svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--subject-accent) 30%,transparent))}
+#app .lab-page .subject-choice-phy .atom-orbit,#app .lab-page .subject-choice-phy .atom-electron{stroke:#60a5fa;fill:#60a5fa}
+#app .lab-page .subject-choice-chem .chem-bond{stroke:#34d399}
+#app .lab-page .subject-choice-chem .chem-node{fill:#34d399}
+#app .lab-page .subject-choice-math .math-axis,#app .lab-page .subject-choice-math .math-grid{stroke:#a78bfa}
+#app .lab-page .subject-choice-math .math-curve{stroke:#c4b5fd}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"]{--mc:#60a5fa!important;--mc2:#8b5cf6!important;border-color:rgba(96,165,250,.55)!important;background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(139,92,246,.11))!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"]{--mc:#34d399!important;--mc2:#06b6d4!important;border-color:rgba(52,211,153,.55)!important;background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(6,182,212,.11))!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"] .ga-mode-icon{background:rgba(96,165,250,.18)!important;color:#93c5fd!important;box-shadow:0 0 20px rgba(96,165,250,.16)}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"] .ga-mode-icon{background:rgba(52,211,153,.18)!important;color:#6ee7b7!important;box-shadow:0 0 20px rgba(52,211,153,.16)}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"]:hover{box-shadow:0 12px 28px rgba(37,99,235,.2)!important}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"]:hover{box-shadow:0 12px 28px rgba(16,185,129,.2)!important}
+@keyframes labChoiceNudge{0%,75%,100%{transform:translateY(0);opacity:.68}84%{transform:translateY(-3px);opacity:1}92%{transform:translateY(0);opacity:.9}}
+/* Make both animal photographs visible even when the browser serves them from cache immediately. */
+#app .chase-motion-stage .chase-animal img[data-loaded="1"]{display:block!important;opacity:1!important;visibility:visible!important}
+#app .chase-motion-stage .chase-animal:not(.chase-image-missing) .chase-animal-fallback{display:none!important}
+#app .chase-motion-stage .chase-animal.chase-image-missing .chase-animal-fallback{display:grid!important;opacity:1!important}
+#app .chase-motion-stage .chase-animal.chase-running img{animation:chaseImageStride .26s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes chaseImageStride{from{transform:translateY(0) rotate(-.7deg) scaleY(.985)}to{transform:translateY(-2px) rotate(.7deg) scaleY(1.01)}}
+@media(max-width:600px){#app .lab-page .lab-page-title{margin-bottom:14px;padding-bottom:10px}#app .lab-page .subject-chooser{gap:8px}#app .lab-page .subject-choice{min-height:100px;padding:10px 9px;border-radius:15px}#app .lab-page .subject-choice:after{right:7px;top:7px;width:20px;height:20px}#app .lab-page .subject-choice-visual{width:47px;height:47px}}
+@media(prefers-reduced-motion:reduce){#app .lab-page .subject-choice:after{animation:none!important}#app .lab-page .subject-choice{transition:none!important}#app .chase-motion-stage .chase-animal img{animation:none!important}}
+
+
+/* Two clearly distinct, centered Arcade choices (Games and Quiz). */
+#app .arcade-page .ga-mode-deck{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:min(100%,760px)!important;margin:0 auto 18px!important;}
+#app .arcade-page .ga-mode-deck>.ga-mode-card{display:grid!important;grid-template-columns:46px minmax(0,1fr) auto!important;align-items:center!important;justify-content:stretch!important;min-height:92px!important;padding:14px 16px!important;border-radius:18px!important;text-align:left!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"] .ga-mode-copy b{color:#bfdbfe!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"] .ga-mode-copy b{color:#a7f3d0!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="games"]>strong{background:rgba(96,165,250,.18)!important;color:#bfdbfe!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card[data-ga-mode="quiz"]>strong{background:rgba(52,211,153,.18)!important;color:#a7f3d0!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card.is-active{box-shadow:0 0 0 1px currentColor,0 12px 28px rgba(15,23,42,.2)!important;}
+#app .arcade-page .ga-mode-deck .ga-mode-card:hover{transform:translateY(-3px)!important;}
+@media(max-width:600px){#app .arcade-page .ga-mode-deck{gap:9px!important;margin-bottom:14px!important}#app .arcade-page .ga-mode-deck>.ga-mode-card{grid-template-columns:34px minmax(0,1fr) auto!important;min-height:76px!important;padding:10px 9px!important;border-radius:14px!important;gap:7px!important}#app .arcade-page .ga-mode-deck .ga-mode-icon{width:31px!important;height:31px!important;font-size:16px!important}#app .arcade-page .ga-mode-deck .ga-mode-copy b{font-size:12px!important}#app .arcade-page .ga-mode-deck .ga-mode-card>strong{min-width:20px!important;height:20px!important}}
+@media(prefers-reduced-motion:reduce){#app .arcade-page .ga-mode-deck .ga-mode-card{transition:none!important}#app .arcade-page .ga-mode-deck .ga-mode-card:hover{transform:none!important}}
+
+/* v120 — clean one-line Simulation masthead and refined subject-card motion. */
+#app .lab-page>header.lab-page-title{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;min-height:0!important;margin:0 auto 20px!important;padding:4px 0 10px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;text-align:center!important;
+}
+#app .lab-page>header.lab-page-title:before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+#app .lab-page .lab-page-title h1{
+  display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+  gap:clamp(5px,1.25vw,13px)!important;width:max-content!important;max-width:100%!important;margin:0!important;padding:0!important;
+  white-space:nowrap!important;font-size:clamp(15px,4.6vw,38px)!important;line-height:1.12!important;letter-spacing:.012em!important;
+}
+#app .lab-page .lab-title-name,#app .lab-page .lab-title-divider,#app .lab-page .lab-title-section{display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important}
+#app .lab-page .lab-title-section{letter-spacing:.055em!important}
+#app .lab-page .lab-page-hint{margin:7px 0 0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#app .lab-page .subject-choice{
+  border-color:color-mix(in srgb,var(--subject-accent) 39%,rgba(255,255,255,.12))!important;
+  background:linear-gradient(145deg,rgba(16,29,48,.98),rgba(8,15,27,.97) 76%)!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.075)!important;
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .32s ease,box-shadow .32s ease!important;
+}
+#app .lab-page .subject-choice:after{animation:none!important;opacity:.78!important;transform:none!important;transition:transform .25s ease,background .25s ease!important}
+#app .lab-page .subject-choice:hover:after{transform:translate(1px,-1px)!important}
+#app .lab-page .subject-choice-phy{--subject-accent:#73b8ff;--subject-deep:#2869b8}
+#app .lab-page .subject-choice-chem{--subject-accent:#55dfb4;--subject-deep:#168c72}
+#app .lab-page .subject-choice-visual{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid color-mix(in srgb,var(--subject-accent) 38%,rgba(255,255,255,.14))!important;
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--subject-accent) 17%,transparent),transparent 69%),linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.11),0 7px 19px color-mix(in srgb,var(--subject-accent) 11%,transparent)!important;
+  transition:transform .42s cubic-bezier(.2,.7,.2,1),box-shadow .42s ease!important;
+}
+#app .lab-page .subject-choice-visual:after{content:"";position:absolute;inset:1px;border:1px solid rgba(255,255,255,.045);border-radius:inherit;pointer-events:none}
+#app .lab-page .subject-choice:hover .subject-choice-visual{transform:translateY(-2px) scale(1.035)!important;box-shadow:inset 0 1px rgba(255,255,255,.14),0 10px 24px color-mix(in srgb,var(--subject-accent) 17%,transparent)!important}
+#app .lab-page .subject-choice-visual-phy{color:#8dc7ff!important;animation:labPhysicsFloat 6.2s ease-in-out infinite}
+#app .lab-page .subject-choice-phy .atom-orbit{stroke:#8dc7ff!important;stroke-width:1.8!important;opacity:.82!important}
+#app .lab-page .subject-choice-phy .orbit-one{animation:cl-atom-spin 18s linear infinite!important}
+#app .lab-page .subject-choice-phy .orbit-two{animation:cl-atom-spin 24s linear infinite reverse!important}
+#app .lab-page .subject-choice-phy .orbit-three{animation:cl-atom-spin 30s linear infinite!important}
+#app .lab-page .subject-choice-phy .atom-core{fill:#e7f4ff!important;filter:drop-shadow(0 0 5px rgba(115,184,255,.72))!important;transform-box:fill-box;transform-origin:center;animation:labAtomBreath 3.8s ease-in-out infinite}
+#app .lab-page .subject-choice-phy .atom-electron{fill:#b9e1ff!important;stroke:#f7fbff!important;stroke-width:1.25!important;transform-origin:50px 50px;animation:cl-electron-spin 7s linear infinite!important}
+#app .lab-page .subject-choice-visual-chem{color:#75e8c7!important;animation:labChemFloat 6.8s ease-in-out infinite}
+#app .lab-page .subject-choice-chem .chem-bond{stroke:#72e5c5!important;stroke-width:3.3!important;opacity:.86!important}
+#app .lab-page .subject-choice-chem .chem-bond-two{stroke-dasharray:5 5!important;animation:cl-bond-flow 5.4s linear infinite!important}
+#app .lab-page .subject-choice-chem .chem-node{stroke:rgba(239,255,250,.85)!important;stroke-width:1.7!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))!important;transform-box:fill-box;transform-origin:center;animation:labChemNode 4.2s ease-in-out infinite alternate}
+#app .lab-page .subject-choice-chem .node-a{fill:#72e5c5!important;animation-delay:-1.2s}
+#app .lab-page .subject-choice-chem .node-b{fill:#a7f3d0!important;animation-delay:-.2s}
+#app .lab-page .subject-choice-chem .node-c{fill:#5bc9e8!important;animation-delay:-2.1s}
+#app .lab-page .subject-choice-chem .node-d{fill:#d1fae5!important;animation-delay:-2.8s}
+#app .lab-page .subject-choice-chem .chem-pulse{stroke:#8ff0d4!important;stroke-width:2.2!important;animation:labChemPulse 3.4s ease-out infinite!important}
+#app .lab-page .subject-choice-phy.on{box-shadow:0 0 0 1px rgba(115,184,255,.22),0 14px 30px rgba(49,119,194,.15),inset 0 1px rgba(255,255,255,.1)!important}
+#app .lab-page .subject-choice-chem.on{box-shadow:0 0 0 1px rgba(85,223,180,.22),0 14px 30px rgba(22,140,114,.15),inset 0 1px rgba(255,255,255,.1)!important}
+@keyframes labPhysicsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes labChemFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(1deg)}}
+@keyframes labAtomBreath{0%,100%{transform:scale(.94)}50%{transform:scale(1.13)}}
+@keyframes labChemNode{from{transform:scale(.96)}to{transform:scale(1.055)}}
+@keyframes labChemPulse{0%{opacity:.55;transform:scale(.72)}72%,100%{opacity:0;transform:scale(1.42)}}
+@media(max-width:600px){
+  #app .lab-page>header.lab-page-title{margin-bottom:14px!important;padding:3px 0 8px!important}
+  #app .lab-page .lab-page-title h1{font-size:clamp(14px,4.55vw,19px)!important;gap:5px!important;letter-spacing:0!important}
+  #app .lab-page .lab-title-section{letter-spacing:.035em!important}
+  #app .lab-page .lab-page-hint{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app .lab-page .subject-choice-visual-phy,#app .lab-page .subject-choice-visual-chem,
+  #app .lab-page .subject-choice-phy .atom-orbit,#app .lab-page .subject-choice-phy .atom-electron,
+  #app .lab-page .subject-choice-phy .atom-core,#app .lab-page .subject-choice-chem .chem-bond-two,
+  #app .lab-page .subject-choice-chem .chem-node,#app .lab-page .subject-choice-chem .chem-pulse{animation:none!important}
+}
+
+/* v121 — larger, refined gold Simulation masthead; retain a single line on phones. */
+#app .lab-page>header.lab-page-title h1{
+  display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;gap:clamp(6px,.9vw,12px)!important;
+  font-size:clamp(34px,4.35vw,50px)!important;font-weight:950!important;
+  line-height:1.08!important;letter-spacing:.018em!important;white-space:nowrap!important;
+  text-shadow:0 2px 16px rgba(216,157,36,.16)!important;
+}
+#app .lab-page .lab-title-name,
+#app .lab-page .lab-title-section{
+  display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important;
+  background:linear-gradient(105deg,#fff7d6 0%,#ffdf86 19%,#f5c04f 43%,#d9951d 67%,#ffe7a3 86%,#c78312 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  filter:drop-shadow(0 1px 7px rgba(218,158,39,.17));
+}
+#app .lab-page .lab-title-divider{
+  color:#e8b64d!important;-webkit-text-fill-color:#e8b64d!important;
+  opacity:1!important;font-weight:800!important;
+  text-shadow:0 0 12px rgba(232,182,77,.3)!important;
+}
+#app .lab-page>header.lab-page-title:after{
+  width:min(300px,62vw)!important;
+  background:linear-gradient(90deg,transparent,rgba(255,222,139,.9),rgba(212,151,35,.92),rgba(255,222,139,.9),transparent)!important;
+  box-shadow:0 0 16px rgba(224,170,61,.22)!important;
+}
+@media(max-width:600px){
+  #app .lab-page>header.lab-page-title h1{
+    width:100%!important;max-width:100%!important;
+    font-size:clamp(15.5px,4.95vw,22px)!important;
+    gap:clamp(4px,1.05vw,7px)!important;letter-spacing:.006em!important;
+  }
+}
+

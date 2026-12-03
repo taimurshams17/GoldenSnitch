@@ -154,37 +154,6 @@
     s += P('M200,50 a14,14 0 1,1 -2,22', 'sc nf', 'stroke-width:2;stroke-dasharray:3 3;opacity:.7') + arrowHead(197, 72, 118, .8, 'fc');
     return s;
   };
-  SC['measurement-uncertainty'] = function () {
-    var s = L(20, 92, 220, 92, 'sw', 'opacity:.55;stroke-width:1.5'), tv = 118;
-    for (var i = 0; i <= 10; i++) s += L(20 + i * 20, 92, 20 + i * 20, i % 5 ? 97 : 101, 'sw', 'opacity:.5');
-    s += L(tv, 20, tv, 92, 'sc', 'stroke-dasharray:3 4;stroke-width:1.4;opacity:.8') + T(tv, 14, 'true', 'tx sm', 'fill:var(--c)');
-    var xs = [92, 108, 124, 136, 114, 128, 100];
-    xs.forEach(function (x, k) { s += G(x, 0, C(0, 80 - (k % 3) * 11 - 6, 5, k % 2 ? 'fa' : 'fb'), mv(3.2, function (t) { var u = ramp(t, k * 0.07, k * 0.07 + 0.2); return { y: -50 * (1 - u), o: u }; }, { n: 24 })); });
-    s += G(tv, 66, L(-30, 0, 30, 0, 'sc', 'stroke-width:2.6') + L(-30, -5, -30, 5, 'sc') + L(30, -5, 30, 5, 'sc'), mv(3.2, function (t) { return { sx: 0.5 + 0.5 * hc(t * 2), o: 0.5 + 0.5 * bump(t, 0.7, 0.4) }; }, { n: 24 }));
-    s += T(204, 34, '±Δx', 'tx', 'fill:var(--c)');
-    return s;
-  };
-  SC['dimensional-analysis'] = function () {
-    var s = T(120, 26, '[F] = ?', 'tx big', 'fill:#fff;opacity:.9');
-    var tiles = [['M', 34, 'fa'], ['L', 0, 'fb'], ['T⁻²', -34, 'fc']];
-    s += R(120 - 86, 58, 172, 36, 'sw nf', 'stroke-dasharray:4 4;stroke-width:1.3;opacity:.4', 8);
-    tiles.forEach(function (tl, i) {
-      var tx = 120 - 56 + i * 56;
-      s += G(tx, 76, R(-18, -15, 36, 30, tl[2], 'opacity:.95', 8) + T(0, 6, tl[0], 'tx', 'fill:#0a1020;font-size:15px'),
-        mv(4, function (t) { var u = ramp(t, 0.05 + i * 0.1, 0.4 + i * 0.1), o = 1 - ramp(t, 0.9, 0.99); var a = (1 - u) * (1 + i * 0.5); return { x: (i - 1) * -50 * a, y: -42 * (1 - u) + 4 * sin(TAU * t * 2 + i), r: 30 * (1 - u) * (i - 1), o: max(0.0, o) * min(1, 0.2 + u) }; }, { n: 32 }));
-    });
-    s += G(120, 40, P('M-9,0 l6,7 l12,-14', 'sc nf', 'stroke-width:3.2'), mv(4, function (t) { return { s: ramp(t, 0.5, 0.62) * (1 + 0.25 * bump(t, 0.62, 0.08)), o: ramp(t, 0.5, 0.6) * (1 - ramp(t, 0.9, 0.99)) }; }, { n: 28 }));
-    return s;
-  };
-  SC['unit-conversion-lab'] = function () {
-    var s = '';
-    s += R(26, 30, 188, 16, 'fa', 'opacity:.85', 4) + T(120, 42, '1 km', 'tx', 'fill:#0a1020');
-    for (var i = 0; i < 20; i++) s += R(26 + i * 9.4, 66, 8.2, 16, i % 2 ? 'fb' : 'fc', 'opacity:.85', 2);
-    s += T(120, 96, '1000 m', 'tx sm', 'opacity:.8') + T(120, 22, 'km → m', 'tx sm', 'fill:var(--c)');
-    s += G(120, 56, P('M-10,-6 l0,12 M-10,6 l-4,-5 m4,5 l4,-5 M10,6 l0,-12 M10,-6 l-4,5 m4,-5 l4,5', 'sw nf', 'stroke-width:2'), mv(3, function (t) { return { r: 180 * ramp(t, 0.1, 0.5) + 180 * ramp(t, 0.6, 1) }; }, { n: 24 }));
-    s += G(0, 0, R(26, 62, 188, 24, 'sc nf', 'stroke-width:1.4;opacity:.7', 5), blink(3, 0, 0.1, 0.9));
-    return s;
-  };
 
   /* ---- ch2 · vectors ---- */
   SC['river-boat'] = function () {
@@ -441,18 +410,6 @@
     s += G(204, 70, '<path d="M-24,0 a24,24 0 0,1 48,0" class="sw nf" style="stroke-width:2.4;opacity:.6"/>' + G(0, 0, L(0, 0, 0, -20, 'sc', 'stroke-width:2.8') + C(0, 0, 3, 'fw'), mv(T0, function (t) { return { r: -60 * cos(TAU * t) * -1 * -1 * 0.9 }; }, { n: 30 })), '');
     s += G(36, 60, '<g transform="rotate(-90)">' + arrow(30, 'c', 'stroke-width:2.6') + '</g>', mv(T0, function (t) { return { sy: 1 + 0.5 * cos(TAU * t) }; }, { n: 30 }));
     s += T(36, 100, 'a', 'tx sm', 'fill:var(--c)') + T(204, 90, 'N', 'tx sm', 'fill:var(--c)');
-    return s;
-  };
-  SC['collision-momentum-lab'] = function () {
-    var px = [70, 95, 120, 145, 170], s = L(54, 18, 186, 18, 'sw', 'stroke-width:3;opacity:.6'), T0 = 2.6;
-    px.forEach(function (x, i) {
-      var inner = L(0, 0, 0, 62, 'sw', 'opacity:.55;stroke-width:1.2') + C(0, 62, 11, i === 0 || i === 4 ? 'fa' : 'fb') + C(-3, 58, 3, 'fw', 'opacity:.6');
-      var st = '';
-      if (i === 0) st = mv(T0, function (t) { return { r: 36 * max(0, sin(TAU * t)) * 0 + (t < .5 ? -38 * sin(PI * t * 2) : 0) }; }, { n: 28 });
-      if (i === 4) st = mv(T0, function (t) { return { r: t >= .5 ? 38 * sin(PI * (t - .5) * 2) : 0 }; }, { n: 28 });
-      s += G(x, 18, inner, st);
-    });
-    s += T(120, 112, 'p = mv', 'tx sm', 'fill:var(--c)');
     return s;
   };
   SC['vertical-circle-lab'] = function () {
@@ -1539,7 +1496,7 @@
      scene keeps animating only its most visible motions (by motion score) and the rest stay at rest. */
   var CAP = 3, CAPS = { 'sim-wave-machine': 7, 'hsc-phy-gas': 5, 'kinetic-pressure-lab': 5, 'sim-ideal-gas-piston': 5, 'hsc-chem-kinetics': 6, 'hsc-chem-equilibrium': 5,
     'hsc-chem-electrochem': 5, 'sim-doppler-observer': 6, 'sim-reaction-rate-control': 5, 'sim-periodic-trend-map': 5, 'hsc-chem-periodic': 5, 'hsc-chem-stoich': 6,
-    'sim-newton-force-bench': 5, 'sim-arithmetic-sequence': 5, 'sim-double-slit-studio': 5, 'sim-pendulum-lab': 4, 'hsc-chem-flame': 4, 'sim-solution-concentration': 4, 'sim-probability-dice-lab': 4, 'lab-screw-gauge': 4, 'measurement-uncertainty': 4, 'river-boat': 4 };
+    'sim-newton-force-bench': 5, 'sim-arithmetic-sequence': 5, 'sim-double-slit-studio': 5, 'sim-pendulum-lab': 4, 'hsc-chem-flame': 4, 'sim-solution-concentration': 4, 'sim-probability-dice-lab': 4, 'lab-screw-gauge': 4, 'river-boat': 4 };
   function capAnim(svg, cap) {
     var re = /style="([^"]*?--sxs:([0-9.]+)[^"]*)"/g, scores = [], m;
     while ((m = re.exec(svg))) scores.push(+m[2]);
@@ -1629,7 +1586,6 @@
     return '<a class="sx-card" data-sk="' + sk + '" data-sim="' + esc(o.id) + '" style="--h:' + h + '" href="#/lab/' + esc(o.id) + '" aria-label="' + title + '">' +
       '<div class="sx-stage" aria-hidden="true"><span class="sx-grid"></span><span class="sx-aur"></span>' + scene(o.id, sk) +
       '<span class="sx-sub"><b>' + sb[0] + '</b>' + esc(o.subject || sb[1]) + '</span>' +
-      '<span class="sx-live"><i></i>LIVE</span>' + (o.done ? '<span class="sx-done">✓</span>' : '') +
       '<span class="sx-rail"><i></i><i></i><i></i></span></div>' +
       '<div class="sx-body"><div class="sx-head"><span class="sx-ico">' + esc(o.icon || '🔬') + '</span><h3>' + title + '</h3></div>' +
       '<p>' + esc(o.desc) + '</p>' +

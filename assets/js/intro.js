@@ -10,12 +10,12 @@ function prepaint(){/* v150: reveal the page layers UNDER the (still almost opaq
 function finish(){if(done)return;prepaint();/* v150: hold until hero image decoded AND painted at least ~2 frames under the intro (max ~2.5s) */if(Date.now()-finish._p<220||(window.__heroReady===false&&Date.now()-finish._p<2500)){setTimeout(finish,60);return}done=true;timers.forEach(clearTimeout);
 root.classList.add('intro-leaving');el.classList.add('cli-out');
 setTimeout(function(){root.classList.remove('intro-on','intro-leaving','intro-prepaint');root.classList.add('intro-seen');
-if(el.parentNode)el.parentNode.removeChild(el);try{dispatchEvent(new Event('cl-intro-done'))}catch(e){}},mq?50:700)}
+if(el.parentNode)el.parentNode.removeChild(el);try{dispatchEvent(new Event('cl-intro-done'))}catch(e){}},mq?50:(small?480:700))}
 var sk=document.getElementById('gsSkip');if(sk)sk.addEventListener('click',finish);
 document.addEventListener('keydown',function(e){if(!done&&e.key==='Escape')finish()});
 if(mq){el.classList.add('rm');stage(6);timers.push(setTimeout(finish,1600))}
 else{/* ms: sky, castle, title (stages 2-4 belonged to the removed owl/letter/train scenes) */
-[[0,1],[150,5],[1500,6],[2600,'pp']].forEach(function(p){timers.push(setTimeout(function(){if(p[1]==='pp')prepaint();else stage(p[1])},p[0]))});
-timers.push(setTimeout(finish,small?5500:6100))}/* v2: 1.3s shorter hold on the title scene (was 6800/7400) */
+[[0,1],[150,5],[small?1300:1500,6],[small?3500:2600,'pp']].forEach(function(p){timers.push(setTimeout(function(){if(p[1]==='pp')prepaint();else stage(p[1])},p[0]))});
+timers.push(setTimeout(finish,small?4700:6100))}/* v2: 1.3s shorter hold on the title scene (was 6800/7400) */
 timers.push(setTimeout(finish,20000));
 })();

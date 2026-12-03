@@ -1,0 +1,50 @@
+/* Golden Snitch v122 — Mobile Simulation Tab: compact 2-column cards.
+   Phones (<=620px): two cards side by side, ~4 cards visible per screen so learners explore more with less scrolling.
+   Desktop / tablet layouts are untouched. Loaded last so it wins over the legacy !important grid rules. */
+
+@media (max-width:620px){
+  /* ---------- 2-column grid ---------- */
+  #app .lab-page .lab-card-grid.sx-grid:not(#A):not(#B):not(#C):not(#D):not(#E):not(#F),
+  #app[data-page="lab"] .lab-page .lab-subject-group .lab-card-grid.sx-grid:not(#A):not(#B):not(#C):not(#D):not(#E):not(#F){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;margin-top:10px!important;grid-auto-rows:auto!important}
+
+  /* ---------- card shell ---------- */
+  #app .lab-page .sx-card{border-radius:16px;box-shadow:0 8px 16px -12px hsl(var(--h) 90% 55% / .6)}
+  #app .lab-page .sx-card::after{height:2px}
+  #app .lab-page .sx-card:active{transform:scale(.97)}
+
+  /* ---------- stage (animated preview) ---------- */
+  #app .lab-page .sx-stage{height:100px;background-size:14px 14px,14px 14px,100% 100%}
+  #app .lab-page svg.sx-svg{top:6px;height:calc(100% - 6px)}
+  /* subject chip → round icon-only badge, top-left */
+  #app .lab-page .sx-sub{top:6px;left:6px;height:22px;width:22px;padding:0;justify-content:center;font-size:0;gap:0;max-width:none;
+    background:rgba(18,15,7,.62);border-color:hsl(var(--h) 90% 80% / .3)}
+  #app .lab-page .sx-sub b{width:16px;height:16px;font-size:10px}
+  /* LIVE → tiny pulsing dot pill, top-right */
+  #app .lab-page .sx-live{top:6px;right:6px;height:19px;padding:0 7px 0 6px;gap:4px;font-size:8.5px;letter-spacing:.6px}
+  #app .lab-page .sx-live i{width:6px;height:6px}
+  #app .lab-page .sx-done{top:29px;right:6px;width:19px;height:19px;font-size:11px}
+  #app .lab-page .sx-rail{display:none}
+
+  /* ---------- body ---------- */
+  #app .lab-page .sx-body{gap:8px;padding:9px 9px 10px}
+  #app .lab-page .sx-head{gap:0;align-items:center}
+  #app .lab-page .sx-ico{display:none}  /* subject badge already sits on the preview */
+  #app .lab-page .sx-card h3{font-size:13px!important;line-height:1.3!important;font-weight:700!important;-webkit-line-clamp:2;min-height:2.6em!important;display:-webkit-box;align-self:center;width:100%;text-align:center}
+  /* description is hidden on the compact card — the full text lives inside the simulation itself */
+  #app .lab-page .sx-card p{display:none}
+
+  /* ---------- open button ---------- */
+  #app .lab-page .sx-go{min-height:30px;padding:0 8px;gap:6px;border-radius:10px;font-size:12px;font-weight:800;
+    box-shadow:0 6px 12px -8px hsl(var(--h) 90% 55% / .9),inset 0 1px 0 rgba(255,255,255,.22)}
+  #app .lab-page .sx-go svg{width:9px;height:9px}
+}
+
+/* very small phones */
+@media (max-width:360px){
+  #app .lab-page .lab-card-grid.sx-grid:not(#A):not(#B):not(#C):not(#D):not(#E):not(#F){gap:8px!important}
+  #app .lab-page .sx-stage{height:88px}
+  #app .lab-page .sx-card h3{font-size:12px!important}
+  #app .lab-page .sx-go{font-size:11.5px}
+}

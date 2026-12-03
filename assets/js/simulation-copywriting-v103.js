@@ -33,10 +33,8 @@
     'sim-complex-plane':'জটিল সংখ্যার আর্গান্ড সমতল','sim-linear-programming-region':'রৈখিক প্রোগ্রামিংয়ে লক্ষ্যমান','sim-limit-approach':'সীমার মানের দিকে অগ্রসর হওয়া',
 
     'wave':'তরঙ্গের গতি ও বৈশিষ্ট্য','projectile':'প্রক্ষেপণ গতির পরীক্ষণ','pendulum':'সরল দোলকের দোলন','flame':'শিখা পরীক্ষায় মৌল শনাক্তকরণ','hsc-phy-wave':'তরঙ্গ সমীকরণ ও বৈশিষ্ট্য','hsc-phy-magnetic':'তড়িৎ প্রবাহের চৌম্বক ক্ষেত্র',
-    'measurement-uncertainty':'পরিমাপের অনিশ্চয়তা ও ত্রুটি','dimensional-analysis':'মাত্রিক বিশ্লেষণে সূত্র যাচাই','unit-conversion-lab':'একক রূপান্তর অনুশীলন',
     'vector-components-lab':'ভেক্টরের উপাংশ নির্ণয়','vector-equilibrium-lab':'ভেক্টরের সাম্যাবস্থা','free-fall-lab':'মুক্তপতন ও উল্লম্ব নিক্ষেপ',
     'free-body-builder':'মুক্তবস্তু বলচিত্র','pulley-system-lab':'সংযুক্ত বস্তু ও পুলি ব্যবস্থা','elevator-weight-lab':'লিফটে আপাত ওজন',
-    'collision-momentum-lab':'সংঘর্ষ ও ভরবেগ সংরক্ষণ','vertical-circle-lab':'উল্লম্ব বৃত্তীয় গতি','spring-energy-lab':'স্প্রিংয়ের স্থিতিস্থাপক শক্তি',
     'gravity-profile-lab':'পৃথিবীর ভেতরে ও বাইরে অভিকর্ষজ ত্বরণ','gravitational-potential-lab':'মহাকর্ষীয় বিভব ও বিভবশক্তি',
     'satellite-orbit-lab':'উপগ্রহের কক্ষপথ ও কক্ষীয় বেগ','escape-velocity-lab':'কক্ষীয় বেগ ও মুক্তিবেগ','elasticity-hooke-lab':'স্থিতিস্থাপকতা ও হুকের সূত্র',
     'hydraulic-press-lab':'জলবাহী প্রেস ও প্যাসকেলের সূত্র','torricelli-outflow-lab':'তরলের নির্গমন ও টরিচেলির সূত্র',

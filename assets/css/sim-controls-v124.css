@@ -1,0 +1,142 @@
+/* Golden Snitch v124 — premium, mobile-first control panel for every simulation.
+   Pairs with assets/js/sim-controls-v124.js. Loaded after sim-shell-v123.css so it can refine it.
+   Rules: one column on phones, 2 columns from 600px; no clipped text (labels wrap); 44px touch targets. */
+
+/* ============================================================ panel order & the zone caption */
+#app .gs-sim-page .gs-zl2{order:18!important}
+#app .gs-sim-page .gsc-toolbar{order:19!important;display:block;margin:0 0 2px}
+#app .gs-sim-page .gs-noviz>.gsc-toolbar,#app .gs-sim-page .gs-noviz>.gs-zl2{order:0!important}
+#app .gs-sim-page .gs-zl2{margin-top:10px;font-size:12.5px;letter-spacing:.05em}
+
+/* the old "নিজে মান লিখুন" box is replaced by the new value editor */
+#app .gs-sim-page .sim-value-editor{display:none!important}
+
+/* ============================================================ card grid */
+#app .gs-sim-page .gsc-grid.gsc-grid.gsc-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:0!important;align-items:stretch;width:100%;min-width:0}
+#app .gs-sim-page .gs-z2.gsc-grid{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+#app .gs-sim-page .gsc-grid>h3,#app .gs-sim-page .gsc-grid>h4,#app .gs-sim-page .gsc-grid>h5,#app .gs-sim-page .gsc-grid>.gsc-chips{grid-column:1/-1}
+@media (min-width:600px){
+  #app .gs-sim-page .gsc-grid.gsc-grid.gsc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
+/* sections like .pl74-grp keep a quiet title above their cards */
+#app .gs-sim-page .pl74-grp{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#app .gs-sim-page .pl74-grp>h5{margin:4px 2px 9px!important;font-size:12.5px!important;font-weight:800;letter-spacing:.04em;color:#F5DB9C!important}
+
+/* ============================================================ one slider = one card */
+#app .gs-sim-page .gsc-card{
+  box-sizing:border-box;position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:8px;
+  width:100%;min-width:0;max-width:100%;margin:0!important;padding:13px 14px 12px!important;border-radius:18px;
+  border:1px solid rgba(245,219,156,.2)!important;
+  background:linear-gradient(165deg,rgba(245,219,156,.085),rgba(255,255,255,.022) 60%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,185,.09),0 10px 22px -18px rgba(0,0,0,.9)!important;
+  color:#f3ead6;font-size:13.5px;font-weight:700;line-height:1.55;letter-spacing:0;text-align:left;
+  transition:border-color .2s,box-shadow .2s}
+#app .gs-sim-page .gsc-card:focus-within{border-color:rgba(245,219,156,.5)!important;box-shadow:inset 0 1px 0 rgba(255,236,185,.12),0 0 0 3px rgba(245,219,156,.08),0 10px 22px -18px rgba(0,0,0,.9)!important}
+#app .gs-sim-page .gsc-card.gsc-disabled{opacity:.62}
+
+/* title: never clipped — wraps onto as many lines as needed */
+#app .gs-sim-page .gsc-card label,#app .gs-sim-page .gsc-card>span{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin:0!important;padding:0!important;
+  font-size:13.5px!important;font-weight:700!important;line-height:1.55!important;color:#f6eedb!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;max-width:100%;min-width:0;background:none!important;border:0!important}
+#app .gs-sim-page .gsc-card label>span{white-space:normal!important;overflow:visible!important;min-width:0;flex:1 1 auto;font:inherit!important;color:inherit!important}
+#app .gs-sim-page .gsc-card>label.gsc-card{display:flex}
+#app .gs-sim-page .gsc-card .mi-field-value{display:none}
+
+/* the simulation's own read-out: hidden when our big value box already shows it, otherwise a neat gold chip */
+#app .gs-sim-page .gsc-card .gsc-dup{display:none!important}
+#app .gs-sim-page .gsc-card .gsc-ro:not(.gsc-dup){display:inline-block;flex:0 0 auto;max-width:100%;padding:2px 10px;border-radius:999px;border:1px solid rgba(245,219,156,.3);background:rgba(245,219,156,.1);color:#F5DB9C!important;font-size:12.5px!important;font-weight:800!important;font-style:normal;line-height:1.5;overflow-wrap:anywhere}
+#app .gs-sim-page .gsc-card small{order:6;display:block;margin:0!important;font-size:11.5px!important;font-weight:500!important;line-height:1.6!important;color:rgba(243,234,214,.58)!important}
+#app .gs-sim-page .gsc-card>h5,#app .gs-sim-page .gsc-card>h4{margin:0}
+
+/* ============================================================ slider */
+#app .gs-sim-page input[type=range].gsc-range{
+  -webkit-appearance:none;appearance:none;order:3;display:block;box-sizing:border-box;width:100%!important;max-width:100%;height:36px!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none;cursor:pointer;
+  --gsc-pct:0%;--gsc-fill:#E7C679;--gsc-trk:rgba(255,255,255,.14);-webkit-tap-highlight-color:transparent;accent-color:#F5DB9C}
+#app .gs-sim-page input[type=range].gsc-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;border:0;
+  background:linear-gradient(90deg,#B8924A 0,var(--gsc-fill) var(--gsc-pct),var(--gsc-trk) var(--gsc-pct),var(--gsc-trk) 100%);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+#app .gs-sim-page input[type=range].gsc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;
+  border:3px solid #1b150a;background:radial-gradient(circle at 35% 30%,#fff3cb,#F5DB9C 45%,#C5A15C);
+  box-shadow:0 0 0 1px rgba(245,219,156,.7),0 4px 12px rgba(0,0,0,.6),0 0 16px rgba(245,219,156,.28);transition:transform .12s,box-shadow .12s}
+#app .gs-sim-page input[type=range].gsc-range:active::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 1px #F5DB9C,0 4px 14px rgba(0,0,0,.6),0 0 0 8px rgba(245,219,156,.16)}
+#app .gs-sim-page input[type=range].gsc-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #F5DB9C,0 0 0 6px rgba(245,219,156,.25)}
+#app .gs-sim-page input[type=range].gsc-range::-moz-range-track{height:8px;border-radius:999px;border:0;background:var(--gsc-trk)}
+#app .gs-sim-page input[type=range].gsc-range::-moz-range-progress{height:8px;border-radius:999px;background:linear-gradient(90deg,#B8924A,var(--gsc-fill))}
+#app .gs-sim-page input[type=range].gsc-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid #1b150a;background:radial-gradient(circle at 35% 30%,#fff3cb,#F5DB9C 45%,#C5A15C);box-shadow:0 0 0 1px rgba(245,219,156,.7),0 4px 12px rgba(0,0,0,.6)}
+#app .gs-sim-page input[type=range].gsc-range:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+
+/* our shadow-DOM editor (value box, − / +, reset, advanced) */
+#app .gs-sim-page .gsc-ui{order:5;display:block;width:100%;min-width:0;margin:0;padding:0;font-weight:400}
+
+/* ============================================================ toolbar sits flush above the cards */
+#app .gs-sim-page .gsc-toolbar{width:100%;min-width:0}
+
+/* ============================================================ selects, number & text fields (native, restyled) */
+#app .gs-sim-page .gs-sim-box select,
+#app .gs-sim-page .gs-sim-box input[type=number]:not(.sim-value-input),
+#app .gs-sim-page .gs-sim-box input[type=text]:not(.gsc-x){
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:46px;margin:0;padding:10px 14px;
+  border-radius:14px;border:1px solid rgba(245,219,156,.3)!important;background-color:rgba(0,0,0,.4)!important;color:#f6eedb!important;
+  font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.4;text-align:left;outline:none;
+  transition:border-color .15s,box-shadow .15s}
+#app .gs-sim-page .gs-sim-box select{padding-right:42px;cursor:pointer;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23F5DB9C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:18px}
+#app .gs-sim-page .gs-sim-box select:focus,
+#app .gs-sim-page .gs-sim-box input[type=number]:focus,
+#app .gs-sim-page .gs-sim-box input[type=text]:focus{border-color:#F5DB9C!important;box-shadow:0 0 0 3px rgba(245,219,156,.16)}
+#app .gs-sim-page .gs-sim-box select option,#app .gs-sim-page .gs-sim-box select optgroup{background:#17120a;color:#f6eedb;font-weight:500}
+#app .gs-sim-page .gs-sim-box select:disabled,#app .gs-sim-page .gs-sim-box input:disabled{opacity:.5}
+
+/* a labelled select / field becomes the same kind of card */
+#app .gs-sim-page .gsc-sel{
+  box-sizing:border-box;display:flex!important;flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:0;max-width:100%;margin:0!important;padding:12px 14px 13px!important;border-radius:18px;
+  border:1px solid rgba(245,219,156,.2)!important;background:linear-gradient(165deg,rgba(245,219,156,.085),rgba(255,255,255,.022) 60%)!important;box-shadow:inset 0 1px 0 rgba(255,236,185,.09)!important;
+  color:#f6eedb;font-size:13px;font-weight:700;line-height:1.55;white-space:normal}
+#app .gs-sim-page .gsc-sel>span,#app .gs-sim-page .gsc-sel>b,#app .gs-sim-page .gsc-sel>strong{display:block;white-space:normal!important;overflow:visible!important;font-size:12.5px!important;font-weight:700!important;line-height:1.55!important;letter-spacing:.01em;color:#F5DB9C!important;overflow-wrap:anywhere}
+#app .gs-sim-page .gsc-sel select,#app .gs-sim-page .gsc-sel input{margin:0!important}
+#app .gs-sim-page .gsc-sel small{display:block;font-size:11.5px;font-weight:500;line-height:1.6;color:rgba(243,234,214,.58)}
+#app .gs-sim-page .mi-mode-row{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#app .gs-sim-page .mi-mode-row>label{font-size:12.5px;font-weight:700;color:#F5DB9C;white-space:normal}
+
+/* checkboxes / radios */
+#app .gs-sim-page .gs-sim-box input[type=checkbox],#app .gs-sim-page .gs-sim-box input[type=radio]{accent-color:#F5DB9C;width:20px;height:20px;flex:0 0 auto}
+
+/* ============================================================ action buttons */
+#app .gs-sim-page .gsc-chips,#app .gs-sim-page .chips.gs-z2,#app .gs-sim-page .sim-actions.gs-z2{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important;gap:9px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#app .gs-sim-page .gs-z2 button.btn,#app .gs-sim-page .gsc-chips>button,#app .gs-sim-page .gsc-chips>.btn,#app .gs-sim-page .sim-actions>button{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0;min-height:48px!important;height:auto!important;margin:0!important;padding:10px 14px!important;
+  border-radius:15px!important;border:1px solid rgba(245,219,156,.34)!important;background:linear-gradient(180deg,rgba(245,219,156,.11),rgba(245,219,156,.04))!important;color:#f6eedb!important;
+  font-family:inherit;font-size:14px!important;font-weight:700!important;line-height:1.4!important;text-align:center;white-space:normal!important;overflow-wrap:anywhere;box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent;transition:transform .1s,background .15s,border-color .15s}
+#app .gs-sim-page .gs-z2 button.btn:active,#app .gs-sim-page .gsc-chips>button:active{transform:translateY(1px) scale(.992);background:rgba(245,219,156,.2)!important}
+#app .gs-sim-page .gs-z2 button.btn.pri,#app .gs-sim-page .gsc-chips>button.pri,#app .gs-sim-page .gsc-chips>button:first-child:not(:only-child).primary{
+  color:#2a1f08!important;border-color:rgba(255,236,185,.55)!important;background:linear-gradient(180deg,#F8E2A6,#C5A15C)!important;box-shadow:0 12px 24px -16px rgba(197,161,92,.9),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#app .gs-sim-page .gsc-chips>button.pri:first-child,#app .gs-sim-page .gsc-chips>.btn.pri:first-child{grid-column:1/-1}
+#app .gs-sim-page .gs-z2 button.btn.on,#app .gs-sim-page .gs-z2 button.btn[aria-pressed=true]{border-color:#F5DB9C!important;background:linear-gradient(180deg,rgba(245,219,156,.3),rgba(245,219,156,.12))!important}
+#app .gs-sim-page .gs-z2 button:disabled{opacity:.45}
+
+/* ============================================================ the remaining legacy blocks */
+#app .gs-sim-page .fl-controls{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#app .gs-sim-page .fl-controls>label.gsc-card{display:flex!important}
+#app .gs-sim-page .metrology-controls{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:0!important;border:0!important;background:none!important}
+#app .gs-sim-page .metrology-control{margin:0!important}
+@media (min-width:600px){
+  #app .gs-sim-page .fl-controls,#app .gs-sim-page .metrology-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* narrow phones: a little tighter, still readable */
+@media (max-width:360px){
+  #app .gs-sim-page .gsc-card,#app .gs-sim-page .gsc-sel{padding:11px 11px 10px!important;border-radius:16px}
+  #app .gs-sim-page .gsc-card label,#app .gs-sim-page .gsc-card>span{font-size:13px!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #app .gs-sim-page .gsc-card,#app .gs-sim-page input[type=range].gsc-range::-webkit-slider-thumb{transition:none}
+}
+
+/* guard: legacy rules must not stretch fields */
+#app .gs-sim-page .gs-sim-box select,#app .gs-sim-page .gs-sim-box input[type=number]:not(.sim-value-input),#app .gs-sim-page .gs-sim-box input[type=text]{height:auto!important;flex:0 0 auto!important;align-self:stretch}
+#app .gs-sim-page .gsc-card .gsc-title{display:block!important;flex:0 0 auto;width:100%;white-space:normal;overflow-wrap:anywhere}

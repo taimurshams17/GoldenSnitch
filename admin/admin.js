@@ -244,7 +244,7 @@
 
   function vPages() {
     var map = {
-      home: ['Home page', 'home', 'Hero, home sections, Ayat/Hadith and Daily Inspiration'],
+      home: ['Home page', 'home', 'Hero, onboarding, classroom showcase and Ayat/Hadith'],
       chapters: ['Chapter Content', 'chapters', 'Concepts, questions, explanations and chapter status'],
       play: ['Games', 'games', 'Game content, settings, visibility and ordering'],
       lab: ['Simulations', 'labs', 'Interactive lab catalogue and descriptions'],

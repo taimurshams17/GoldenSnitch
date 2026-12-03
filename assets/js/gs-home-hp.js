@@ -1,38 +1,80 @@
-/* Golden Snitch — home magic layer: injects the castle gate, classrooms and owl-post CTA into the home page. */
-(function(){'use strict';
-var IMG='assets/images/hp/';
-var MAP={'#4FD1B5':'#4FB88B','#6FB1F7':'#7F9FE0','#F58F6F':'#D9705F','#B197FA':'#A98BE6','#F6C453':'#E9C77B','#8BD17C':'#8DBB7A'};
-function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
-function build(){
- var gate=el('<section class="hp-gate" aria-label="Welcome"><div class="hp-sky"></div><div class="hp-fly" aria-hidden="true"><img class="hp-snitch" src="'+IMG+'snitch.svg" alt="" decoding="async"></div><img class="hp-castle" src="'+IMG+'castle.svg" alt="" loading="lazy" decoding="async"><div class="hp-gate-copy hp-rise"><span class="hp-eye">The Great Hall of Science</span><h2 class="hp-h2">যেখানে বিজ্ঞান হয়ে ওঠে জাদু</h2><p class="hp-lead">পদার্থবিজ্ঞান, রসায়ন আর উচ্চতর গণিত — তিনটি ক্লাসরুমের দরজা খোলা। যেটা খুশি বেছে নিন, বাকিটা সিমুলেশন আর গেম সামলে নেবে।</p></div></section>');
- var cls=el('<section class="hp-classes" aria-label="Classrooms"><div class="hp-sec-head hp-rise"><span class="hp-eye">Magic of Science</span><h2 class="hp-h2">তিনটি ক্লাসরুম, এক জাদুর জগৎ</h2></div><div class="hp-class-grid">'
- +card('hp-c-phy','telescope.svg','Astronomy Tower','পদার্থবিজ্ঞান','গতি, বল, তরঙ্গ আর আলো — নিজে চালিয়ে দেখুন কীভাবে কাজ করে।')
- +card('hp-c-chem','cauldron.svg','Potions Classroom','রসায়ন','বিক্রিয়া, মৌল আর দ্রবণ — ফুটন্ত কড়াইয়ের মতোই জীবন্ত।')
- +card('hp-c-math','crystal.svg','Arithmancy Chamber','উচ্চতর গণিত','ফাংশন, ক্যালকুলাস আর গ্রাফ — চলক বদলান, রেখা নাচবে।')
- +'</div></section>');
- return [gate,cls]}
-function card(c,img,sm,t,p){return '<div class="hp-class hp-rise '+c+'"><img src="'+IMG+img+'" alt="" loading="lazy" decoding="async"><small>'+sm+'</small><h3>'+t+'</h3><p>'+p+'</p></div>'}
-function recolor(){document.querySelectorAll('.hx-home [style*="--pc"]').forEach(function(n){var s=n.getAttribute('style');var r=s.replace(/#[0-9a-fA-F]{6}/g,function(m){return MAP[m.toUpperCase()]||m});if(r!==s)n.setAttribute('style',r)})}
-var io;function reveal(root){
- var items=root.querySelectorAll('.hp-rise:not(.in)');
- if(!('IntersectionObserver' in window)){items.forEach(function(n){n.classList.add('in')});return}
- io=io||new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
- items.forEach(function(n,i){n.style.transitionDelay=(n.classList.contains('hp-class')?(i%3)*90:0)+'ms';io.observe(n)})}
-function fixTour(){/* keep the tour box one height for every tab so the page below never jumps */
- var box=document.querySelector('.hx-panels');if(!box)return;box.style.minHeight='';
- var tabs=[].slice.call(document.querySelectorAll('.hx-tab')),on=document.querySelector('.hx-tab.is-on'),max=0;
- tabs.forEach(function(tb){tb.click();max=Math.max(max,Math.ceil(box.getBoundingClientRect().height))});
- if(on)on.click();
- if(max)box.style.minHeight=max+'px';
- if(window.ResizeObserver&&!box.__hpRo){box.__hpRo=1;new ResizeObserver(function(){var h=Math.ceil(box.getBoundingClientRect().height),m=parseFloat(box.style.minHeight)||0;if(h>m+1)box.style.minHeight=h+'px'}).observe(box)}}
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fixTour,200)});
-function decorate(){
- var app=document.getElementById('app');if(!app)return;
- var hero=app.querySelector(':scope > .sci'),hx=app.querySelectorAll(':scope > .hx-home');
- if(!hero||!hx.length||app.querySelector('.hp-gate'))return;
- var p=build();hero.after(p[0]);p[0].after(p[1]);
- recolor();reveal(app);setTimeout(fixTour,120);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixTour)}
-var t;function sched(){clearTimeout(t);t=setTimeout(decorate,60)}
-function start(){var app=document.getElementById('app');if(!app)return;new MutationObserver(sched).observe(app,{childList:true});decorate()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+/* Golden Snitch — compact classroom section. Placed after onboarding and before the interactive tour. */
+(function () {
+  'use strict';
+  var IMG = 'assets/images/hp/';
+
+  function build() {
+    var section = document.createElement('section');
+    section.className = 'hp-classes';
+    section.setAttribute('aria-labelledby', 'hpClassesTitle');
+    section.innerHTML =
+      '<div class="hp-sec-head"><span class="hp-eye">Magic of Science</span>' +
+      '<h2 class="hp-h2" id="hpClassesTitle">তিনটি ক্লাসরুম, এক জাদুর জগৎ</h2></div>' +
+      '<div class="hp-class-grid">' +
+      card('hp-c-phy', 'telescope.svg', 'Astronomy Tower', 'পদার্থবিজ্ঞান', 'গতি, বল, তরঙ্গ আর আলো — নিজে চালিয়ে দেখুন কীভাবে কাজ করে।') +
+      card('hp-c-chem', 'cauldron.svg', 'Potions Classroom', 'রসায়ন', 'বিক্রিয়া, মৌল আর দ্রবণ — পরীক্ষা করে ধারণা পরিষ্কার করুন।') +
+      card('hp-c-math', 'crystal.svg', 'Arithmancy Chamber', 'উচ্চতর গণিত', 'ফাংশন, ক্যালকুলাস আর গ্রাফ — চলক বদলে ফলাফল দেখুন।') +
+      '</div>';
+    return section;
+  }
+
+  function card(className, image, subtitle, title, description) {
+    return '<article class="hp-class ' + className + '">' +
+      '<img src="' + IMG + image + '" alt="" loading="lazy" decoding="async">' +
+      '<small>' + subtitle + '</small><h3>' + title + '</h3><p>' + description + '</p></article>';
+  }
+
+  function recolor(home) {
+    var map = {'#4FD1B5':'#4FB88B','#6FB1F7':'#7F9FE0','#F58F6F':'#D9705F','#B197FA':'#A98BE6','#F6C453':'#E9C77B','#8BD17C':'#8DBB7A'};
+    home.querySelectorAll('[style*="--pc"]').forEach(function (node) {
+      var style = node.getAttribute('style') || '';
+      node.setAttribute('style', style.replace(/#[0-9a-fA-F]{6}/g, function (color) { return map[color.toUpperCase()] || color; }));
+    });
+  }
+
+  var activePanels = null;
+  function stabilizeTour() {
+    var box = activePanels;
+    if (!box || !box.isConnected) return;
+    var panels = box.querySelectorAll('.hx-panel'), maxHeight = 0;
+    panels.forEach(function (panel) {
+      var wasHidden = panel.hidden;
+      var old = {position:panel.style.position, visibility:panel.style.visibility, inset:panel.style.inset, width:panel.style.width, pointerEvents:panel.style.pointerEvents};
+      panel.hidden = false;
+      panel.style.position = 'absolute'; panel.style.visibility = 'hidden'; panel.style.inset = '0 auto auto 0'; panel.style.width = '100%'; panel.style.pointerEvents = 'none';
+      maxHeight = Math.max(maxHeight, panel.scrollHeight);
+      panel.style.position = old.position; panel.style.visibility = old.visibility; panel.style.inset = old.inset; panel.style.width = old.width; panel.style.pointerEvents = old.pointerEvents;
+      panel.hidden = wasHidden;
+    });
+    if (maxHeight) box.style.minHeight = Math.ceil(maxHeight) + 'px';
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(stabilizeTour, 160); }, {passive:true});
+
+  function decorate() {
+    var app = document.getElementById('app');
+    if (!app || app.querySelector('.hp-classes')) return;
+    var home = app.querySelector(':scope > .hx-home');
+    if (!home || !home.querySelector('.hx-onb')) return;
+    var onboarding = home.querySelector('.hx-onb');
+    onboarding.after(build());
+    recolor(home);
+    activePanels = home.querySelector('.hx-panels');
+    requestAnimationFrame(stabilizeTour);
+  }
+
+  function start() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    var observer = new MutationObserver(function () {
+      if (!app.querySelector(':scope > .hx-home')) activePanels = null;
+      decorate();
+    });
+    observer.observe(app, { childList: true });
+    decorate();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();

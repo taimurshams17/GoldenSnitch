@@ -1,0 +1,165 @@
+/* Golden Snitch v151 — smooth intro + home animations on phones.
+   Same look and motion; only the expensive parts are swapped for GPU-friendly equivalents:
+   - no filter/drop-shadow/blur/box-shadow/background-position/width animations (they repaint or re-layout every frame)
+   - only transform + opacity are animated, so motion runs on the compositor even while JS is busy booting
+   - fewer simultaneously animated nodes in the intro */
+
+/* ---------- all screens: the flying snitch animated `left` (layout every frame) -> translate ---------- */
+.hp-snitch{left:0!important;will-change:transform,translate;
+  animation:hpXm 14s linear infinite,hpY 2.6s ease-in-out infinite alternate!important}
+@keyframes hpXm{from{translate:-12vw 0}to{translate:108vw 0}}
+
+@media (max-width:820px),(hover:none) and (pointer:coarse){
+
+/* ================= INTRO ================= */
+#clIntro{transition:opacity .45s ease}
+/* stars: 28 instead of 95, no glow shadow, opacity-only twinkle, and only a few of them animate */
+#clIntro .stars i:nth-child(n+29){display:none}
+#clIntro .stars i{box-shadow:none;animation-name:twO;animation-duration:3.6s}
+#clIntro .stars i:nth-child(n+11){animation:none}
+@keyframes twO{from{opacity:.3}to{opacity:1}}
+/* moon: static glow (animating a huge blurred box-shadow repainted every frame) */
+#clIntro .moon{box-shadow:0 0 40px 10px rgba(245,219,156,.2),0 0 90px 30px rgba(120,150,220,.1)}
+#clIntro.s1 .moon{animation:moonup calc(2.6s*var(--k)) ease-out forwards}
+/* castle: scale the whole <svg> element on the GPU instead of re-painting the SVG every frame */
+#clIntro .cam{animation:none!important}
+#clIntro .casvg{will-change:transform}
+#clIntro.s5 .casvg{animation:pushM calc(3.4s*var(--k)) ease-out forwards}
+@keyframes pushM{from{transform:scale(.97)}to{transform:scale(1.06) translateY(-6px)}}
+#clIntro .litg{filter:none}
+#clIntro .lw{animation:none}
+#clIntro .cd,#clIntro .bat,#clIntro .bats,#clIntro .cands{display:none!important}
+/* title: one soft glow behind the lockup instead of 2 stacked drop-shadow filters on animated children */
+#clIntro .ttl{position:relative;isolation:isolate}
+#clIntro .ttl::before{content:"";position:absolute;inset:-35% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(197,161,92,.30),rgba(197,161,92,.10) 55%,transparent 75%)}
+#clIntro .ttl h1{filter:none}
+#clIntro .emb{filter:none}
+#clIntro .orb{animation:none}
+#clIntro .ttl h1 span span{background:linear-gradient(180deg,#fff6d2 0,#e6c985 52%,#b98f48 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#clIntro.s6 .ttl h1 span span{will-change:transform,opacity;
+  animation:lt .6s calc(1s*var(--k) + var(--i)*.06s) cubic-bezier(.2,.9,.3,1) forwards}
+/* ornament: scaleX (compositor) instead of animating width (layout every frame) */
+#clIntro .orn{width:min(70vw,420px);transform:scaleX(0)}
+#clIntro.s6 .orn{animation:ornM calc(1s*var(--k)) calc(1.2s*var(--k)) ease-out forwards}
+@keyframes ornM{to{transform:scaleX(1)}}
+#clIntro.rm .orn{transform:none}
+#clIntro .gs-enter{animation:none!important}
+
+/* ================= HOME ================= */
+/* animated conic-gradient borders (@property angle) repaint every frame -> keep them, but static */
+.hx-stage::before,.hs9-tab.is-on::before,.hs9-view::before,.hs9-ring-b{animation:none!important}
+/* text shimmer via background-position repaints the text every frame */
+.hs9-h em{animation:none!important;background-position:50% 0!important}
+/* glow pulses that animated box-shadow */
+.hs9-cal i.g{animation:none!important}
+/* hero wizard: cast swirl = SVG dashoffset + drop-shadow filter repainted each frame; blend mode is a full-layer composite */
+.sm-swirl{display:none!important}
+.sm-orb,.sm-ring{mix-blend-mode:normal!important}
+.sm-ring{box-shadow:none!important}
+/* keep moving pieces on their own GPU layers */
+.sci-mage-fig,.sci-mage-glow,.sm-orb,.sm-ring,.sci .sci-fl,.hp-class img,.hp-owl-art img{will-change:transform}
+/* heavy blurred shadows under continuously bobbing art: one cheap shadow instead of two big ones */
+.hp-class img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.hp-owl-art img{filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+/* below-the-fold bottom blocks are not rendered until they get close */
+.hx-home-b,.hx-spark,.footer-formula-motion,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+}
+
+
+/* ================= MOBILE HERO WIZARD LARGER · v155 =================
+   Enlarge the centered hero mage while reserving approximately 15px between
+   the subject chips and the top of the artwork. */
+@media (max-width:640px){
+  html[data-theme] body #app section.sci{
+    position:relative!important;
+    overflow:hidden!important;
+    padding-bottom:clamp(249px,calc(75.2vw + 15px),320px)!important;
+    isolation:isolate!important;
+  }
+
+  html[data-theme] body #app section.sci .sci-copy{
+    position:relative!important;
+    z-index:2!important;
+  }
+
+  html[data-theme] body #app section.sci .sci-mage{
+    display:block!important;
+    position:absolute!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:-8px!important;
+    width:clamp(180px,58vw,235px)!important;
+    max-width:64vw!important;
+    aspect-ratio:760 / 985!important;
+    height:auto!important;
+    margin:0!important;
+    transform:translateX(-50%)!important;
+    z-index:1!important;
+    pointer-events:none!important;
+  }
+
+  html[data-theme] body #app section.sci .sci-mage-glow{
+    position:absolute!important;
+    inset:4% -16% 6%!important;
+    border-radius:50%!important;
+    background:radial-gradient(closest-side,rgba(245,219,156,.24),rgba(60,160,170,.10) 56%,transparent 100%)!important;
+    animation:smGlow 6s ease-in-out infinite!important;
+    will-change:transform,opacity;
+  }
+
+  html[data-theme] body #app section.sci .sci-mage-fig{
+    position:absolute!important;
+    inset:0!important;
+    transform-origin:50% 100%!important;
+    animation:smFloat 6s ease-in-out infinite!important;
+    will-change:transform;
+  }
+
+  html[data-theme] body #app section.sci .sci-mage-fig img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    filter:drop-shadow(0 7px 10px rgba(0,0,0,.42))!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);
+  }
+
+  html[data-theme] body #app section.sci .sm-orb,
+  html[data-theme] body #app section.sci .sm-ring{
+    position:absolute!important;
+    left:55.7%!important;
+    top:24.3%!important;
+    border-radius:50%!important;
+    transform:translate(-50%,-50%);
+  }
+  html[data-theme] body #app section.sci .sm-orb{
+    width:13%!important;
+    aspect-ratio:1;
+    background:radial-gradient(circle,#fffbe8 0,#F5DB9C 22%,rgba(245,219,156,.48) 46%,transparent 72%)!important;
+    animation:smOrb 6s ease-in-out infinite!important;
+  }
+  html[data-theme] body #app section.sci .sm-ring{
+    width:14%!important;
+    aspect-ratio:1;
+    border:1.5px solid rgba(245,219,156,.82)!important;
+    box-shadow:none!important;
+    opacity:0;
+    animation:smRing 6s ease-out infinite!important;
+  }
+
+  /* Keep the restored phone art light; the wand spark and swirl are decorative. */
+  html[data-theme] body #app section.sci .sm-swirl,
+  html[data-theme] body #app section.sci .sm-sp,
+  html[data-theme] body #app section.sci .sm-mote{display:none!important}
+}
+
+@media (max-width:640px) and (prefers-reduced-motion:reduce){
+  html[data-theme] body #app section.sci .sci-mage-fig,
+  html[data-theme] body #app section.sci .sci-mage-glow,
+  html[data-theme] body #app section.sci .sm-orb,
+  html[data-theme] body #app section.sci .sm-ring{animation:none!important}
+  html[data-theme] body #app section.sci .sm-orb{opacity:.65}
+}

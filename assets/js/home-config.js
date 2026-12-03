@@ -5,8 +5,6 @@ window.GS_HOME_CONFIG = {
   new: {
     onboarding: true,
     showcase: true,
-    featureGrid: true,
-    utilityLinks: true,
     dailySpark: true,
     hubShowcase: true
   },

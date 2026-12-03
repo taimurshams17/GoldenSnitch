@@ -1,0 +1,118 @@
+/* Golden Snitch v123 — one premium, mobile-first pattern for every simulation page.
+   Back → centred title → short description → main box (simulation / controls / data) → guide → save. */
+
+#app .lab-detail-page.gs-sim-page{box-sizing:border-box;width:100%;max-width:min(100%,860px)!important;margin-inline:auto;
+  padding:14px 12px calc(150px + env(safe-area-inset-bottom))!important;min-width:0}
+
+/* ---------- back ---------- */
+#app .gs-sim-page .gs-sim-back{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0!important;padding:7px 14px 7px 11px;
+  border-radius:999px;border:1px solid rgba(245,219,156,.34);background:rgba(20,16,9,.92)!important;box-shadow:0 8px 18px -12px rgba(0,0,0,.9)!important;
+  color:#F5DB9C;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+#app .gs-sim-page .gs-sim-back:active{background:rgba(245,219,156,.16)}
+
+/* ---------- hero: title + description ---------- */
+#app .gs-sim-page .gs-sim-hero{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static!important;display:flex;flex-direction:column;align-items:center;text-align:center;margin:18px auto 18px;padding:0 4px;max-width:34em}
+#app .lab-detail-page.gs-sim-page .gs-sim-hero .gs-sim-title{margin:0!important;font-family:"Noto Serif Bengali","Hind Siliguri","Noto Sans Bengali",serif!important;font-weight:700!important;
+  font-size:clamp(28px,8.6vw,46px)!important;line-height:1.28!important;letter-spacing:.005em;overflow-wrap:anywhere;text-wrap:balance;
+  background:linear-gradient(180deg,#fff4cf 0%,#F5DB9C 46%,#C5A15C 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 6px 18px rgba(197,161,92,.28))}
+#app .gs-sim-page .gs-sim-rule{display:block;position:relative;width:min(168px,46%);height:1px;margin:12px 0 11px;
+  background:linear-gradient(90deg,transparent,rgba(245,219,156,.85),transparent)}
+#app .gs-sim-page .gs-sim-rule::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);
+  background:#F5DB9C;box-shadow:0 0 0 4px rgba(11,16,25,.9),0 0 14px rgba(245,219,156,.7)}
+#app .gs-sim-page .gs-sim-desc{margin:0;color:rgba(242,235,221,.74);font-size:clamp(12.5px,3.5vw,14.5px);line-height:1.7;text-wrap:balance;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+
+/* ---------- main box ---------- */
+#app .gs-sim-page .gs-sim-box{position:relative;margin:0!important;padding:10px!important;border-radius:24px;isolation:isolate;
+  background:radial-gradient(130% 90% at 50% 0%,rgba(245,219,156,.09),transparent 60%),linear-gradient(165deg,rgba(26,22,14,.92),rgba(11,14,22,.96));
+  border:1px solid rgba(245,219,156,.3);
+  box-shadow:0 26px 50px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,236,185,.16)}
+#app .gs-sim-page .gs-sim-box::before{content:"";position:absolute;z-index:-1;left:22px;right:22px;top:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#C5A15C,#fff1c4,#C5A15C,transparent)}
+#app .gs-sim-page .gs-sim-box>.simcard::before,#app .gs-sim-page .gs-sim-box>.simcard::after{display:none!important;content:none!important}
+#app .gs-sim-page .gs-sim-box>.simcard{margin:0!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;max-width:100%;overflow:visible}
+#app .gs-sim-page .mobile-sim-control-jump{display:none!important}
+
+/* ---------- zones inside the box ---------- */
+#app .gs-sim-page .gs-zone-flow{display:flex!important;flex-direction:column;gap:10px;grid-template-columns:none!important;min-width:0}
+#app .gs-sim-page .gs-flat{display:contents!important}
+#app .gs-sim-page .gs-zone-flow>.gs-z0,#app .gs-sim-page .gs-flat .gs-z0{display:none!important}
+#app .gs-sim-page .gs-z1{order:10!important}
+#app .gs-sim-page .gs-zl2{order:19!important}#app .gs-sim-page .gs-z2{order:20!important}
+#app .gs-sim-page .gs-zl3{order:29!important}#app .gs-sim-page .gs-z3{order:30!important}
+#app .gs-sim-page .gs-z4{order:40!important}
+#app .gs-sim-page .gs-zone-flow>*{min-width:0;max-width:100%;margin-top:0!important;margin-bottom:0!important}
+
+#app .gs-sim-page .gs-zl{display:flex;align-items:center;gap:9px;margin:4px 2px -2px;color:#F5DB9C;font-size:11.5px;font-weight:800;letter-spacing:.06em;opacity:.92}
+#app .gs-sim-page .gs-zl::before{content:"";width:5px;height:5px;border-radius:50%;background:#F5DB9C;box-shadow:0 0 8px rgba(245,219,156,.8)}
+#app .gs-sim-page .gs-zl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,219,156,.4),transparent)}
+
+/* simulation stage */
+#app .gs-sim-page .gs-z1{border-radius:16px}
+#app .gs-sim-page .gs-z1 canvas,#app .gs-sim-page canvas.cv2{display:block;width:100%!important;max-width:100%;height:auto;border-radius:14px}
+#app .gs-sim-page .gs-z1.cv2,#app .gs-sim-page canvas.gs-z1{border:1px solid rgba(245,219,156,.16);background:rgba(0,0,0,.28)}
+
+/* control panel */
+#app .gs-sim-page .gs-z2{padding:11px!important;border-radius:16px;border:1px solid rgba(245,219,156,.16)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02))!important;box-shadow:none!important}
+#app .gs-sim-page .gs-z2 .sim-explorer-section-title,#app .gs-sim-page .gs-z3 .sim-explorer-section-title{display:none}
+#app .gs-sim-page .gs-z2 input[type=range]{width:100%;margin:6px 0}
+#app .gs-sim-page .gs-z2 button,#app .gs-sim-page .gs-z2 .btn{min-height:38px;border-radius:11px}
+#app .gs-sim-page .gs-z2 select,#app .gs-sim-page .gs-z2 input[type=number],#app .gs-sim-page .gs-z2 input[type=text]{min-height:38px;max-width:100%}
+#app .gs-sim-page .gs-z2 .chips,#app .gs-sim-page .chips.gs-z2{display:flex;flex-wrap:wrap;gap:7px}
+
+/* data — kept tiny so a phone shows everything at once */
+#app .gs-sim-page .gs-z3{padding:9px!important;border-radius:16px;border:1px solid rgba(245,219,156,.16)!important;background:rgba(0,0,0,.2)!important;box-shadow:none!important}
+#app .gs-sim-page dl.ro,#app .gs-sim-page .ro.gs-z3,#app .gs-sim-page .physics-model-stats,#app .gs-sim-page .fl-results,
+#app .gs-sim-page .sim-explorer-metrics,#app .gs-sim-page .pl74-stats,#app .gs-sim-page .metrology-readings,#app .gs-sim-page .gs-statgrid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:0!important}
+#app .gs-sim-page dl.ro>div,#app .gs-sim-page .ro>div,#app .gs-sim-page .physics-model-stats>*,#app .gs-sim-page .fl-results>*,
+#app .gs-sim-page .sim-metric,#app .gs-sim-page .pl74-stat,#app .gs-sim-page .metrology-readings>*,#app .gs-sim-page .gs-statgrid>*{
+  min-width:0;margin:0!important;padding:6px 7px!important;border-radius:10px;border:1px solid rgba(245,219,156,.13)!important;
+  background:rgba(245,219,156,.045)!important;box-shadow:none!important;overflow-wrap:anywhere}
+#app .gs-sim-page .gs-z3 dt,#app .gs-sim-page .gs-z3 small,#app .gs-sim-page .sim-metric small,#app .gs-sim-page .pl74-stat span{display:block;margin:0 0 2px!important;font-size:10.5px!important;line-height:1.3!important;color:rgba(242,235,221,.62)!important;font-weight:600}
+#app .gs-sim-page .gs-z3 dd,#app .gs-sim-page .gs-z3 b,#app .gs-sim-page .sim-metric b,#app .gs-sim-page .pl74-stat b{margin:0!important;font-size:13px!important;line-height:1.25!important;color:#F5DB9C!important;font-weight:800}
+#app .gs-sim-page .gs-z3 h4,#app .gs-sim-page .gs-z3 h3{margin:0 0 6px;font-size:13px}
+
+/* notes */
+#app .gs-sim-page .gs-z4{font-size:11.5px!important;line-height:1.6!important;color:rgba(242,235,221,.68)!important;padding:2px 4px!important;margin:0!important}
+
+/* ---------- guide ---------- */
+#app .gs-sim-page .gs-sim-guide{display:grid;grid-template-columns:1fr;gap:9px;margin:16px 0 0!important}
+#app .gs-sim-page .gs-sim-guide .sim-copy-guide{margin:0!important;padding:12px 14px!important;border-radius:16px;
+  border:1px solid rgba(245,219,156,.2)!important;background:linear-gradient(160deg,rgba(245,219,156,.07),rgba(255,255,255,.015))!important;box-shadow:none!important}
+#app .gs-sim-page .gs-sim-guide .sim-copy-kicker{display:block;margin:0 0 5px!important;color:#F5DB9C!important;font-size:11.5px!important;font-weight:800;letter-spacing:.05em}
+#app .gs-sim-page .gs-sim-guide .sim-copy-guide p{margin:0!important;font-size:12.5px!important;line-height:1.7!important;color:rgba(242,235,221,.82)!important;font-family:inherit}
+@media (min-width:700px){#app .gs-sim-page .gs-sim-guide{grid-template-columns:1fr 1fr}}
+
+#app .gs-sim-page .gs-sim-related{margin:14px 2px 0;font-size:12px;line-height:1.7;color:rgba(242,235,221,.6)}
+#app .gs-sim-page .gs-sim-related .lnk{color:#F5DB9C}
+
+/* ---------- save (bottom of page) ---------- */
+#app .gs-sim-page .gs-sim-save{display:flex;justify-content:center;margin:20px 0 0}
+#app .gs-sim-page .gs-sim-save .study-save-sim-btn{width:100%;max-width:420px;min-height:48px;margin:0!important;padding:12px 18px;border-radius:15px;
+  font-size:14.5px!important;font-weight:800;letter-spacing:.01em;color:#2a1f08!important;border:1px solid rgba(255,236,185,.5)!important;
+  background:linear-gradient(180deg,#F5DB9C,#C5A15C)!important;box-shadow:0 14px 28px -16px rgba(197,161,92,.8),inset 0 1px 0 rgba(255,255,255,.45);
+  -webkit-tap-highlight-color:transparent}
+#app .gs-sim-page .gs-sim-save .study-save-sim-btn:active{transform:translateY(1px)}
+
+
+@media (min-width:700px){
+  #app .lab-detail-page.gs-sim-page{padding-top:26px!important}
+  #app .gs-sim-page .gs-sim-box{padding:14px!important}
+  #app .gs-sim-page dl.ro,#app .gs-sim-page .ro.gs-z3,#app .gs-sim-page .physics-model-stats,#app .gs-sim-page .fl-results,
+  #app .gs-sim-page .sim-explorer-metrics,#app .gs-sim-page .pl74-stats,#app .gs-sim-page .metrology-readings,#app .gs-sim-page .gs-statgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* v123 fixes */
+#app .gs-sim-page .sim-explorer-section-title{display:none!important}
+#app .gs-sim-page .pl74-grp,#app .gs-sim-page .pl74-form>*,#app .gs-sim-page .pl74-presets,#app .gs-sim-page .pl74-viz,#app .gs-sim-page .pl74-fig{width:100%!important;max-width:100%!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important}
+#app .gs-sim-page .gs-z2{box-sizing:border-box;width:100%}
+#app .gs-sim-page .gs-z1,#app .gs-sim-page .gs-z3,#app .gs-sim-page .gs-z4{box-sizing:border-box}
+/* sims without a canvas (text/choice based) keep their own natural order */
+#app .gs-sim-page .gs-noviz>*{order:0!important}
+#app .gs-sim-page .fl-controls{grid-template-columns:1fr!important}
+#app .gs-sim-page .fl-controls label,#app .gs-sim-page .fl-controls>*{min-width:0}
+@media (min-width:700px){#app .gs-sim-page .fl-controls{grid-template-columns:1fr 1fr!important}}

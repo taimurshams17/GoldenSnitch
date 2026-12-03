@@ -17,6 +17,10 @@
 
   var selectors = [
     '#app .sci',
+    '#app .hp-gate',
+    '#app .hp-classes',
+    '#app .hp-owl-card',
+    '#app .hx-sec',
     '#app .hub-home-spotlight',
     '#app .hub-dashboard',
     '#app .home-launchpad',
