@@ -69,3 +69,25 @@
  #app .game-academy-page.arcade-page .qcard-badge{top:5px;left:5px;height:15px;padding:0 5px 0 2px;font-size:8.5px;gap:3px;border-radius:8px;line-height:1}
  #app .game-academy-page.arcade-page .qcard-badge b{width:11px;height:11px;font-size:7px;border-radius:4px}
 }
+
+/* ---------- v126c: desktop — centred previews, taller cards, roomier gaps ---------- */
+#app .game-academy-page.arcade-page .pcard-stage .pv{left:50%;margin-left:-180px;transform-origin:50% 0}
+@media(min-width:900px){
+ #app .game-academy-page.arcade-page .pg-grid,#app .game-academy-page.arcade-page .pg-grid:has(.qcard){gap:26px 22px!important;row-gap:26px!important;column-gap:22px!important}
+ #app .game-academy-page.arcade-page .pcard-stage{height:176px}
+ #app .game-academy-page.arcade-page .pcard-stage .pv{height:calc(176px / var(--pvs,.5))}
+ #app .game-academy-page.arcade-page .pcard-body{gap:10px;padding:14px 16px 16px}
+ #app .game-academy-page.arcade-page .pcard-go{min-height:40px;font-size:13.5px}
+ #app .game-academy-page.arcade-page .pcard h3{font-size:16px}
+ #app .game-academy-page.arcade-page .qcard-stage{height:160px}
+ #app .game-academy-page.arcade-page .qcard-body{gap:11px;padding:15px 16px 16px}
+ #app .game-academy-page.arcade-page .qcard-tags{gap:7px}
+ #app .game-academy-page.arcade-page .qcard h3{font-size:16.5px;line-height:1.4}
+ #app .game-academy-page.arcade-page .qcard-go{min-height:42px;font-size:13.5px}
+ #app .game-academy-page.arcade-page .pcard,#app .game-academy-page.arcade-page .qcard{contain-intrinsic-size:auto 340px}
+}
+@media(min-width:1400px){
+ #app .game-academy-page.arcade-page .pcard-stage{height:190px}
+ #app .game-academy-page.arcade-page .pcard-stage .pv{height:calc(190px / var(--pvs,.5))}
+ #app .game-academy-page.arcade-page .qcard-stage{height:172px}
+}
