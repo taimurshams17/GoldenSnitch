@@ -1,0 +1,56 @@
+/* Golden Snitch v158 — unified saturated-gold page titles (Simulations · Arcade · Graphs) + intro candles removed */
+
+/* intro: no floating candles on PC (they were already hidden on phones) */
+#clIntro .cands,#clIntro .cd{display:none!important}
+
+/* ---------- shared saturated gold ---------- */
+:root{--gs-gold-sat:linear-gradient(105deg,#fff0b8 0%,#ffd964 22%,#f1b843 46%,#d19a2c 70%,#ffdf8c 88%,#b98a24 100%)}
+
+/* Simulations (+ Graphs, same masthead) */
+#app .lab-page .lab-title-name,#app .lab-page .lab-title-section,
+#app .graph-page .lab-title-name,#app .graph-page .lab-title-section{
+  background:var(--gs-gold-sat)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important;
+  filter:drop-shadow(0 1px 7px rgba(235,180,70,.2))}
+#app .lab-page .lab-title-divider,#app .graph-page .lab-title-divider{
+  color:#e6b143!important;-webkit-text-fill-color:#e6b143!important;opacity:1!important;font-weight:800!important;
+  text-shadow:0 0 12px rgba(230,177,67,.32)!important}
+#app .lab-page>header.lab-page-title:after,#app .graph-page>header.lab-page-title:after{
+  background:linear-gradient(90deg,transparent,#ffdf8c,#e0a53a,#ffdf8c,transparent)!important;
+  box-shadow:0 0 16px rgba(230,177,67,.28)!important}
+
+/* Graphs masthead: same layout as the Simulations one (one line, centred) */
+#app .graph-page>header.graph-page-title{
+  position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;margin:0 auto 14px!important;padding:4px 0 10px!important;
+  border:0!important;background:none!important;box-shadow:none!important;text-align:center}
+#app .graph-page>header.graph-page-title:after{content:"";display:block;width:min(300px,62vw);height:2px;margin-top:6px;border-radius:999px}
+#app .graph-page>header.graph-page-title h1{
+  display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;white-space:nowrap!important;
+  font-family:Inter,Manrope,system-ui,sans-serif;font-weight:950!important;line-height:1.08!important;letter-spacing:.018em!important;
+  font-size:clamp(38px,5vw,60px)!important;gap:clamp(8px,1.1vw,14px)!important;
+  text-shadow:0 2px 16px rgba(235,180,70,.16)!important;text-align:center}
+@media(max-width:600px){
+  #app .graph-page>header.graph-page-title h1{font-size:clamp(19px,6.55vw,30px)!important;gap:clamp(4px,1.2vw,8px)!important;letter-spacing:0!important}
+  #app .graph-page .lab-title-section{letter-spacing:.02em!important}
+}
+
+/* Arcade: saturated gold in every theme */
+html body #app .game-academy-page.arcade-page .ga-page-title h1,
+html[data-theme] body #app .game-academy-page.arcade-page .ga-page-title h1{
+  background:var(--gs-gold-sat)!important;background-image:var(--gs-gold-sat)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  -webkit-text-fill-color:transparent!important;filter:drop-shadow(0 2px 8px rgba(235,180,70,.2))}
+html body #app .game-academy-page.arcade-page .ga-page-title .ga-title-divider{
+  color:#e6b143!important;-webkit-text-fill-color:#e6b143!important;opacity:1!important}
+html body #app .game-academy-page.arcade-page .ga-page-title::after{
+  background:linear-gradient(90deg,transparent,#dba23a 24%,#ffdf8c 50%,#dba23a 76%,transparent)!important;opacity:1!important}
+/* Arcade: larger on PC / tablet (same scale as the Simulations title) */
+@media(min-width:601px){
+  html body #app .game-academy-page.arcade-page .ga-page-title h1{
+    font-size:clamp(38px,5vw,60px)!important;flex-wrap:nowrap!important;white-space:nowrap!important;
+    gap:clamp(8px,1.1vw,14px)!important;letter-spacing:.06em!important;align-items:center!important}
+  html body #app .game-academy-page.arcade-page .ga-page-title{margin:2px 0 22px;padding:9px 4px 16px}
+}

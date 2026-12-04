@@ -15,7 +15,7 @@ var sk=document.getElementById('gsSkip');if(sk)sk.addEventListener('click',finis
 document.addEventListener('keydown',function(e){if(!done&&e.key==='Escape')finish()});
 if(mq){el.classList.add('rm');stage(6);timers.push(setTimeout(finish,1600))}
 else{/* ms: sky, castle, title (stages 2-4 belonged to the removed owl/letter/train scenes) */
-[[0,1],[150,5],[small?1300:1500,6],[small?3900:2600,'pp']].forEach(function(p){timers.push(setTimeout(function(){if(p[1]==='pp')prepaint();else stage(p[1])},p[0]))});
-timers.push(setTimeout(finish,small?4700:6100))}/* v2: 1.3s shorter hold on the title scene (was 6800/7400) */
+[[0,1],[150,5],[small?1300:1500,6],[small?4900:2600,'pp']].forEach(function(p){timers.push(setTimeout(function(){if(p[1]==='pp')prepaint();else stage(p[1])},p[0]))});
+timers.push(setTimeout(finish,small?5700:7100))}/* v158: +1s end hold (was 4700/6100); v2: 1.3s shorter hold on the title scene (was 6800/7400) */
 timers.push(setTimeout(finish,20000));
 })();
