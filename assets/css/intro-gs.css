@@ -139,3 +139,9 @@ html.intro-leaving.intro-on header,html.intro-leaving.intro-on #app,html.intro-l
   #clIntro .ttl h1{font-size:clamp(34px,10.2vw,52px);letter-spacing:.04em}
   #clIntro .sub{font-size:10.5px;letter-spacing:.18em}
 }
+
+/* v156: larger tagline + sub line on PC / tablet */
+@media(min-width:641px){
+  .tag{font-size:clamp(22px,2.5vw,36px)}
+  .sub{font-size:clamp(14px,1.3vw,19px);letter-spacing:.2em}
+}

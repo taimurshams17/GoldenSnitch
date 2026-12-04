@@ -1273,7 +1273,7 @@
      HIGHER MATH
      ===================================================================================== */
   function grid(x0, y0, x1, y1, step, op) { var s = ''; for (var x = x0; x <= x1; x += step) s += L(x, y0, x, y1, 'sw', 'stroke-width:.8;opacity:' + (op || .12)); for (var y = y0; y <= y1; y += step) s += L(x0, y, x1, y, 'sw', 'stroke-width:.8;opacity:' + (op || .12)); return s; }
-  function cartes(cx, cy, hw, hh) { return grid(cx - hw, cy - hh, cx + hw, cy + hh, 20) + L(cx - hw, cy, cx + hw, cy, 'sw', 'stroke-width:1.4;opacity:.5') + L(cx, cy - hh, cx, cy + hh, 'sw', 'stroke-width:1.4;opacity:.5'); }
+  function cartes(cx, cy, hw, hh) { /* v130: the card stage's own grid is the graph paper — no second grid is drawn */ return L(cx - hw, cy, cx + hw, cy, 'sw', 'stroke-width:1.4;opacity:.5') + L(cx, cy - hh, cx, cy + hh, 'sw', 'stroke-width:1.4;opacity:.5'); }
 
   SC['hsc-math-matrix'] = function () {
     var T0 = 6, s = cartes(120, 62, 100, 52);

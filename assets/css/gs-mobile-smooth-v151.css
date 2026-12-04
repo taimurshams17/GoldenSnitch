@@ -22,17 +22,15 @@
 #clIntro .moon{box-shadow:0 0 40px 10px rgba(245,219,156,.2),0 0 90px 30px rgba(120,150,220,.1)}
 #clIntro.s1 .moon{animation:moonup calc(2.6s*var(--k)) ease-out forwards}
 /* castle: scale the whole <svg> element on the GPU instead of re-painting the SVG every frame */
-#clIntro .cam{animation:none!important}
-#clIntro .casvg{will-change:transform}
-#clIntro.s5 .casvg{animation:pushM calc(3.4s*var(--k)) ease-out forwards}
-@keyframes pushM{from{transform:scale(.97)}to{transform:scale(1.06) translateY(-6px)}}
+/* v156: NO zoom/push on the castle (it re-rasterised a huge SVG every frame = lag). The castle is static; only the scene opacity fades. */
+#clIntro .cam,#clIntro .casvg{animation:none!important;transform:none!important;will-change:auto}
+#clIntro .sc-castle{will-change:opacity}
 #clIntro .litg{filter:none}
 #clIntro .lw{animation:none}
 #clIntro .cd,#clIntro .bat,#clIntro .bats,#clIntro .cands{display:none!important}
-/* title: one soft glow behind the lockup instead of 2 stacked drop-shadow filters on animated children */
-#clIntro .ttl{position:relative;isolation:isolate}
-#clIntro .ttl::before{content:"";position:absolute;inset:-35% -14%;z-index:-1;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(197,161,92,.30),rgba(197,161,92,.10) 55%,transparent 75%)}
+/* title: v156 - the golden glow/shadow behind the lockup is removed (clean text, cheaper to paint) */
+#clIntro .ttl{position:relative}
+#clIntro .ttl::before{content:none!important;display:none!important}
 #clIntro .ttl h1{filter:none}
 #clIntro .emb{filter:none}
 #clIntro .orb{animation:none}
@@ -162,4 +160,17 @@
   html[data-theme] body #app section.sci .sm-orb,
   html[data-theme] body #app section.sci .sm-ring{animation:none!important}
   html[data-theme] body #app section.sci .sm-orb{opacity:.65}
+}
+
+
+/* ================= INTRO · v156 PHONE FIXES =================
+   1) castle background fully visible (the old 'slice' crop showed only the middle ~third of the castle on portrait phones)
+   2) bigger tagline + 'Explore • Experiment • Understand', no golden shadow, no zoom */
+/* v156b: castle background restored to the original full-screen 'slice' look (no zoom animation, static) */
+@media (max-width:640px){
+  #clIntro .ttl{gap:12px;padding:0 14px}
+  #clIntro .ttl h1{font-size:clamp(38px,11.4vw,58px);filter:none!important;text-shadow:none!important}
+  #clIntro .emb{filter:none!important}
+  #clIntro .tag{font-size:clamp(21px,6.3vw,30px);line-height:1.25;font-weight:600;color:#F1E5C6;margin-top:6px;max-width:92vw}
+  #clIntro .sub{font-size:clamp(12.5px,3.6vw,16px);letter-spacing:.1em;font-weight:700;color:#DCD1B8;line-height:1.5;max-width:94vw}
 }

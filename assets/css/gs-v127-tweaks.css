@@ -1,0 +1,75 @@
+/* v127 — candles only on Home; Simulation tab appears all at once; bigger one-line title;
+   compact control cards; action buttons under the simulation; larger simulation on phones. */
+
+/* 1) candles (and the flying snitch) belong to the Home page header only */
+html:not([data-gs-route="home"]) #gsAmb,
+html:not([data-gs-route="home"]) #gsSnitch{display:none!important}
+
+/* 2) Simulation catalogue: no staggered fade-in — every box shows together */
+#app.page-enter:has(> .lab-page),
+#app.page-enter:has(> .lab-page) > .w,
+#app.page-enter:has(> .lab-page) .lab-page,
+#app.page-enter:has(> .lab-page) .lab-page *{animation-delay:0s!important}
+#app.page-enter:has(> .lab-page),
+#app.page-enter:has(> .lab-page) > .w > *{animation:none!important}
+#app .lab-page .rv,#app .lab-page .scroll-reveal,#app .lab-page>*{opacity:1!important;transform:none!important;transition:none!important}
+
+/* 3) bigger single-line title */
+#app .lab-page>header.lab-page-title h1{font-size:clamp(38px,5vw,60px)!important;gap:clamp(8px,1.1vw,14px)!important}
+@media(max-width:600px){
+  #app .lab-page>header.lab-page-title h1{font-size:clamp(19px,6.55vw,30px)!important;gap:clamp(4px,1.2vw,8px)!important;letter-spacing:0!important}
+  #app .lab-page .lab-title-section{letter-spacing:.02em!important}
+}
+
+/* 4) compact control cards: title + value on one row, [−] slider [+] on the next, tiny range under it */
+#app .gs-sim-page .gsc-grid.gsc-grid.gsc-grid{gap:5px!important}
+#app .gs-sim-page .gsc-card.gsc-card.gsc-card{
+  text-align:left!important;display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px 30px 30px;
+  grid-template-areas:"t t v v v" "dn r up rst adv" ". e . . ." "n n n n n";
+  column-gap:6px;row-gap:0;align-items:center;padding:6px 10px 5px!important;border-radius:14px}
+#app .gs-sim-page .gsc-card>*{grid-column:1/-1;min-width:0}
+#app .gs-sim-page .gsc-card>label:not(.sim-value-editor),#app .gs-sim-page .gsc-card>.gsc-title,#app .gs-sim-page .gsc-card>span:not(.sim-param-numeric){
+  grid-area:t;align-self:center;font-size:16px!important;font-weight:800!important;line-height:1.3!important;color:#fbf3df!important}
+#app .gs-sim-page .gsc-card label,#app .gs-sim-page .gsc-card>span{font-size:16px!important;line-height:1.3!important;font-weight:800!important}
+#app .gs-sim-page .gsc-card>label>span{font:inherit!important}
+#app .gs-sim-page input[type=range].gsc-range{grid-area:r;height:22px!important;margin:0!important}
+#app .gs-sim-page .gsc-card>small{grid-area:n;margin-top:2px!important;font-size:11px!important;line-height:1.4!important}
+#app .gs-sim-page .gsc-card .sim-param-numeric,#app .gs-sim-page .gsc-card .sim-value-editor,#app .gs-sim-page .gsc-card>label.sim-value-editor{display:none!important}
+#app .gs-sim-page .gsc-card>.gsc-ui{display:contents!important}
+#app .gs-sim-page input[type=range].gsc-range::-webkit-slider-runnable-track{height:6px}
+#app .gs-sim-page input[type=range].gsc-range::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;border-width:2px}
+#app .gs-sim-page .gsc-sel{padding:8px 11px 9px!important;border-radius:14px;gap:4px}
+#app .gs-sim-page .gsc-sel>span,#app .gs-sim-page .gsc-sel>b,#app .gs-sim-page .gsc-sel>strong{font-size:16px!important;font-weight:800!important}
+#app .gs-sim-page .gs-sim-box select,
+#app .gs-sim-page .gs-sim-box input[type=number]:not(.sim-value-input),
+#app .gs-sim-page .gs-sim-box input[type=text]:not(.gsc-x){min-height:38px;padding:7px 12px;font-size:14px}
+@media(min-width:600px){
+  #app .gs-sim-page .gsc-card>label:not(.sim-value-editor),#app .gs-sim-page .gsc-card>.gsc-title,#app .gs-sim-page .gsc-card>span:not(.sim-param-numeric),
+  #app .gs-sim-page .gsc-card label,#app .gs-sim-page .gsc-card>span,
+  #app .gs-sim-page .gsc-sel>span,#app .gs-sim-page .gsc-sel>b,#app .gs-sim-page .gsc-sel>strong{font-size:18px!important}
+}
+
+/* 5) start / stop / run buttons sit right under the simulation, above the sliders */
+#app .gs-sim-page .gs-zone-flow>.gsc-chips,
+#app .gs-sim-page .gs-zone-flow>.chips.gs-z2,
+#app .gs-sim-page .gs-zone-flow>.sim-actions.gs-z2,
+#app .gs-sim-page .gs-flat .gsc-chips{order:11!important}
+#app .gs-sim-page .gsc-chips,#app .gs-sim-page .sim-actions.gs-z2{gap:7px!important}
+#app .gs-sim-page .gs-z2 button.btn,#app .gs-sim-page .gsc-chips>button,#app .gs-sim-page .gsc-chips>.btn,#app .gs-sim-page .sim-actions>button{min-height:42px!important;padding:7px 12px!important;font-size:13.5px!important;border-radius:13px!important}
+
+/* 6) larger simulation on phones: tighter side padding, canvas fills the box */
+@media(max-width:600px){
+  #app .lab-detail-page.gs-sim-page{padding-left:4px!important;padding-right:4px!important}
+  #app .gs-sim-page .gs-sim-box{padding:6px!important;border-radius:18px}
+  #app .gs-sim-page .gs-z1 canvas,#app .gs-sim-page canvas.cv2{border-radius:11px}
+}
+
+/* 7) Arcade (PC): larger game & quiz titles */
+@media(min-width:900px){
+  #app .game-academy-page.arcade-page .pcard h3,
+  #app .game-academy-page.arcade-page .qcard h3{font-size:22px!important;line-height:1.3!important}
+}
+@media(min-width:1280px){
+  #app .game-academy-page.arcade-page .pcard h3,
+  #app .game-academy-page.arcade-page .qcard h3{font-size:24px!important}
+}
