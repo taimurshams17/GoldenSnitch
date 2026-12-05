@@ -1,0 +1,13 @@
+/* Golden Snitch v165 — tiny rightward adjustment for the mobile Settings button. */
+@media (max-width:700px){
+  /* Keep Menu fixed; reclaim 3px from the Settings–Menu space so Settings
+     sits slightly farther right without changing the overall header layout. */
+  html body>header.gs-nav .hx #headerSettingsLink{
+    margin-right:5px!important;
+  }
+}
+@media (max-width:380px){
+  html body>header.gs-nav .hx #headerSettingsLink{
+    margin-right:5px!important;
+  }
+}

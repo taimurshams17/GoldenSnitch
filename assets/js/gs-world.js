@@ -32,7 +32,7 @@ var last=xp(),os=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){os.apply(this,arguments);if(k!=='cl2')return;var n=xp(),d=n-last;last=n;
  var h=H();if(h.house&&d>0&&d<=300){h.pts=(h.pts||0)+Math.floor(d/10);h.rem=((h.rem||0)+d%10);if(h.rem>=10){h.pts++;h.rem-=10}setH(h);paint()}};
 function paint(){var h=H(),b=D.getElementById('gsHouseBtn');if(!b)return;var c=HOUSES[h.house];
- b.textContent=c?c[0]+' \u00b7 '+(h.pts||0):'Choose House';if(c){b.style.setProperty('--hc',c[2]);b.style.setProperty('--hb',c[1])}}
+ b.innerHTML='<svg class="hc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.2 7.8 7.5 9.6 4.3-1.8 7.5-5 7.5-9.6v-6z"/><path d="M12 8.2l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg><span class="hc-l">House Cup</span>'+(c?'<span class="hc-v">'+c[0]+' \u00b7 '+(h.pts||0)+'</span>':'');b.title=c?'House Cup \u2014 '+c[0]:'House Cup (optional) \u2014 choose a house';if(c){b.style.setProperty('--hc',c[2]);b.style.setProperty('--hb',c[1])}}
 function panel(){var old=D.getElementById('gsHouseModal');if(old){old.remove();return}var h=H(),m=D.createElement('div');m.id='gsHouseModal';m.setAttribute('role','dialog');m.setAttribute('aria-label','House Cup');
  var html='<div class="gs-hm"><button class="gs-x" aria-label="Close">\u00d7</button><h2>House Cup</h2><p>Optional. Pick a house to collect points from quizzes, games and missions. It never locks any subject or feature.</p><div class="gs-hg">';
  Object.keys(HOUSES).forEach(function(k){var c=HOUSES[k];html+='<button data-h="'+k+'" class="'+(h.house===k?'on':'')+'" style="--hb:'+c[1]+';--hc:'+c[2]+'">'+c[0]+'</button>'});

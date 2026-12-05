@@ -1,0 +1,79 @@
+/* Golden Snitch v164 — balanced glass opacity and precise mobile action spacing.
+   Fixes the legacy grid width leaking into the flex header action group. */
+@media (max-width:700px){
+  /* Medium-opacity charcoal glass: visible background, but not washed out. */
+  html body>header.gs-nav>.hr{
+    border-color:rgba(239,205,132,.50)!important;
+    background:
+      linear-gradient(112deg,rgba(235,194,111,.13) 0%,rgba(194,143,55,.07) 48%,rgba(105,76,30,.045) 100%),
+      linear-gradient(180deg,rgba(8,13,18,.74),rgba(5,9,15,.70))!important;
+    -webkit-backdrop-filter:blur(13px) saturate(1.16)!important;
+    backdrop-filter:blur(13px) saturate(1.16)!important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,239,198,.20),
+      inset 0 -1px 0 rgba(0,0,0,.34),
+      0 9px 20px -14px rgba(0,0,0,.76),
+      0 0 18px -13px rgba(231,196,120,.32)!important;
+  }
+  html body>header.gs-nav.is-scrolled>.hr{
+    border-color:rgba(239,205,132,.52)!important;
+    background:
+      linear-gradient(112deg,rgba(235,194,111,.13) 0%,rgba(194,143,55,.07) 48%,rgba(105,76,30,.045) 100%),
+      linear-gradient(180deg,rgba(8,13,18,.76),rgba(5,9,15,.72))!important;
+  }
+
+  /* Keep all three controls in one flex row and neutralize the old grid
+     width (64px) which created the false gap after Sign up. */
+  html body>header.gs-nav .hr>.hx{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:0!important;
+    margin:0 0 0 auto!important;
+  }
+  html body>header.gs-nav .hx #accountActions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    align-items:center!important;
+    gap:0!important;
+    margin:0 4px 0 0!important;
+    padding:0!important;
+  }
+  html body>header.gs-nav .hx #accountActions .account-signup{
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  /* Keep Settings–Menu spacing at the former comfortable distance; only
+     reduce the Sign up–Settings gap. */
+  html body>header.gs-nav .hx #headerSettingsLink{
+    order:2!important;
+    flex:0 0 36px!important;
+    width:36px!important;height:36px!important;
+    min-width:36px!important;min-height:36px!important;
+    grid-column:auto!important;grid-row:auto!important;
+    margin:0 8px 0 0!important;
+  }
+  html body>header.gs-nav .hx #burger{
+    order:3!important;
+    flex:0 0 36px!important;
+    width:36px!important;height:36px!important;
+    min-width:36px!important;min-height:36px!important;
+    grid-column:auto!important;grid-row:auto!important;
+    margin:0!important;
+  }
+  html body>header.gs-nav .hx #accountActions,
+  html body>header.gs-nav .hx #profileLink{order:1!important}
+}
+
+@media(max-width:380px){
+  html body>header.gs-nav .hx #accountActions{margin-right:3px!important}
+  html body>header.gs-nav .hx #headerSettingsLink{margin-right:8px!important}
+}

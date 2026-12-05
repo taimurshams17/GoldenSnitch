@@ -10,7 +10,7 @@
   var U = window.GS_HOME_CONFIG || {};
   var CFG = {
     useNewHomepage: U.useNewHomepage !== false,
-    autoplay: +U.showcaseAutoplayMs > 1500 ? +U.showcaseAutoplayMs : 6500,
+    autoplay: +U.showcaseAutoplayMs > 1500 ? +U.showcaseAutoplayMs : 4000,
     nw: Object.assign({ onboarding: true, showcase: true, dailySpark: true, hubShowcase: true }, U['new'] || {})
   };
   var X = null; // render context supplied by app.js
@@ -25,6 +25,7 @@
   var IC = {
     flask: '<path d="M9.5 3.5h5M10.5 3.5v5.8L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3l-5.3-8.7V3.5"/><path d="M8 14.5h8"/>',
     bars: '<path d="M5 20V12M10 20V6M15 20v-5M20 20V9"/>',
+    bolt: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
     pad: '<path d="M7 8h10a4 4 0 0 1 4 4.3l-.5 3.4a2.4 2.4 0 0 1-4.2 1.2L15 15.5H9L7.7 17a2.4 2.4 0 0 1-4.2-1.2L3 12.3A4 4 0 0 1 7 8Z"/><path d="M8 10.8v2.4M6.8 12h2.4M15.5 11.2h.01M17.5 13h.01"/>',
     graph: '<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5 4.5-6"/>',
     hub: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.3v4.4c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.4"/>',

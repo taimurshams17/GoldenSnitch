@@ -1,0 +1,66 @@
+/* Golden Snitch v162 — mobile navigation order, scroll behaviour and warm gold finish.
+   Desktop navigation styling remains unchanged. */
+@media (max-width:700px){
+  :root{
+    /* 50px navigation pill + safe-area top inset + 8px background overscan. */
+    --gsn-h:calc(50px + max(8px,env(safe-area-inset-top)) + 8px);
+  }
+
+  /* The bar should scroll away with the page, not remain sticky at the viewport top. */
+  html body>header.gs-nav{
+    position:relative!important;
+    top:auto!important;
+  }
+
+  /* Slightly shorter navigation pill; maintain room for the 30–32px controls. */
+  html body>header.gs-nav>.hr{
+    min-height:50px!important;
+    padding:5px 8px 5px 12px!important;
+    border-radius:17px!important;
+    border:1px solid rgba(239,205,132,.55)!important;
+    background:
+      linear-gradient(112deg,rgba(235,194,111,.25) 0%,rgba(194,143,55,.13) 48%,rgba(105,76,30,.09) 100%),
+      linear-gradient(180deg,rgba(66,50,22,.96),rgba(36,27,13,.95))!important;
+    -webkit-backdrop-filter:blur(14px) saturate(1.18)!important;
+    backdrop-filter:blur(14px) saturate(1.18)!important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,239,198,.28),
+      inset 0 -1px 0 rgba(0,0,0,.35),
+      0 10px 24px -14px rgba(0,0,0,.82),
+      0 0 22px -14px rgba(231,196,120,.42)!important;
+  }
+
+  /* Keep the same compact, warm-gold appearance after scrolling. */
+  html body>header.gs-nav.is-scrolled>.hr{
+    min-height:50px!important;
+    border-color:rgba(239,205,132,.58)!important;
+    background:
+      linear-gradient(112deg,rgba(235,194,111,.24) 0%,rgba(194,143,55,.13) 48%,rgba(105,76,30,.09) 100%),
+      linear-gradient(180deg,rgba(66,50,22,.97),rgba(36,27,13,.96))!important;
+  }
+
+  /* Left-to-right order: Sign up, Settings, Menu. */
+  html body>header.gs-nav .hr>.hx{
+    gap:4px!important;
+  }
+  html body>header.gs-nav .hx #accountActions,
+  html body>header.gs-nav .hx #profileLink{
+    order:1!important;
+  }
+  html body>header.gs-nav .hx #headerSettingsLink{
+    order:2!important;
+  }
+  html body>header.gs-nav .hx #burger{
+    order:3!important;
+    margin:0!important;
+  }
+
+  /* Keep only the primary account action visible on narrow screens. */
+  html body>header.gs-nav .hx #accountActions .account-link:not(.is-lead){
+    display:none!important;
+  }
+}
+
+@media (max-width:380px){
+  html body>header.gs-nav .hr>.hx{gap:3px!important}
+}

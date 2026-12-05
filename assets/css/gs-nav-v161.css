@@ -1,0 +1,48 @@
+/* Golden Snitch v161 — mobile hero background bleed + compact header control order.
+   Keep the existing castle photograph and extend its painted area behind the
+   small transparent strip above the glass navigation pill. */
+@media (max-width:700px){
+  :root{
+    /* 58px nav pill + its safe-area-aware top padding + 8px image overscan. */
+    --gsn-h:calc(58px + max(8px,env(safe-area-inset-top)) + 8px);
+  }
+
+  html body:has(#app>section.sci)>header.gs-nav{
+    margin-bottom:calc(-1 * var(--gsn-h))!important;
+  }
+
+  html[data-theme] body #app>section.sci.sci.sci{
+    border-top:var(--gsn-h) solid transparent!important;
+    /* Preserve the site's intended mobile hero photo; the extended border
+       now paints this same image behind the full top edge of the viewport. */
+    background:linear-gradient(180deg,rgba(5,9,18,.62),rgba(5,9,18,.35) 45%,rgba(5,9,18,.8)),
+      #050912 url(../images/hero-castle-night.webp) 38% center/cover no-repeat!important;
+    background-origin:border-box!important;
+    background-clip:border-box!important;
+  }
+
+  /* Mobile header controls, from left to right: Settings, Sign up, Menu. */
+  html body>header.gs-nav .hr>.hx{
+    gap:5px!important;
+  }
+  html body>header.gs-nav .hx #headerSettingsLink{
+    order:1!important;
+  }
+  html body>header.gs-nav .hx #accountActions,
+  html body>header.gs-nav .hx #profileLink{
+    order:2!important;
+  }
+  html body>header.gs-nav .hx #burger{
+    order:3!important;
+    margin:0!important;
+  }
+
+  /* Show one account action on phone and compact tablet widths. */
+  html body>header.gs-nav .hx #accountActions .account-link:not(.is-lead){
+    display:none!important;
+  }
+}
+
+@media (max-width:380px){
+  html body>header.gs-nav .hr>.hx{gap:4px!important}
+}

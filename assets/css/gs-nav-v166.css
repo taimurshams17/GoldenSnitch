@@ -1,0 +1,17 @@
+/* Golden Snitch v166 — slightly smaller round borders on the mobile Settings and Menu buttons. */
+@media (max-width:700px){
+  html body>header.gs-nav .hx #headerSettingsLink,
+  html body>header.gs-nav .hx #burger{
+    flex:0 0 33px!important;
+    width:33px!important;height:33px!important;
+    min-width:33px!important;min-height:33px!important;
+  }
+}
+@media (max-width:380px){
+  html body>header.gs-nav .hx #headerSettingsLink,
+  html body>header.gs-nav .hx #burger{
+    flex:0 0 31px!important;
+    width:31px!important;height:31px!important;
+    min-width:31px!important;min-height:31px!important;
+  }
+}

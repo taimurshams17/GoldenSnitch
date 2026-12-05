@@ -8,5 +8,5 @@ window.GS_HOME_CONFIG = {
     dailySpark: true,
     hubShowcase: true
   },
-  showcaseAutoplayMs: 6500
+  showcaseAutoplayMs: 4000
 };

@@ -1,0 +1,26 @@
+/* Golden Snitch v167 — smoother Interactive Tour on phones.
+   The previews keep the same look; only main-thread-heavy work is trimmed. */
+@media (max-width:700px),(hover:none) and (pointer:coarse){
+  /* No blur behind the tour card and its own isolated GPU layer, so scene
+     animation never forces the rest of the page to repaint. */
+  .hx-show.hx-glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .hx-stage{contain:layout paint style;transform:translateZ(0);backface-visibility:hidden}
+
+  /* Tab switch: a quick opacity-only fade (no movement, no re-layout). */
+  .hx-panel.is-on{animation:hxPanelFade .22s ease-out!important}
+  @keyframes hxPanelFade{from{opacity:0}to{opacity:1}}
+
+  /* Progress bar and tab highlight stay on the compositor. */
+  .hx-bar u{will-change:transform}
+  .hx-tab{transition:background-color .2s ease,border-color .2s ease,color .2s ease!important}
+  .hx-tab.is-on{box-shadow:0 8px 18px -14px var(--pc),inset 0 1px 0 rgba(255,255,255,.12)!important}
+
+  /* Scene motion: drop the continuous stroke repaints (dashoffset / stroke
+     opacity / dasharray); keep the transform-based movement that is cheap. */
+  .hx-svg .fm,.hx-svg .trail,.hx-svg .rg,.hx-svg .rg2{animation:none!important}
+  .hx-svg .rg2{stroke-dasharray:.72 1}
+  .hx-svg .fm{stroke-opacity:.7}
+  .hx-svg .chk.c0,.hx-svg .chk.c1,.hx-svg .chk.c2{animation:none!important;stroke-dashoffset:0}
+  .hx-svg .hs-star,.hx-svg .hs-hs{animation-duration:4s!important}
+  .hx-svg .hs-fl,.hx-svg .br,.hx-svg .flm,.hx-svg .hs-bolt,.hx-svg .hs-slide{will-change:transform}
+}

@@ -1,0 +1,75 @@
+/* Golden Snitch v163 — lighter glass nav, lifted mobile castle art and compact controls. */
+@media (max-width:700px){
+  :root{
+    /* Extend the same hero image farther above the navigation pill. */
+    --gsn-h:calc(50px + max(8px,env(safe-area-inset-top)) + 20px);
+  }
+
+  /* Replace the legacy mobile grid (which leaves a large empty column
+     between Sign up and Settings) with one compact flex row. */
+  html body>header.gs-nav>.hr{
+    display:flex!important;
+    grid-template-columns:none!important;
+    column-gap:0!important;
+    justify-content:space-between!important;
+    align-items:center!important;
+  }
+  html body>header.gs-nav .hr>.brand{
+    flex:0 1 auto!important;
+    min-width:0!important;
+  }
+  html body>header.gs-nav .hr>.hx{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:3px!important;
+    margin:0 0 0 auto!important;
+  }
+  html body>header.gs-nav .hx #accountActions{
+    gap:0!important;
+    margin:0!important;
+  }
+  html body>header.gs-nav .hx #accountActions .account-signup{
+    margin-right:0!important;
+  }
+
+  /* A mostly transparent charcoal glass surface with only a soft gold tint. */
+  html body>header.gs-nav>.hr{
+    border:1px solid rgba(239,205,132,.42)!important;
+    background:
+      linear-gradient(112deg,rgba(235,194,111,.10) 0%,rgba(194,143,55,.045) 48%,rgba(105,76,30,.025) 100%),
+      linear-gradient(180deg,rgba(8,13,18,.43),rgba(5,9,15,.39))!important;
+    -webkit-backdrop-filter:blur(11px) saturate(1.12)!important;
+    backdrop-filter:blur(11px) saturate(1.12)!important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,239,198,.17),
+      inset 0 -1px 0 rgba(0,0,0,.30),
+      0 9px 20px -14px rgba(0,0,0,.72),
+      0 0 17px -13px rgba(231,196,120,.27)!important;
+  }
+  html body>header.gs-nav.is-scrolled>.hr{
+    border-color:rgba(239,205,132,.44)!important;
+    background:
+      linear-gradient(112deg,rgba(235,194,111,.10) 0%,rgba(194,143,55,.045) 48%,rgba(105,76,30,.025) 100%),
+      linear-gradient(180deg,rgba(8,13,18,.45),rgba(5,9,15,.41))!important;
+  }
+
+  /* Move the existing castle artwork upward slightly and let it cover
+     the extra top overscan without changing the source image. */
+  html[data-theme] body #app>section.sci.sci.sci{
+    background-image:
+      linear-gradient(180deg,rgba(5,9,18,.62),rgba(5,9,18,.35) 45%,rgba(5,9,18,.8)),
+      url(../images/hero-castle-night.webp)!important;
+    background-position:0 0,38% 58%!important;
+    background-size:auto,auto 106%!important;
+    background-repeat:no-repeat!important;
+    background-color:#050912!important;
+    background-origin:border-box!important;
+    background-clip:border-box!important;
+  }
+}
+
+@media(max-width:380px){
+  html body>header.gs-nav .hr>.hx{gap:2px!important}
+}
