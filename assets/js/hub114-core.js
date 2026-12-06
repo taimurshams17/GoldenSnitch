@@ -13,7 +13,7 @@
     focus: 'Focus Timer', exam: 'Exam Countdown', revision: 'Revision Planner', review: 'Smart Revision',
     goals: 'Study Goals', scores: 'Score Tracker', cards: 'Flashcards', notes: 'Notes Center', hab: 'Habit Tracker',
     form: 'Formula Library', gpa: 'GPA Calculator', backup: 'Backup & Restore', tools: 'Unit Converter',
-    calculator: 'Scientific Calculator', geometry: 'Geometry Board', 'study-room': 'Study Room',
+    calculator: 'Scientific Calculator', geometry: 'Geometry Board', 'study-room': 'Study Room', 'focus-timer': 'Focus Timer',
     mistakes: 'Mistake Notebook', matrix: 'Matrix Calculator', eisenhower: 'Eisenhower Matrix',
     'exam-plan': 'Exam Plan Builder', 'marks-needed': 'Marks Needed Calculator', 'time-blocks': 'Time Blocking Planner',
     'next-up': 'Study Recommendation', feynman: 'Feynman Learning Notes', cornell: 'Cornell Notes',
@@ -115,7 +115,7 @@
   var CATMAP = {
     dashboard: 'dashboard',
     plan: 'planner', week: 'planner', monthly: 'planner', 'time-blocks': 'planner', board: 'planner', routine: 'planner', eisenhower: 'planner', checklists: 'planner', attendance: 'planner',
-    'study-room': 'focus', focus: 'focus', 'next-up': 'focus', sound: 'focus',
+    'study-room': 'focus', 'focus-timer': 'focus', focus: 'focus', 'next-up': 'focus', sound: 'focus',
     'exam-center': 'exam', exam: 'exam', 'exam-plan': 'exam', pace: 'exam', 'marks-needed': 'exam', papers: 'exam',
     syllabus: 'revise', cards: 'revise', review: 'revise', mistakes: 'revise', doubts: 'revise', revision: 'revise', '#/shortcuts': 'revise',
     notes: 'notes', form: 'notes', vocab: 'notes', mindmap: 'notes', labbook: 'notes', reading: 'notes', cornell: 'notes', feynman: 'notes', journal: 'notes', '#/reference': 'notes',
@@ -129,7 +129,8 @@
     { href: '#/shortcuts', icon: '⚡', label: 'MCQ Shortcuts', desc: 'পদার্থ, রসায়ন ও উচ্চতর গণিতের শর্টকাট ও পরীক্ষার কৌশল' },
     { href: '#/solver', icon: '🧮', label: 'সূত্র সমাধান', desc: 'ধাপে ধাপে সূত্র সমাধান' },
     { href: '#/reference', icon: '📚', label: 'রেফারেন্স গাইড', desc: 'ধ্রুবক, আয়ন ও পরিচিতি' },
-    { href: '#/share-card', icon: '🏅', label: 'অগ্রগতির কার্ড', desc: 'XP ও লেভেলের কার্ড' }
+    { href: '#/share-card', icon: '🏅', label: 'অগ্রগতির কার্ড', desc: 'XP ও লেভেলের কার্ড' },
+    { id: 'focus-timer', href: '#/hub/focus-timer', icon: '⏱️', label: 'Focus Timer', desc: 'A dedicated space for distraction-free study sessions', priority: 99 }
   ];
   var CORE_DESC = {
     plan: 'বিষয়, অধ্যায় ও অগ্রাধিকারসহ দৈনিক টাস্ক', week: 'Day by Day ও Whole Week — দুই ধরনের সাপ্তাহিক পরিকল্পনা', monthly: 'মাসজুড়ে বিষয়, বই ও ব্যক্তিগত টাস্ক',
@@ -158,7 +159,7 @@
     CORE.TABS.forEach(function (t) { var p = parseTab(t); push({ id: p.id, icon: p.icon, label: p.label, desc: CORE_DESC[p.id] || 'পড়াশোনার টুল' }); });
     var tiles = (window.CL_STUDIO && window.CL_STUDIO.tiles) || [];
     tiles.forEach(function (t) { var id = String(t.href || '').replace(/^#\/hub\//, ''); push({ id: id, icon: t.icon, label: t.label, desc: CORE_DESC[id] || t.desc }); });
-    EXTRA.forEach(function (t) { push({ id: t.href, href: t.href, icon: t.icon, label: t.label, desc: t.desc }); });
+    EXTRA.forEach(function (t) { push({ id: t.id || t.href, href: t.href, icon: t.icon, label: t.label, desc: t.desc }); });
     return out;
   }
   H.catalogue = catalogue;
@@ -368,6 +369,15 @@
   HUB.pages.hub = function () {
     var id = routeId();
     if (!id) return homePage();
+    if (id === 'focus-timer') return '<section class="w pgw hub h4 hub-tool-page focus-timer-page">' +
+      '<a class="focus-timer-back" href="#/hub" data-h4cat="focus"><span aria-hidden="true">←</span> Back to Student Hub</a>' +
+      '<span class="h4-eyebrow focus-timer-eyebrow">FOCUS · RESET · REPEAT</span><h1>Focus Timer</h1>' +
+      '<section class="h4-card focus-timer-card" style="--c:#b99a58">' +
+      '<div class="focus-timer-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation"><circle cx="24" cy="27" r="15.5"/><path d="M24 18v9l6 3.5M19 5.5h10M24 5.5v5M35.2 13.8l3-3"/><path d="M12.5 15.5 10 13M36 27h-2" opacity=".6"/></svg></div>' +
+      '<div class="focus-timer-copy"><span class="focus-timer-kicker">YOUR FOCUS SPACE</span><h3>Make time for meaningful progress</h3><small>Choose a session, set your break, and give one task your full attention.</small></div>' +
+      '<p class="h4-mut focus-timer-description">Every completed session is saved to your study history and Time-Turner, helping you track your progress with clarity.</p>' +
+      '<button type="button" class="h4-btn pri focus-timer-start" data-gc="focus-open"><span aria-hidden="true">▶</span> Start a Focus Session</button>' +
+      '</section></section>';
     if (REDIR[id]) { var to = REDIR[id](); setTimeout(function () { location.replace(to); }, 0); return '<section class="w pgw hub h4"></section>'; }
     var html = prevPage ? prevPage.apply(this, arguments) : '';
     return decorate(html, id);
