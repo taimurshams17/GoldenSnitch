@@ -111,6 +111,7 @@
     { id: 'data', icon: '⚙️', title: 'Data & Settings', bn: 'ব্যাকআপ, রিস্টোর ও সেটিংস', c: '#8a94a8' },
     { id: 'dashboard', icon: '🏠', title: 'My Study Dashboard', bn: 'আজকের অবস্থা এক নজরে', c: '#5a8dee' }
   ];
+  (function () { var HHc = window.CL_HUBHOME; if (HHc) CATS.forEach(function (c) { if (HHc.cats[c.id]) c.c = HHc.cats[c.id].c; }); })();
   H.CATS = CATS;
   var CATMAP = {
     dashboard: 'dashboard',
@@ -150,7 +151,8 @@
       if (!o.id || seen[o.id] || REMOVED[o.id]) return; seen[o.id] = 1;
       var m = META[o.id] || {};
       o.label = labelFor(o.id, o.label);
-      o.cat = m.cat || CATMAP[o.id] || 'academic'; o.tags = m.tags || ''; o.isNew = !!(m.isNew || NEWIDS[o.id]);
+      o.cat = m.cat || CATMAP[o.id] || 'academic';
+      if (!CATS.some(function (c) { return c.id === o.cat; })) o.cat = CATMAP[o.id] || 'academic'; o.tags = m.tags || ''; o.isNew = !!(m.isNew || NEWIDS[o.id]);
       o.priority = m.priority || o.priority || 0;
       if (o.id === 'study-room') o.priority = 100;
       o.hidden = !!(MERGED[o.id] || m.hide || hiddenTiles[o.id]);
@@ -287,60 +289,173 @@
   }
   H.dashboardHTML = dashboardHTML;
 
-  /* ───────── home ───────── */
+  /* ───────── home (v179 premium redesign) ───────── */
   var FAV = 'clpro_fav';
   function favs() { var a = U.load(FAV, []); return Array.isArray(a) ? a : []; }
   function isFav(k) { return favs().indexOf(k) >= 0; }
   function toggleFav(k) { var a = favs(), i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.unshift(k); U.save(FAV, a.slice(0, 24)); return i < 0; }
 
-  function tileHTML(t) {
-    var c = catOf(t.id), pinned = isFav(t.href);
-    return '<a class="h4-tile" href="' + E(t.href) + '" style="--c:' + c.c + '" data-q="' + E((t.label + ' ' + t.desc + ' ' + t.tags + ' ' + c.title).toLowerCase()) + '" data-cat="' + c.id + '"><span class="h4-ti" aria-hidden="true">' + E(t.icon) + '</span><span class="h4-tt"><b>' + E(t.label) + '</b><span>' + E(t.desc || '') + '</span></span>' +
-      '<button type="button" class="h4-pin" data-pin="' + E(t.href) + '" aria-pressed="' + pinned + '" aria-label="পিন করুন">' + (pinned ? '★' : '☆') + '</button></a>';
+  /* presentation data (icons, short copy, accents) lives in hub-home-data.js; tool ids and routes stay here */
+  var HH = window.CL_HUBHOME || { icons: {}, cats: {}, tools: {}, essential: {}, svg: function () { return ''; } };
+  function ico(name, cls) { return HH.svg(name, cls); }
+  function toolIcon(t) { var k = HH.icons[t.id] ? t.id : (HH.icons[t.href] ? t.href : ((HH.cats[t.cat] || {}).icon || 'all')); return ico(k); }
+  function catShort(c) { return (HH.cats[c.id] || {}).short || c.title; }
+
+  function tileHTML(t, i) {
+    var c = catOf(t.id), pinned = isFav(t.href), inf = HH.tools[t.id] || [t.desc || '', ''];
+    var q = [t.label, t.desc, inf[0], inf[1], t.tags, c.title, catShort(c)].join(' ').toLowerCase();
+    return '<div class="shx-tool' + (HH.essential[t.id] ? ' is-key' : '') + '" style="--c:' + c.c + ';--i:' + Math.min(i, 8) + '" data-q="' + E(q) + '" data-cat="' + c.id + '" data-id="' + E(String(t.href).replace(/^#\/hub\//, '')) + '">' +
+      '<a class="shx-open" href="' + E(t.href) + '"><span class="shx-ico">' + toolIcon(t) + '</span><span class="shx-body"><b class="shx-name">' + E(t.label) + '</b><span class="shx-desc">' + E(inf[0]) + '</span>' + (inf[1] ? '<span class="shx-why">' + E(inf[1]) + '</span>' : '') + '</span><span class="shx-go" aria-hidden="true">' + ico('arrow') + '</span></a>' +
+      '<button type="button" class="shx-pin" data-pin="' + E(t.href) + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + E(t.label) + '" title="' + (pinned ? 'Unpin' : 'Pin to top') + '">' + ico('star') + '</button></div>';
   }
+  function pinChip(t) { var c = catOf(t.id); return '<a class="shx-chip" href="' + E(t.href) + '" style="--c:' + c.c + '">' + toolIcon(t) + '<span>' + E(t.label) + '</span></a>'; }
+  function pinsHTML() {
+    var all = catalogue();
+    return favs().map(function (k) { return all.filter(function (t) { return t.href === k; })[0]; }).filter(Boolean).map(pinChip).join('');
+  }
+
+  /* ───────── My Study Dashboard (v180 · Hogwarts study ledger) ─────────
+     Same live data as before (H.snap / H.last7); presentation only. No <section> tags inside: the global
+     "#app section{padding:25px 0!important}" rule would strip the side padding of anything built from one. */
+  var RANKS = [[0, 'First Year', 'প্রথম বর্ষ'], [3, 'Apprentice', 'শিক্ষানবিস'], [7, 'Prefect', 'প্রিফেক্ট'], [14, 'Head Student', 'হেড স্টুডেন্ট'], [30, 'Archmage', 'আর্চমেজ']];
+  var SPELLS = [
+    ['Lumos', 'অন্ধকার চ্যাপ্টারে আলো জ্বালুন — আজ একটা কঠিন টপিক বেছে নিন।'],
+    ['Accio Focus', 'ফোন দূরে রাখুন, মনোযোগকে ডেকে আনুন।'],
+    ['Alohomora', 'যে অধ্যায়টা আটকে আছে, আজ তার তালা খুলে ফেলুন।'],
+    ['Wingardium Leviosa', 'একটু একটু করে পড়লে সিলেবাসের ভার পালকের মতো হালকা।'],
+    ['Expecto Patronum', 'পরীক্ষার ভয় তাড়াতে প্রস্তুতিই আপনার সবচেয়ে বড় রক্ষক।'],
+    ['Revelio', 'আজ নিজের দুর্বল জায়গাটা খুঁজে বের করুন।'],
+    ['Reparo', 'ভুল করা প্রশ্নগুলো আজ মেরামত করে ফেলুন।'],
+    ['Protego', '২৫ মিনিটের একটা শিল্ড বানান — এর মধ্যে কোনো বিক্ষেপ নয়।'],
+    ['Nox', 'ঘুমের সময় হলে বই বন্ধ — বিশ্রামও পড়ারই অংশ।']
+  ];
+  function spellHTML(i) {
+    var n = SPELLS.length, k = ((i % n) + n) % n, sp = SPELLS[k];
+    return '<span class="shd-spell-ic">' + ico('wand') + '</span><span class="shd-spell-t"><b>' + E(sp[0]) + '</b><span>' + E(sp[1]) + '</span></span><span class="shd-spell-next" aria-hidden="true">' + ico('sparkle') + '</span>';
+  }
+  function dashHTML() {
+    var d = H.snap(), goalPct = Math.min(100, H.pct(d.todaySecs, d.goalSecs)), tTotal = d.tasksDone + d.tasksOpen, tPct = tTotal ? Math.round(d.tasksDone / tTotal * 100) : 0, ex = d.exams[0];
+    var open = d.tasks.filter(function (x) { return !x.done; }), l7 = H.last7(), WD = ['র', 'সো', 'ম', 'বু', 'বৃ', 'শু', 'শ'];
+    var left = Math.max(0, d.goalSecs - d.todaySecs);
+    /* rank + house points — derived from data the app already keeps, nothing new is stored */
+    var rk = 0; RANKS.forEach(function (r, i) { if (d.streak >= r[0]) rk = i; });
+    var nx = RANKS[rk + 1], rp = nx ? Math.round((d.streak - RANKS[rk][0]) / (nx[0] - RANKS[rk][0]) * 100) : 100;
+    var pts = Math.floor(d.todaySecs / 60) + d.tasksDone * 10 + d.streak * 5;
+    var R = 42, CIRC = Math.round(2 * Math.PI * R * 10) / 10, off = Math.round(CIRC * (1 - goalPct / 100) * 10) / 10;
+    var h = '<div class="shd">';
+    /* rank ribbon */
+    h += '<div class="shd-rank shd-t" style="--i:0"><span class="shd-rank-ic">' + ico('trophy') + '</span><span class="shd-rank-t"><b>' + RANKS[rk][1] + '</b><span>' + (nx ? bd(Math.max(0, nx[0] - d.streak)) + ' দিন পরে ' + nx[1] : 'সর্বোচ্চ র‍্যাঙ্ক! ✨') + '</span></span><span class="shd-pts"><b>' + bd(pts) + '</b><span>হাউস পয়েন্ট</span></span><i class="shd-rank-bar" aria-hidden="true"><u style="--w:' + Math.max(rp > 0 ? 5 : 0, rp) + '%"></u></i></div>';
+    /* hero: the Time-Turner ring */
+    h += '<a class="shd-hero shd-t" style="--c:#a08cf0;--i:1" href="#/hub/study-room"><span class="shd-ringbox"><svg class="shd-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="shdRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#f1b843"/><stop offset="1" stop-color="#c98a22"/></linearGradient></defs><circle class="shd-ring-t" cx="50" cy="50" r="' + R + '"/><circle class="shd-ring-p" cx="50" cy="50" r="' + R + '" stroke="url(#shdRg)" style="--len:' + CIRC + ';--off:' + off + '" stroke-dasharray="' + CIRC + '"/></svg>' + (goalPct < 100 ? '<span class="shd-orbit" aria-hidden="true"><i></i></span>' : '') + '<span class="shd-ring-c">' + ico(goalPct >= 100 ? 'sparkle' : 'exam') + '<b>' + bd(goalPct) + '%</b></span></span>' +
+      '<span class="shd-hero-t"><em>Time-Turner</em><b>' + U.dur(d.todaySecs) + '</b><span class="shd-lab">আজ পড়েছেন</span><span class="shd-sub">' + (goalPct >= 100 ? 'আজকের লক্ষ্য পূর্ণ 🎉' : 'লক্ষ্য ' + U.dur(d.goalSecs) + ' · আরও ' + U.dur(left)) + '</span></span><span class="shd-go" aria-hidden="true">' + ico('arrow') + '</span></a>';
+    /* tasks + streak */
+    h += '<div class="shd-duo">';
+    h += '<a class="shd-stat shd-t" style="--c:#5b93ef;--i:2" href="#/hub/week?m=day"><span class="shd-bd"><span class="shd-badge">' + ico('scroll') + '</span><em>Owl Post</em></span><b class="shd-val">' + bd(d.tasksOpen) + '</b><span class="shd-lab">আজকের কাজ বাকি</span><span class="shd-sub">' + (tTotal ? 'শেষ ' + bd(d.tasksDone) + '/' + bd(tTotal) + (d.late ? ' · <i class="bad">দেরি ' + bd(d.late) + '</i>' : '') : 'আজ কোনো টাস্ক নেই') + '</span><img class="shd-owl" src="assets/images/hp/owl.svg" alt="" width="46" height="46" loading="lazy" decoding="async"><i class="shd-bar"><u style="--w:' + Math.max(tPct > 0 ? 5 : 0, tPct) + '%"></u></i></a>';
+    h += '<a class="shd-stat shd-t" style="--c:#f09a4a;--i:3" href="#/hub/study-room"><span class="shd-bd"><span class="shd-badge shd-fl">' + ico('flame') + '</span><em>Phoenix Flame</em></span><b class="shd-val">' + bd(d.streak) + ' দিন</b><span class="shd-lab">পড়ার স্ট্রিক</span>' +
+      '<span class="shd-candles" aria-hidden="true">' + l7.map(function (x, i) { var dt = new Date(x.k + 'T00:00:00'); return '<span class="shd-cd' + (x.secs ? ' on' : '') + (i === 6 ? ' today' : '') + '" style="--j:' + i + '" title="' + H.fmtDate(x.k) + ' · ' + U.dur(x.secs) + '"><i></i><u></u><em>' + (isNaN(dt) ? '' : WD[dt.getDay()]) + '</em></span>'; }).join('') + '</span>' +
+      '<span class="shd-sub">এই সপ্তাহে ' + U.dur(d.weekSecs) + '</span></a>';
+    h += '</div>';
+    /* exam countdown */
+    var exDays = ex ? ex.left : 0, exPct = ex ? Math.max(6, 100 - Math.min(100, exDays)) : 0;
+    h += '<a class="shd-exam shd-t" style="--c:#e0647a;--i:4" href="#/hub/exam-center"><span class="shd-exam-ic"><i></i><i></i>' + ico('exam-center') + '</span><span class="shd-exam-t"><em>O.W.L.s Countdown</em><span class="shd-lab">' + (ex ? E(ex.n) : 'আসন্ন পরীক্ষা') + '</span><span class="shd-sub">' + (ex ? H.fmtDate(ex.d) + (d.exams.length > 1 ? ' · আরও ' + bd(d.exams.length - 1) + 'টি' : '') : 'পরীক্ষা যোগ করুন') + '</span></span><b class="shd-val">' + (ex ? (exDays === 0 ? 'আজই!' : bd(exDays) + '<small> দিন</small>') : '—') + '</b>' + (ex ? '<i class="shd-bar"><u style="--w:' + exPct + '%"></u></i>' : '') + '</a>';
+    /* spell of the day (tap for another one) */
+    var si = (H._spellI == null) ? new Date().getDate() : H._spellI;
+    h += '<button type="button" class="shd-spell shd-t" id="shdSpell" style="--i:5" data-i="' + si + '" aria-label="আজকের মন্ত্র — আরেকটি দেখতে ট্যাপ করুন">' + spellHTML(si) + '</button>';
+    /* today's tasks — a parchment scroll */
+    h += '<div class="shd-scroll shd-t" style="--i:6"><div class="shd-scroll-h"><span class="shd-scroll-ic">' + ico('scroll') + '</span><b>আজকের টাস্ক</b><span class="shd-date">' + H.fmtDate(H.today()) + '</span></div>';
+    h += open.length ? '<div class="shd-tasks">' + open.slice(0, 3).map(function (x) { return '<a class="shd-task" href="' + x.href + '"><i class="shd-seal" aria-hidden="true"></i><span>' + E(x.t) + '</span><em' + (x.late ? ' class="bad"' : '') + '>' + E(x.src) + '</em></a>'; }).join('') + (open.length > 3 ? '<a class="shd-more" href="#/hub/dashboard">আরও ' + bd(open.length - 3) + 'টি টাস্ক</a>' : '') + '</div>'
+      : '<div class="shd-none"><img src="assets/images/hp/owl.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><p>আজকের জন্য কোনো কাজ নেই — একটি যোগ করুন।</p></div>';
+    h += '<div class="shd-actions"><a class="shd-btn pri" href="#/hub/week?m=day">' + ico('plus') + 'Add Today’s Task</a><a class="shd-btn" href="#/hub/study-room">' + ico('focus-timer') + 'Study Room</a></div></div>';
+    return h + '</div>';
+  }
+
   function homePage() {
     var cat = PREFS.get(); cat.cat = 'all'; PREFS.set(cat);
     var list = catalogue().filter(function (t) { return !t.hidden; });
     var hr = new Date().getHours(), greet = hr < 5 ? 'শুভ রাত্রি' : hr < 12 ? 'শুভ সকাল' : hr < 17 ? 'শুভ অপরাহ্ন' : hr < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
-    var h = '<section class="w pgw hub h4 h4-home"><div class="h4-hero"><span class="h4-eyebrow"><i></i>YOUR PERSONAL STUDY SYSTEM</span><h1>Student Hub</h1><p class="h4-mut"><span class="h4-greet">' + greet + '!</span> পরিকল্পনা, মনোযোগ, রিভিশন, পরীক্ষা ও অগ্রগতি — একজন শিক্ষার্থীর যা যা দরকার, সব এক জায়গায়। <b>' + bd(list.length) + 'টি টুল</b>।</p></div>';
-    h += '<div class="h4-find"><label class="h4-search"><b aria-hidden="true">⌕</b><input type="search" id="h4Q" placeholder="Search tools — e.g. GPA, Formula, Flashcards…" autocomplete="off" aria-label="Search tools"></label><div class="h4-chips" id="h4Chips"><button type="button" data-cat="all" aria-pressed="true">সব (' + bd(list.length) + ')</button>' + CATS.filter(function (c) { return c.id !== 'dashboard'; }).map(function (c) { var n = list.filter(function (t) { return t.cat === c.id; }).length; return '<button type="button" data-cat="' + c.id + '" aria-pressed="false" style="--c:' + c.c + '">' + c.icon + ' ' + E(c.title) + ' · ' + bd(n) + '</button>'; }).join('') + '</div></div>';
-    h += '<div id="h4Dash">' + dashboardHTML(false) + '</div>';
-    var pins = favs().map(function (k) { return list.filter(function (t) { return t.href === k; })[0] || catalogue().filter(function (t) { return t.href === k; })[0]; }).filter(Boolean);
-    h += '<div class="h4-sec" id="h4PinBox" style="--c:#f2b45a"' + (pins.length ? '' : ' hidden') + '><div class="h4-sec-h"><span class="h4-sec-ic">★</span><div><h2>পিন করা টুল</h2><small>টাইলের ☆ চাপলে এখানে জমা হবে</small></div></div><div class="h4-pinned" id="h4Pins">' + pins.map(function (t) { return '<a href="' + E(t.href) + '"><span>' + E(t.icon) + '</span>' + E(t.label) + '</a>'; }).join('') + '</div></div>';
+    var h = '<section class="w pgw hub h4 shx-home">';
+    h += '<div class="shx-head shx-reveal"><h1><span class="shx-t1">GOLDEN SNITCH</span><span class="shx-dot" aria-hidden="true">·</span><span class="shx-t2">STUDENT HUB</span></h1><p class="shx-sub"><b>' + greet + '!</b> পরিকল্পনা, মনোযোগ, রিভিশন, পরীক্ষা ও অগ্রগতি — সব এক জায়গায়। <span class="shx-count">' + bd(list.length) + 'টি টুল</span></p></div>';
+    h += '<div class="shx-dash shx-reveal" id="hxDash" role="region" aria-labelledby="shxDashT"><span class="shd-star a" aria-hidden="true"></span><span class="shd-star b" aria-hidden="true"></span><span class="shd-star c" aria-hidden="true"></span><span class="shd-star d" aria-hidden="true"></span><img class="shd-snitch" src="assets/images/hp/snitch.svg" alt="" width="62" height="36" decoding="async"><div class="shx-dash-h"><h2 id="shxDashT">My Study Dashboard</h2><a class="shx-link" href="#/hub/dashboard">Full dashboard' + ico('arrow') + '</a></div><div id="h4Dash">' + dashHTML() + '</div></div>';
+    h += '<div class="shx-find shx-reveal" id="h4Find" role="search"><label class="shx-search">' + ico('search') + '<input type="search" id="h4Q" placeholder="Search tools — e.g. GPA, Formula, Flashcards…" autocomplete="off" aria-label="Search tools"><button type="button" class="shx-clear" id="h4Clear" aria-label="Clear search" hidden>' + ico('close') + '</button></label>';
+    h += '<div class="shx-cats" id="h4Chips" role="group" aria-label="Browse by category"><button type="button" class="shx-cat shx-cat-all" data-cat="all" aria-pressed="true">' + ico('all') + '<span>All tools</span><em>' + bd(list.length) + '</em></button>' +
+      CATS.filter(function (c) { return c.id !== 'dashboard'; }).map(function (c) { var n = list.filter(function (t) { return t.cat === c.id; }).length; return '<button type="button" class="shx-cat" data-cat="' + c.id + '" aria-pressed="false" style="--c:' + c.c + '" title="' + E(c.title) + '">' + ico((HH.cats[c.id] || {}).icon || 'all') + '<span>' + E(catShort(c)) + '</span><em>' + bd(n) + '</em></button>'; }).join('') +
+      '<button type="button" class="shx-cat shx-cat-jump" data-cat="dashboard" style="--c:' + ((HH.cats.dashboard || {}).c || '#d9bb70') + '" title="My Study Dashboard">' + ico('dashboard') + '<span>Dashboard</span></button></div>';
+    h += '<p class="shx-status" id="h4Status" aria-live="polite"></p></div>';
+    h += '<div class="shx-pinbox shx-reveal" id="h4PinBox" style="--c:#e3c987"><div class="shx-pin-h">' + ico('star') + '<b>Pinned tools</b></div><div class="shx-pinned" id="h4Pins">' + pinsHTML() + '</div><p class="shx-hint" id="h4Hint"' + (favs().length ? ' hidden' : '') + '>Pin the tools you use most — tap the star on any card and it will wait for you here.</p></div>';
+    var n = 0;
     CATS.forEach(function (c) {
       if (c.id === 'dashboard') return;
       var items = list.filter(function (t) { return t.cat === c.id; }).sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
       if (!items.length) return;
-      h += '<section class="h4-sec" data-sec="' + c.id + '" style="--c:' + c.c + '"><div class="h4-sec-h"><span class="h4-sec-ic" aria-hidden="true">' + c.icon + '</span><div><h2>' + E(c.title) + '</h2><small>' + E(c.bn) + '</small></div><span class="n">' + bd(items.length) + 'টি</span></div><div class="h4-tiles">' + items.map(tileHTML).join('') + '</div></section>';
+      h += '<section class="shx-sec shx-reveal" data-sec="' + c.id + '" style="--c:' + c.c + '" aria-labelledby="shx-h-' + c.id + '"><div class="shx-sec-h"><span class="shx-sec-ic" aria-hidden="true">' + ico((HH.cats[c.id] || {}).icon || 'all') + '</span><div class="shx-sec-t"><h2 id="shx-h-' + c.id + '">' + E(c.title) + '</h2><p>' + E(c.bn) + '</p></div><span class="shx-n">' + bd(items.length) + 'টি</span></div><div class="shx-grid">' + items.map(function (t, i) { n++; return tileHTML(t, i); }).join('') + '</div></section>';
     });
-    h += '<div class="h4-empty" id="h4None" hidden><b>🔍</b>কোনো টুল মেলেনি — অন্য শব্দ দিয়ে চেষ্টা করুন।</div></section>';
+    h += '<div class="shx-empty" id="h4None" hidden><img src="assets/images/hp/owl.svg" alt="" width="88" height="88" loading="lazy" decoding="async"><b>No matching tool</b><span>Try a shorter word, or browse by category.</span><button type="button" class="shx-btn" id="h4Reset">Show all tools</button></div></section>';
     return h;
   }
   function mountHome(app) {
-    var root = app.querySelector('.h4-home'); if (!root || root._b) return; root._b = 1;
-    var q = root.querySelector('#h4Q'), timer = 0;
+    var root = app.querySelector('.shx-home'); if (!root || root._b) return; root._b = 1;
+    var q = root.querySelector('#h4Q'), clr = root.querySelector('#h4Clear'), status = root.querySelector('#h4Status'), timer = 0, io = null;
+    var cards = H.$$('.shx-tool', root), secs = H.$$('.shx-sec', root), total = cards.length;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var bt = H._backTool; H._backTool = null;
-    if (bt) { var jump = function () { var t = root.querySelector('.h4-tile[href="#/hub/' + bt + '"]'); var y = 0; if (t && !t.hidden) y = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - window.innerHeight / 3); window.scrollTo({ top: y, behavior: 'instant' }); }; jump(); setTimeout(jump, 60); setTimeout(jump, 260); }
+    if (bt) { var jump = function () { var t = root.querySelector('.shx-tool[data-id="' + bt + '"]'); var y = 0; if (t && !t.hidden) y = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - window.innerHeight / 3); window.scrollTo({ top: y, behavior: 'instant' }); }; jump(); setTimeout(jump, 60); setTimeout(jump, 260); }
+    /* gentle scroll-reveal: transform/opacity only, observer detaches after the first reveal */
+    if (!reduce && 'IntersectionObserver' in window) {
+      root.classList.add('shx-anim');
+      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0.03 });
+      H.$$('.shx-reveal', root).forEach(function (el) { io.observe(el); });
+    }
     function apply() {
-      var term = q.value.trim().toLowerCase(), cat = PREFS.get().cat, shown = 0;
-      H.$$('.h4-sec[data-sec]', root).forEach(function (sec) {
+      var raw = q.value.trim().toLowerCase(), terms = raw ? raw.split(/\s+/) : [], cat = PREFS.get().cat, shown = 0;
+      secs.forEach(function (sec) {
         var vis = 0, okc = cat === 'all' || sec.getAttribute('data-sec') === cat;
-        H.$$('.h4-tile', sec).forEach(function (t) { var hit = okc && (!term || t.getAttribute('data-q').indexOf(term) >= 0); t.hidden = !hit; if (hit) vis++; });
-        sec.hidden = vis === 0; shown += vis;
+        H.$$('.shx-tool', sec).forEach(function (t) {
+          var hay = t.getAttribute('data-q'), hit = okc && terms.every(function (w) { return hay.indexOf(w) >= 0; });
+          if (t.hidden === hit) t.hidden = !hit; if (hit) vis++;
+        });
+        if (sec.hidden === !!vis) sec.hidden = !vis; shown += vis;
       });
       var none = root.querySelector('#h4None'); if (none) none.hidden = shown > 0;
-      var pb = root.querySelector('#h4PinBox'); if (pb) pb.hidden = !favs().length || !!term || cat !== 'all';
+      var pb = root.querySelector('#h4PinBox'); if (pb) pb.hidden = !!raw || cat !== 'all';
+      clr.hidden = !raw;
+      var filtered = !!raw || cat !== 'all';
+      status.textContent = !filtered ? bd(total) + ' tools — pin your favourites with the star' : shown ? 'Showing ' + bd(shown) + ' of ' + bd(total) + ' tools' + (raw ? ' for “' + q.value.trim() + '”' : '') : '';
+      status.classList.toggle('is-f', filtered);
     }
-    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 90); });
+    function replay() { if (!io) return; secs.forEach(function (s) { if (!s.hidden) { s.classList.remove('is-in'); io.observe(s); } }); }
+    function setCat(c, scroll) {
+      var p = PREFS.get(); p.cat = c; PREFS.set(p);
+      H.$$('#h4Chips .shx-cat', root).forEach(function (b) { if (b.getAttribute('data-cat') !== 'dashboard') b.setAttribute('aria-pressed', b.getAttribute('data-cat') === c); });
+      apply(); replay();
+      if (scroll) { var f = root.querySelector('#h4Find'); f && f.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+    }
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 90); clr.hidden = !q.value; });
     root.addEventListener('click', function (e) {
-      var pin = e.target.closest('[data-pin]');
-      if (pin) { e.preventDefault(); e.stopPropagation(); var on = toggleFav(pin.getAttribute('data-pin')); pin.setAttribute('aria-pressed', on); pin.textContent = on ? '★' : '☆'; var all = catalogue(), box = root.querySelector('#h4Pins'); box.innerHTML = favs().map(function (k) { return all.filter(function (t) { return t.href === k; })[0]; }).filter(Boolean).map(function (t) { return '<a href="' + E(t.href) + '"><span>' + E(t.icon) + '</span>' + E(t.label) + '</a>'; }).join(''); apply(); return; }
-      var chip = e.target.closest('#h4Chips [data-cat]');
-      if (chip) { var p = PREFS.get(); p.cat = chip.getAttribute('data-cat'); PREFS.set(p); H.$$('#h4Chips button', root).forEach(function (b) { b.setAttribute('aria-pressed', b === chip); }); apply(); if (p.cat !== 'all') { var f = root.querySelector('.h4-find'); f && f.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
+      var pin = e.target.closest('.shx-pin');
+      if (pin) {
+        e.preventDefault(); e.stopPropagation();
+        var on = toggleFav(pin.getAttribute('data-pin')), nm = (pin.closest('.shx-tool').querySelector('.shx-name') || {}).textContent || '';
+        pin.setAttribute('aria-pressed', on); pin.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + nm); pin.title = on ? 'Unpin' : 'Pin to top';
+        pin.classList.remove('pop'); void pin.offsetWidth; pin.classList.add('pop');
+        var box = root.querySelector('#h4Pins'), hasF = favs().length; box.innerHTML = pinsHTML(); box.hidden = !hasF; root.querySelector('#h4Hint').hidden = !!hasF;
+        if (on) { var fc = box.querySelector('.shx-chip'); if (fc) fc.classList.add('is-new'); }
+        return;
+      }
+      var sp = e.target.closest('#shdSpell');
+      if (sp) { var ni = (parseInt(sp.getAttribute('data-i'), 10) || 0) + 1; H._spellI = ni; sp.setAttribute('data-i', ni); sp.classList.remove('is-swap'); void sp.offsetWidth; sp.innerHTML = spellHTML(ni); sp.classList.add('is-swap'); return; }
+      var chip = e.target.closest('#h4Chips .shx-cat');
+      if (chip) {
+        var c = chip.getAttribute('data-cat');
+        if (c === 'dashboard') { var dsh = root.querySelector('#hxDash'); if (dsh) { dsh.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); dsh.classList.remove('is-ping'); void dsh.offsetWidth; dsh.classList.add('is-ping'); } return; }
+        setCat(c, c !== 'all' || !!q.value.trim());
+        return;
+      }
+      if (e.target.closest('#h4Clear')) { q.value = ''; apply(); q.focus(); return; }
+      if (e.target.closest('#h4Reset')) { q.value = ''; setCat('all', false); }
     });
     apply();
-    /* gentle refresh of the live dashboard (class countdown) while the home is open */
-    clearInterval(H._homeT); H._homeT = setInterval(function () { var d = document.getElementById('h4Dash'); if (!d || document.hidden) { if (!d) clearInterval(H._homeT); return; } d.classList.add('h4-noanim'); d.innerHTML = dashboardHTML(false); }, 60000);
+    /* gentle refresh of the live dashboard while the home is open — only touches the DOM when something changed */
+    clearInterval(H._homeT); H._homeT = setInterval(function () { var d = document.getElementById('h4Dash'); if (!d) { clearInterval(H._homeT); return; } if (document.hidden) return; var s = dashHTML(); if (s !== d._s) { d._s = s; d.classList.add('shx-static'); d.innerHTML = s; } }, 60000);
   }
 
   /* ───────── tool pages: simple back navigation ───────── */

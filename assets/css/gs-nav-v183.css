@@ -1,0 +1,5 @@
+/* Golden Snitch v183 — on phones the top bar belongs to the Home page only.
+   Every other page uses the bottom navigation; the bar is removed (not just hidden) so it takes no space. */
+@media (max-width:700px){
+  html:not([data-gs-route="home"]) body>header.gs-nav{display:none!important}
+}

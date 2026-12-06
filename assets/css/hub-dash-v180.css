@@ -1,0 +1,234 @@
+/* Golden Snitch — "My Study Dashboard" (v180 · Hogwarts study ledger).
+   Scope: the dashboard card on the Student Hub home only (#hxDash). Loaded after hub-home-v179.css.
+   Why the old one looked cramped: the dashboard was a <section>, and bundle-1.css has
+   "#app section{padding:25px 0!important}", which wiped its side padding. It is a <div> now.
+   Motion is transform / opacity only (plus one SVG stroke for the ring) and is switched off for
+   prefers-reduced-motion by the blanket rule in hub-home-v179.css. */
+
+#app .shx-home{
+  --shd-parch:linear-gradient(180deg,rgba(240,222,170,.11),rgba(240,222,170,.04));
+  --shd-tile:linear-gradient(165deg,rgba(60,50,30,.78),rgba(34,28,18,.86));
+  --shd-glow:rgba(230,177,67,.35);
+  --shd-wax:#f3e7c4;--shd-wax-off:rgba(243,231,196,.2);
+}
+:root[data-theme="light"] #app .shx-home{
+  --shd-parch:linear-gradient(180deg,#fbf3dc,#f4e8c6);
+  --shd-tile:linear-gradient(165deg,#fffdf8,#f8f0dc);
+  --shd-glow:rgba(176,122,22,.28);
+  --shd-wax:#e9d9a8;--shd-wax-off:rgba(124,100,47,.2);
+}
+
+/* ── the frame ── */
+#app .shx-home .shx-dash{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:0 0 20px;padding:20px 16px 18px;border-radius:24px;
+  background:
+    radial-gradient(120% 70% at 100% 0%,rgba(230,177,67,.14),transparent 60%),
+    radial-gradient(90% 60% at 0% 100%,rgba(160,140,240,.10),transparent 62%),
+    var(--shx-surf);
+  border:1px solid var(--shx-line-h);
+  box-shadow:var(--shx-shadow),inset 0 1px 0 rgba(255,244,214,.08);
+}
+#app .shx-home .shx-dash:after{content:"";position:absolute;inset:6px;border-radius:19px;border:1px solid color-mix(in srgb,var(--shx-gold-d) 22%,transparent);pointer-events:none;z-index:-1}
+#app .shx-home .shx-dash:before{left:30px;right:30px;opacity:.85;animation:shdLine 5s ease-in-out infinite}
+#app .shx-home .shx-dash-h{position:relative;z-index:2;margin:0 2px 16px;gap:12px;flex-wrap:wrap}
+#app .shx-home .shx-dash-h h2{text-shadow:0 0 18px var(--shd-glow);font-size:clamp(1.2rem,5.4vw,1.5rem)!important}
+#app .shx-home .shd{position:relative;z-index:1;display:grid;gap:12px}
+#app .shx-home .shd *{box-sizing:border-box}
+
+/* twinkling stars + the little snitch that patrols the top edge */
+#app .shx-home .shd-star{position:absolute;z-index:0;width:12px;height:12px;background:linear-gradient(135deg,#fff3c4,#e8b647);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;pointer-events:none;animation:shdTwinkle 3.6s ease-in-out infinite}
+#app .shx-home .shd-star.a{top:16px;left:48%;animation-delay:.2s}
+#app .shx-home .shd-star.b{top:92px;right:14px;width:9px;height:9px;animation-delay:1.3s}
+#app .shx-home .shd-star.c{bottom:120px;left:9px;width:8px;height:8px;animation-delay:2.1s}
+#app .shx-home .shd-star.d{bottom:34px;right:44px;width:10px;height:10px;animation-delay:.8s}
+#app .shx-home .shd-snitch{position:absolute;z-index:3;top:10px;right:128px;width:46px;height:auto;pointer-events:none;opacity:.95;filter:drop-shadow(0 0 8px rgba(255,214,110,.55));animation:shdSnitch 7s ease-in-out infinite}
+
+/* ── shared tile look ── */
+#app .shx-home .shd-t{
+  --c:var(--shx-gold-d);position:relative;display:block;min-width:0;border-radius:18px;color:inherit;
+  border:1px solid color-mix(in srgb,var(--c) 26%,var(--shx-line));
+  background:radial-gradient(120% 110% at 0% 0%,color-mix(in srgb,var(--c) 17%,transparent),transparent 60%),var(--shd-tile);
+  box-shadow:0 6px 16px rgba(10,7,2,.22);
+  transition:transform .24s var(--shx-ease),border-color .24s,box-shadow .24s;
+  -webkit-tap-highlight-color:transparent;
+}
+#app .shx-home .shd-t:active{transform:scale(.985)}
+#app .shx-home .shd em{font-style:normal;font-family:var(--gs-display,Georgia,serif);font-weight:400;letter-spacing:.05em;font-size:.84rem;line-height:1.2;color:color-mix(in srgb,var(--c) var(--shx-cmix),var(--shx-ink))}
+#app .shx-home .shd-val{display:block;font-size:1.55rem;line-height:1.2;font-weight:800;color:var(--shx-text);white-space:nowrap}
+#app .shx-home .shd-lab{display:block;font-size:.8rem;line-height:1.35;font-weight:700;color:var(--shx-text)}
+#app .shx-home .shd-sub{display:block;font-size:.74rem;line-height:1.45;color:var(--shx-mut)}
+#app .shx-home .shd-sub .bad,#app .shx-home .shd-task em.bad{font-style:normal;color:#ff8a98;font-weight:700}
+:root[data-theme="light"] #app .shx-home .shd-sub .bad,:root[data-theme="light"] #app .shx-home .shd-task em.bad{color:#c2334a}
+#app .shx-home .shd-bar{display:block;height:6px;margin-top:11px;border-radius:9px;background:var(--shx-track);overflow:hidden}
+#app .shx-home .shd-bar u{display:block;position:relative;height:100%;width:var(--w);border-radius:inherit;overflow:hidden;transform-origin:left;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%,#ffe9a8))}
+#app .shx-home .shd-bar u:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shdShine 3.4s ease-in-out 1.2s infinite}
+
+/* ── rank ribbon ── */
+#app .shx-home .shd-rank{--c:var(--shx-gold-d);display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 17px}
+#app .shx-home .shd-rank-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#2a2110;background:radial-gradient(circle at 32% 28%,#fff3c4,#e8b647 55%,#b9852a);box-shadow:0 0 0 1px rgba(255,236,170,.4),0 0 16px var(--shd-glow);animation:shdBeat 3.2s ease-in-out infinite}
+#app .shx-home .shd-rank-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#app .shx-home .shd-rank-t b{font-family:var(--gs-display,Georgia,serif);font-weight:400;font-size:1.12rem;letter-spacing:.04em;line-height:1.2;color:var(--shx-gold)}
+#app .shx-home .shd-rank-t span{font-size:.74rem;line-height:1.35;color:var(--shx-mut)}
+#app .shx-home .shd-pts{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}
+#app .shx-home .shd-pts b{font-size:1.3rem;line-height:1.1;font-weight:800;color:var(--shx-text)}
+#app .shx-home .shd-pts span{font-size:.68rem;color:var(--shx-mut);white-space:nowrap}
+#app .shx-home .shd-rank-bar{position:absolute;left:14px;right:14px;bottom:8px;height:4px;border-radius:9px;background:var(--shx-track);overflow:hidden}
+#app .shx-home .shd-rank-bar u{display:block;height:100%;width:var(--w);border-radius:inherit;transform-origin:left;background:linear-gradient(90deg,#c5a15c,#ffe08a)}
+
+/* ── hero: the Time-Turner ring ── */
+#app .shx-home .shd-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 16px 16px 14px}
+#app .shx-home .shd-ringbox{position:relative;width:98px;height:98px;flex:none}
+#app .shx-home .shd-ring{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+#app .shx-home .shd-ring circle{fill:none;stroke-width:7}
+#app .shx-home .shd-ring-t{stroke:var(--shx-track)}
+#app .shx-home .shd-ring-p{stroke-linecap:round;stroke-dashoffset:var(--off);filter:drop-shadow(0 0 4px rgba(241,184,67,.6))}
+#app .shx-home .shd-orbit{position:absolute;inset:0;pointer-events:none;animation:shdSpin 8s linear infinite}
+#app .shx-home .shd-orbit i{position:absolute;left:50%;top:3px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9dc,#f2c24e 60%,#c58a1f);box-shadow:0 0 10px 2px rgba(255,205,90,.7)}
+#app .shx-home .shd-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--shx-gold)}
+#app .shx-home .shd-ring-c .shx-ic{width:21px;height:21px}
+#app .shx-home .shd-ring-c b{font-size:.92rem;line-height:1;font-weight:800;color:var(--shx-text)}
+#app .shx-home .shd-hero-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#app .shx-home .shd-hero-t b{font-size:1.85rem;line-height:1.15;font-weight:800;color:var(--shx-text);overflow-wrap:anywhere}
+#app .shx-home .shd-hero-t em{margin-bottom:2px}
+#app .shx-home .shd-go{width:18px;height:18px;font-size:18px;color:var(--shx-faint);transition:transform .24s var(--shx-ease),color .24s}
+
+/* ── tasks + streak ── */
+#app .shx-home .shd-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app .shx-home .shd-stat{display:flex;flex-direction:column;gap:3px;padding:14px 14px 15px}
+#app .shx-home .shd-bd{display:flex;align-items:center;gap:9px;margin-bottom:8px;min-width:0}
+#app .shx-home .shd-bd em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .shx-home .shd-badge{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);color:color-mix(in srgb,var(--c) var(--shx-cmix),var(--shx-ink))}
+#app .shx-home .shd-fl .shx-ic{transform-origin:50% 90%;animation:shdFlame 1.15s ease-in-out infinite alternate}
+#app .shx-home .shd-stat .shd-sub{margin-top:1px}
+#app .shx-home .shd-stat .shd-bar{margin-top:auto}
+#app .shx-home .shd-owl{position:absolute;right:10px;bottom:32px;width:46px;height:46px;object-fit:contain;pointer-events:none;transform-origin:50% 90%;animation:shdOwl 4.2s ease-in-out infinite}
+
+/* the week as candles — lit when you studied that day */
+#app .shx-home .shd-candles{display:flex;align-items:flex-end;justify-content:space-between;gap:3px;height:52px;margin:8px 2px 6px}
+#app .shx-home .shd-cd{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+#app .shx-home .shd-cd u{display:block;width:9px;height:13px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,var(--shd-wax-off),rgba(255,255,255,.12),var(--shd-wax-off))}
+#app .shx-home .shd-cd.on u{height:23px;background:linear-gradient(90deg,#e6d6a0,var(--shd-wax) 45%,#cdb677);box-shadow:0 0 8px rgba(255,205,90,.28)}
+#app .shx-home .shd-cd i{display:none;position:absolute;bottom:calc(100% - 28px);width:7px;height:11px;margin-bottom:0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 70%,#fff8d2,#ffb934 58%,#f0731a);box-shadow:0 0 9px 2px rgba(255,170,60,.55);transform-origin:50% 100%;animation:shdFlicker .8s ease-in-out infinite alternate;animation-delay:calc(var(--j,0) * -.17s)}
+#app .shx-home .shd-cd.on i{display:block;bottom:calc(5px + 23px + 12px + 1px)}
+#app .shx-home .shd-cd em{margin-top:5px;font-family:inherit;letter-spacing:0;font-size:.62rem;font-weight:700;color:var(--shx-faint)}
+#app .shx-home .shd-cd.today em{color:var(--shx-gold)}
+
+/* ── exam countdown ── */
+#app .shx-home .shd-exam{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 20px}
+#app .shx-home .shd-exam-ic{position:relative;width:46px;height:46px;display:grid;place-items:center;font-size:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 42%,transparent);color:color-mix(in srgb,var(--c) var(--shx-cmix),var(--shx-ink))}
+#app .shx-home .shd-exam-ic i{position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:shdPulse 2.8s ease-out infinite}
+#app .shx-home .shd-exam-ic i+i{animation-delay:1.4s}
+#app .shx-home .shd-exam-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#app .shx-home .shd-exam-t .shd-lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .shx-home .shd-exam .shd-val{font-size:1.5rem;color:color-mix(in srgb,var(--c) var(--shx-cmix),var(--shx-ink))}
+#app .shx-home .shd-exam .shd-val small{font-size:.72rem;font-weight:700;color:var(--shx-mut)}
+#app .shx-home .shd-exam .shd-bar{position:absolute;left:16px;right:16px;bottom:9px;height:4px;margin:0}
+
+/* ── spell of the day ── */
+#app .shx-home .shd-spell{--c:var(--shx-gold-d);display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  border:1px dashed var(--shx-line-h);background:linear-gradient(110deg,rgba(230,177,67,.13),transparent 70%)}
+#app .shx-home .shd-spell-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--shx-gold);background:color-mix(in srgb,var(--shx-gold-d) 16%,transparent);border:1px solid color-mix(in srgb,var(--shx-gold-d) 40%,transparent)}
+#app .shx-home .shd-spell-ic .shx-ic{transform-origin:20% 85%;animation:shdWand 3.4s ease-in-out infinite}
+#app .shx-home .shd-spell-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+#app .shx-home .shd-spell-t b{font-family:var(--gs-display,Georgia,serif);font-weight:400;font-size:1.02rem;letter-spacing:.05em;line-height:1.2;color:var(--shx-gold)}
+#app .shx-home .shd-spell-t span{font-size:.78rem;line-height:1.5;color:var(--shx-mut)}
+#app .shx-home .shd-spell-next{width:18px;height:18px;font-size:18px;color:var(--shx-gold-d);opacity:.8;animation:shdTwinkleI 2.4s ease-in-out infinite}
+#app .shx-home .shd-spell.is-swap .shd-spell-t{animation:shdSwap .45s var(--shx-ease)}
+
+/* ── today's tasks: a parchment scroll ── */
+#app .shx-home .shd-scroll{padding:20px 16px 16px;border-radius:14px;background:var(--shd-parch);border-color:var(--shx-line-h)}
+#app .shx-home .shd-scroll:before,#app .shx-home .shd-scroll:after{content:"";position:absolute;left:14px;right:14px;height:9px;border-radius:99px;background:linear-gradient(180deg,#f4dc95,#c5a15c 60%,#9a7634);box-shadow:0 2px 6px rgba(10,7,2,.32);pointer-events:none}
+#app .shx-home .shd-scroll:before{top:-5px}
+#app .shx-home .shd-scroll:after{bottom:-5px}
+#app .shx-home .shd-scroll-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#app .shx-home .shd-scroll-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none;color:var(--shx-gold);background:color-mix(in srgb,var(--shx-gold-d) 15%,transparent);border:1px solid color-mix(in srgb,var(--shx-gold-d) 34%,transparent)}
+#app .shx-home .shd-scroll-h b{flex:1;min-width:0;font-size:1.02rem;font-weight:800;color:var(--shx-text)}
+#app .shx-home .shd-date{flex:none;font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:99px;color:var(--shx-mut);background:var(--shx-soft);border:1px solid var(--shx-line)}
+#app .shx-home .shd-tasks{display:flex;flex-direction:column;gap:8px}
+#app .shx-home .shd-task{display:flex;align-items:center;gap:11px;min-height:46px;padding:8px 12px;border-radius:13px;background:var(--shx-in);border:1px solid var(--shx-line);font-size:.88rem;transition:transform .2s var(--shx-ease),border-color .2s}
+#app .shx-home .shd-task:active{transform:scale(.985)}
+#app .shx-home .shd-seal{flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa6,#c2334a 58%,#7a1626);box-shadow:0 0 0 2px rgba(194,51,74,.2),0 1px 3px rgba(0,0,0,.4)}
+#app .shx-home .shd-task span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .shx-home .shd-task em{flex:none;font-family:inherit;letter-spacing:0;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--shx-soft);color:var(--shx-mut)}
+#app .shx-home .shd-more{display:inline-block;align-self:flex-start;padding:4px 6px;font-size:.78rem;font-weight:700;color:var(--shx-gold)}
+#app .shx-home .shd-none{display:flex;align-items:center;gap:14px;padding:2px 2px 4px}
+#app .shx-home .shd-none img{flex:none;width:64px;height:64px;object-fit:contain;transform-origin:50% 90%;animation:shdOwl 4.2s ease-in-out infinite}
+#app .shx-home .shd-none p{margin:0!important;font-size:.9rem;line-height:1.6!important;color:var(--shx-mut)}
+#app .shx-home .shd-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#app .shx-home .shd-btn{position:relative;overflow:hidden;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--shx-line-h);background:var(--shx-soft);color:var(--shx-text);font:600 .9rem/1 inherit;cursor:pointer;white-space:nowrap;transition:transform .2s var(--shx-ease),border-color .2s,box-shadow .2s}
+#app .shx-home .shd-btn .shx-ic{width:17px;height:17px}
+#app .shx-home .shd-btn:active{transform:scale(.97)}
+#app .shx-home .shd-btn.pri{flex:1.35 1 auto;border-color:transparent;color:#2a2110;background:linear-gradient(135deg,#f6e2a4,#c9a45c);box-shadow:0 8px 20px rgba(197,161,92,.3)}
+#app .shx-home .shd-btn.pri:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-130%) skewX(-18deg);animation:shdBtnShine 4.2s ease-in-out 1.6s infinite;pointer-events:none}
+
+/* ── hover (mouse only) ── */
+@media (hover:hover){
+  #app .shx-home .shd-hero:hover,#app .shx-home .shd-stat:hover,#app .shx-home .shd-exam:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 58%,var(--shx-line));box-shadow:0 14px 28px rgba(10,7,2,.42),0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent)}
+  #app .shx-home .shd-hero:hover .shd-go,#app .shx-home .shd-exam:hover .shd-val{transform:translateX(3px)}
+  #app .shx-home .shd-hero:hover .shd-go{color:var(--shx-gold)}
+  #app .shx-home .shd-spell:hover{border-color:var(--shx-gold-d);transform:translateY(-2px)}
+  #app .shx-home .shd-task:hover{transform:translateY(-1px);border-color:var(--shx-line-h)}
+  #app .shx-home .shd-btn:hover{transform:translateY(-2px);border-color:var(--shx-gold-d)}
+  #app .shx-home .shd-btn.pri:hover{box-shadow:0 12px 26px rgba(197,161,92,.42)}
+}
+#app .shx-home .shd a:focus-visible,#app .shx-home .shd button:focus-visible{outline:2px solid var(--shx-gold-d);outline-offset:2px}
+
+/* ── keyframes ── */
+@keyframes shdIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes shdBar{from{transform:scaleX(0)}to{transform:none}}
+@keyframes shdRing{from{stroke-dashoffset:var(--len)}}
+@keyframes shdShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes shdBtnShine{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes shdTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
+@keyframes shdTwinkleI{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(30deg)}}
+@keyframes shdLine{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes shdSnitch{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(-26px,7px) rotate(5deg)}50%{transform:translate(-8px,-3px) rotate(-4deg)}75%{transform:translate(18px,6px) rotate(6deg)}100%{transform:translate(0,0) rotate(-6deg)}}
+@keyframes shdBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes shdSpin{to{transform:rotate(360deg)}}
+@keyframes shdFlame{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1,1.16) rotate(3deg)}}
+@keyframes shdFlicker{from{transform:scale(.88,.94) rotate(-4deg);opacity:.85}to{transform:scale(1.05,1.14) rotate(4deg);opacity:1}}
+@keyframes shdPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes shdWand{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+@keyframes shdOwl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes shdSwap{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* entrance: tiles rise in one after another once the card scrolls into view (the v179 observer adds .is-in) */
+#app .shx-home.shx-anim .shx-dash:not(.is-in) .shd-t{opacity:0}
+#app .shx-home.shx-anim .shx-dash.is-in .shd-t{animation:shdIn .6s var(--shx-ease) backwards;animation-delay:calc(140ms + var(--i,0) * 85ms)}
+#app .shx-home.shx-anim .shx-dash.is-in .shd-bar u,#app .shx-home.shx-anim .shx-dash.is-in .shd-rank-bar u{animation:shdBar 1s var(--shx-ease) .55s backwards}
+#app .shx-home.shx-anim .shx-dash.is-in .shd-ring-p{animation:shdRing 1.5s var(--shx-ease) .45s backwards}
+/* the 60-second refresh swaps the markup quietly — no replay */
+#app .shx-home .shx-static .shd-t{animation:none!important;opacity:1!important}
+#app .shx-home .shx-static .shd-bar u,#app .shx-home .shx-static .shd-rank-bar u,#app .shx-home .shx-static .shd-ring-p{animation:none!important}
+
+/* ── phones ── */
+@media (max-width:640px){
+  #app .shx-home .shx-dash{margin-bottom:16px;padding:18px 14px 16px;border-radius:22px}
+  #app .shx-home .shd{gap:12px}
+  #app .shx-home .shd-snitch{right:136px;top:9px;width:40px}
+}
+@media (max-width:400px){
+  #app .shx-home .shd-hero{gap:13px;padding:14px 12px}
+  #app .shx-home .shd-ringbox{width:86px;height:86px}
+  #app .shx-home .shd-hero-t b{font-size:1.6rem}
+  #app .shx-home .shd-go{display:none}
+  #app .shx-home .shd-stat{padding:13px 12px 14px}
+  #app .shx-home .shd-val{font-size:1.4rem}
+  #app .shx-home .shd-btn{padding:0 12px;font-size:.86rem}
+}
+@media (max-width:350px){
+  #app .shx-home .shd-duo{grid-template-columns:1fr}
+  #app .shx-home .shd-snitch{display:none}
+}
+/* wide screens: hero, tasks and streak share one row; everything else spans the full width */
+@media (min-width:860px){
+  #app .shx-home .shx-dash{padding:24px 24px 22px}
+  #app .shx-home .shd{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #app .shx-home .shd-duo{display:contents}
+  #app .shx-home .shd-rank,#app .shx-home .shd-exam,#app .shx-home .shd-spell,#app .shx-home .shd-scroll{grid-column:1/-1}
+  #app .shx-home .shd-hero,#app .shx-home .shd-stat{height:100%}
+  #app .shx-home .shd-hero{grid-template-columns:auto minmax(0,1fr)}
+  #app .shx-home .shd-hero .shd-go{display:none}
+  #app .shx-home .shd-snitch{right:190px;width:54px}
+}

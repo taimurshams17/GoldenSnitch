@@ -46,7 +46,18 @@ function isRoomDetail(){
  /* Room banners belong to the catalog pages only, not to an opened simulation, game, quiz or graph. */
  return ((root==='lab'||root==='play'||root==='graphs')&&parts.length>1)||root==='quiz';
 }
-function banner(){var a=D.getElementById('app');if(!a)return;
+/* v183: same hash->environment mapping as gs-world.js, so the banner is correct the instant the page renders (hashchange order no longer matters) */
+function envNow(){var h=(location.hash||'#/').toLowerCase(),e='hall';
+ if(/chapter-list\/phy|physics/.test(h))e='tower';else if(/chapter-list\/chem|chemistry/.test(h))e='potions';
+ else if(/chapter-list\/math|higher/.test(h))e='arith';
+ else if(/#\/(hub|reference|solver|shortcuts|mistakes)/.test(h))e='library';
+ else if(/#\/study-space/.test(h))e='common';
+ else if(/#\/play/.test(h))e='games';
+ else if(/#\/lab|#\/graphs/.test(h))e='observatory';
+ else if(/#\/quiz/.test(h))e='exam';
+ else if(/#\/(progress|analytics|leaderboard)/.test(h))e='cup';
+ if(R.getAttribute('data-gs-env')!==e)R.setAttribute('data-gs-env',e)}
+function banner(){var a=D.getElementById('app');if(!a)return;envNow();
  var old=a.querySelector(':scope > .gs-banner');
  if(a.getAttribute('data-page')==='home'||isRoomDetail()){if(old)old.remove();return;}
  var e=R.getAttribute('data-gs-env')||'hall',b=BN[e]||BN.hall;
@@ -74,5 +85,5 @@ function icons(){D.querySelectorAll('#nav a[href],.bottom-nav a[href]').forEach(
  if(holder){holder.innerHTML=svg;a.setAttribute('data-gi','1')}else if(a.closest('#nav')){var ex=a.querySelector('svg,i,.cl-mono-icon');if(ex)ex.outerHTML=svg;else a.insertAdjacentHTML('afterbegin',svg);a.setAttribute('data-gi','1')}})}
 var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;try{hero();banner();icons()}catch(e){}},80)}
 function route(){var h=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0].split('/')[0];R.setAttribute('data-gs-route',h===''?'home':h)}route();addEventListener('hashchange',route);
-function go(){route();ambient();hero();banner();icons();var ap=D.getElementById('app'),nav=D.getElementById('nav');if(ap)new MutationObserver(run).observe(ap,{childList:true});if(nav)new MutationObserver(run).observe(nav,{childList:true,subtree:true});addEventListener('hashchange',run)}
+function go(){route();ambient();hero();banner();icons();var ap=D.getElementById('app'),nav=D.getElementById('nav');if(ap)new MutationObserver(function(){/* v183: build banner + hero art in the same frame as the page, not 80ms later */try{route();banner();hero()}catch(e){}run()}).observe(ap,{childList:true});if(nav)new MutationObserver(run).observe(nav,{childList:true,subtree:true});addEventListener('hashchange',run)}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();

@@ -1,0 +1,124 @@
+/* Golden Snitch v181 — premium frosted-glass floating bottom navigation.
+   Visual-only refresh: same markup, same routes, same active-state logic. */
+
+html body>nav.bottom-nav:not(#a):not(#b):not(#c){
+  --bn-fill:linear-gradient(180deg,rgba(255,236,190,.13) 0%,rgba(255,236,190,.035) 46%,rgba(255,236,190,.07) 100%),rgba(14,11,7,.40);
+  --bn-line:rgba(244,212,142,.36);
+  --bn-hi:rgba(255,246,218,.30);
+  --bn-ink:rgba(238,228,206,.74);
+  --bn-gold:#f7dc92;
+  --bn-act-fill:linear-gradient(180deg,rgba(255,228,152,.30) 0%,rgba(222,175,82,.13) 100%);
+  --bn-act-line:rgba(255,226,150,.55);
+  --bn-glow:rgba(247,214,120,.55);
+  bottom:calc(9px + env(safe-area-inset-bottom,0px))!important;
+  width:calc(100% - 20px)!important;max-width:460px!important;
+  height:58px!important;min-height:0!important;box-sizing:border-box!important;
+  padding:4px!important;gap:2px!important;align-items:stretch!important;
+  border-radius:24px!important;
+  background:var(--bn-fill)!important;background-image:var(--bn-fill)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.7) brightness(1.06)!important;
+  backdrop-filter:blur(24px) saturate(1.7) brightness(1.06)!important;
+  border:1px solid var(--bn-line)!important;
+  box-shadow:
+    inset 0 1px 0 var(--bn-hi),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    inset 0 0 22px -10px rgba(255,226,150,.28),
+    0 18px 38px -14px rgba(0,0,0,.72),
+    0 2px 6px rgba(0,0,0,.32),
+    0 0 30px -14px rgba(231,196,120,.45)!important;
+  overflow:hidden!important;isolation:isolate;
+}
+/* soft light sheen across the top edge of the glass */
+html body>nav.bottom-nav:not(#a):not(#b):not(#c)::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:52%;
+  border-radius:26px 26px 60% 60%/26px 26px 18px 18px;
+  background:linear-gradient(180deg,rgba(255,244,214,.16),rgba(255,244,214,0));
+  pointer-events:none;z-index:0;
+}
+
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a{
+  position:relative;z-index:1;
+  height:100%!important;min-height:0!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  padding:0 2px!important;gap:2px!important;
+  border-radius:19px!important;
+  background:transparent!important;background-image:none!important;
+  border:1px solid transparent!important;box-shadow:none!important;
+  color:var(--bn-ink)!important;
+  letter-spacing:.015em;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.3,1.4,.5,1),background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon{
+  width:21px!important;height:21px!important;flex:0 0 21px;color:inherit!important;
+  transition:transform .28s cubic-bezier(.3,1.5,.5,1),filter .25s ease;
+}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon svg{width:21px!important;height:21px!important;stroke-width:1.65}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a>span:last-child{
+  font-size:9.8px!important;line-height:1.1!important;color:inherit!important;
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a:active{transform:scale(.93)}
+
+/* active tab: glowing gold glass capsule + indicator */
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a.on,
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-current]{
+  color:var(--bn-gold)!important;
+  background:var(--bn-act-fill)!important;background-image:var(--bn-act-fill)!important;
+  border-color:var(--bn-act-line)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,246,218,.42),
+    inset 0 -8px 14px -10px rgba(255,205,100,.45),
+    0 6px 16px -8px rgba(247,200,100,.55),
+    0 0 18px -6px var(--bn-glow)!important;
+}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a.on .bottom-nav-icon,
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-current] .bottom-nav-icon{
+  color:var(--bn-gold)!important;transform:none!important;
+  filter:drop-shadow(0 0 6px var(--bn-glow));
+}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a.on>span:last-child,
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-current]>span:last-child{color:var(--bn-gold)!important;font-weight:700}
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a.on::after,
+html body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-current]::after{
+  content:"";position:absolute;left:50%;bottom:2px;width:14px;height:2px;margin-left:-8px;
+  border-radius:3px;background:linear-gradient(90deg,transparent,var(--bn-gold),transparent);
+  box-shadow:0 0 8px var(--bn-glow);
+}
+
+/* light theme: bright milky glass */
+html[data-theme="light"] body>nav.bottom-nav:not(#a):not(#b):not(#c){
+  --bn-fill:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,252,242,.74) 100%),rgba(255,252,244,.40);
+  --bn-line:rgba(196,158,72,.40);
+  --bn-hi:rgba(255,255,255,.95);
+  --bn-ink:#5f5238;
+  --bn-gold:#8d6410;
+  --bn-act-fill:linear-gradient(180deg,rgba(255,236,176,.80) 0%,rgba(244,205,106,.40) 100%);
+  --bn-act-line:rgba(198,150,48,.55);
+  --bn-glow:rgba(214,160,52,.35);
+  -webkit-backdrop-filter:blur(24px) saturate(1.9)!important;backdrop-filter:blur(24px) saturate(1.9)!important;
+  box-shadow:
+    inset 0 1px 0 var(--bn-hi),
+    inset 0 -1px 0 rgba(150,120,50,.12),
+    0 16px 34px -14px rgba(86,66,24,.36),
+    0 2px 6px rgba(86,66,24,.10)!important;
+}
+html[data-theme="light"] body>nav.bottom-nav:not(#a):not(#b):not(#c)::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+html[data-theme="light"] body>nav.bottom-nav:not(#a):not(#b):not(#c) a.on,
+html[data-theme="light"] body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-current]{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 14px -8px rgba(190,140,40,.5)!important;
+}
+
+/* browsers without backdrop-filter: fall back to a denser fill so text stays readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c){background:rgba(20,16,10,.88)!important}
+  html[data-theme="light"] body>nav.bottom-nav:not(#a):not(#b):not(#c){background:rgba(255,253,247,.94)!important}
+}
+@media (max-width:360px){
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c){width:calc(100% - 12px)!important;padding:3px!important;border-radius:22px!important;height:56px!important}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a>span:last-child{font-size:9px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a,
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon{transition:none!important}
+}
