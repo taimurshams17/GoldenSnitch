@@ -122,3 +122,36 @@ html[data-theme="light"] body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-curr
   html body>nav.bottom-nav:not(#a):not(#b):not(#c) a,
   html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon{transition:none!important}
 }
+
+/* ===== v184: larger, roomier bar on tablet / desktop (phones keep the compact size above) ===== */
+@media (min-width:701px){
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c){
+    width:min(640px,calc(100% - 64px))!important;max-width:640px!important;
+    height:68px!important;padding:6px!important;gap:4px!important;
+    border-radius:28px!important;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c)::before{border-radius:28px 28px 60% 60%/28px 28px 22px 22px}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a{border-radius:22px!important;gap:4px!important}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon{width:25px!important;height:25px!important;flex-basis:25px}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon svg{width:25px!important;height:25px!important}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a>span:last-child{font-size:12px!important;letter-spacing:.02em}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a.on::after,
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a[aria-current]::after{width:20px;height:2.5px;margin-left:-10px;bottom:3px}
+  /* hover feedback for mouse users */
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a:not(.on):not([aria-current]):hover{
+    color:var(--bn-gold)!important;
+    background:linear-gradient(180deg,rgba(255,228,152,.14),rgba(222,175,82,.05))!important;
+    border-color:rgba(255,226,150,.26)!important;transform:translateY(-2px);
+  }
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a:not(.on):not([aria-current]):hover .bottom-nav-icon{filter:drop-shadow(0 0 6px var(--bn-glow))}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a:focus-visible{outline:2px solid var(--bn-gold);outline-offset:-2px}
+}
+@media (min-width:1280px){
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c){width:min(720px,calc(100% - 96px))!important;max-width:720px!important;height:76px!important;padding:7px!important;border-radius:32px!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c)::before{border-radius:32px 32px 60% 60%/32px 32px 24px 24px}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a{border-radius:25px!important}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon{width:28px!important;height:28px!important;flex-basis:28px}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a .bottom-nav-icon svg{width:28px!important;height:28px!important}
+  html body>nav.bottom-nav:not(#a):not(#b):not(#c) a>span:last-child{font-size:13.5px!important}
+}
