@@ -3,10 +3,13 @@
 /* The dark-theme legacy rule makes the header relative; restore the pinned top bar on desktop. */
 @media (min-width:701px){
   html body>header.gs-nav{
-    position:sticky!important;
-    top:0!important;
+    /* v178: the bar stays where it is on the page and scrolls away with it (no longer follows the viewport). */
+    position:relative!important;
+    top:auto!important;
     z-index:120!important;
   }
+  /* decorative candle/ambient layer belongs to the header, so it must not follow the viewport either */
+  html body>header.gs-nav>#gsAmb{position:absolute!important}
 
   /* Re-enable the existing site-wide search dialog from the desktop header. */
   html body>header.gs-nav .hx #clSearchBtn{

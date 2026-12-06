@@ -136,7 +136,7 @@ html.intro-leaving.intro-on header,html.intro-leaving.intro-on #app,html.intro-l
   #clIntro .fogA,#clIntro .fogB{animation:none}
   #clIntro{contain:strict}
   #clIntro .ttl{padding:0 12px}
-  #clIntro .ttl h1{font-size:clamp(34px,10.2vw,52px);letter-spacing:.04em}
+  html body #clIntro .ttl h1{font-size:min(11.8vw,84px)!important;letter-spacing:.03em!important;flex-wrap:nowrap!important;white-space:nowrap;line-height:1.1!important;margin:0!important}
   #clIntro .sub{font-size:10.5px;letter-spacing:.18em}
 }
 
