@@ -301,11 +301,13 @@
   function toolIcon(t) { var k = HH.icons[t.id] ? t.id : (HH.icons[t.href] ? t.href : ((HH.cats[t.cat] || {}).icon || 'all')); return ico(k); }
   function catShort(c) { return (HH.cats[c.id] || {}).short || c.title; }
 
+  /* v185: decorative animated preview (hub-previews-v185.js); a failure here must never break the card */
+  function preview(t, c) { try { return window.CL_HUBPREV ? window.CL_HUBPREV.html(String(t.href).replace(/^#\/hub\//, ''), c.id) : ''; } catch (e) { return ''; } }
   function tileHTML(t, i) {
     var c = catOf(t.id), pinned = isFav(t.href), inf = HH.tools[t.id] || [t.desc || '', ''];
     var q = [t.label, t.desc, inf[0], inf[1], t.tags, c.title, catShort(c)].join(' ').toLowerCase();
     return '<div class="shx-tool' + (HH.essential[t.id] ? ' is-key' : '') + '" style="--c:' + c.c + ';--i:' + Math.min(i, 8) + '" data-q="' + E(q) + '" data-cat="' + c.id + '" data-id="' + E(String(t.href).replace(/^#\/hub\//, '')) + '">' +
-      '<a class="shx-open" href="' + E(t.href) + '"><span class="shx-ico">' + toolIcon(t) + '</span><span class="shx-body"><b class="shx-name">' + E(t.label) + '</b><span class="shx-desc">' + E(inf[0]) + '</span>' + (inf[1] ? '<span class="shx-why">' + E(inf[1]) + '</span>' : '') + '</span><span class="shx-go" aria-hidden="true">' + ico('arrow') + '</span></a>' +
+      '<a class="shx-open" href="' + E(t.href) + '">' + preview(t, c) + '<span class="shx-ico">' + toolIcon(t) + '</span><span class="shx-body"><b class="shx-name">' + E(t.label) + '</b><span class="shx-desc">' + E(inf[0]) + '</span>' + (inf[1] ? '<span class="shx-why">' + E(inf[1]) + '</span>' : '') + '</span><span class="shx-go" aria-hidden="true">' + ico('arrow') + '</span></a>' +
       '<button type="button" class="shx-pin" data-pin="' + E(t.href) + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + E(t.label) + '" title="' + (pinned ? 'Unpin' : 'Pin to top') + '">' + ico('star') + '</button></div>';
   }
   function pinChip(t) { var c = catOf(t.id); return '<a class="shx-chip" href="' + E(t.href) + '" style="--c:' + c.c + '">' + toolIcon(t) + '<span>' + E(t.label) + '</span></a>'; }
@@ -454,6 +456,7 @@
       if (e.target.closest('#h4Reset')) { q.value = ''; setCat('all', false); }
     });
     apply();
+    if (window.CL_HUBPREV) { try { window.CL_HUBPREV.mount(root); } catch (e) {} }
     /* gentle refresh of the live dashboard while the home is open — only touches the DOM when something changed */
     clearInterval(H._homeT); H._homeT = setInterval(function () { var d = document.getElementById('h4Dash'); if (!d) { clearInterval(H._homeT); return; } if (document.hidden) return; var s = dashHTML(); if (s !== d._s) { d._s = s; d.classList.add('shx-static'); d.innerHTML = s; } }, 60000);
   }

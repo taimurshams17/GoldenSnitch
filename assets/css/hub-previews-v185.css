@@ -1,0 +1,208 @@
+/* Golden Snitch — Student Hub animated tool previews (v185).
+   Scoped to the Student Hub home catalogue (#app .shx-home .shx-tool). Decorative only: pointer-events:none.
+   Motion = transform / opacity / stroke-dashoffset. Off-screen scenes are paused by hub-previews-v185.js (.is-live),
+   prefers-reduced-motion shows a calm static frame. Class names avoid card/title/grid/list/panel on purpose. */
+
+#app .shx-home{--pvh:106px}
+/* more breathing room between tool cards */
+#app .shx-home .shx-grid{gap:18px}
+
+/* ── card structure: preview on top, existing info underneath ── */
+#app .shx-home .shx-open{padding-top:0}
+#app .shx-home .shx-open>.shx-ico{grid-row:2/5}
+#app .shx-home .shx-prev{grid-column:1/-1;grid-row:1;display:block;position:relative;height:var(--pvh);margin:0 -14px 11px -17px;overflow:hidden;border-radius:14px 14px 0 0;pointer-events:none;contain:layout paint style;isolation:isolate;
+  background:
+    radial-gradient(90% 125% at 90% -12%,color-mix(in srgb,var(--a) 36%,transparent),transparent 62%),
+    radial-gradient(72% 115% at 2% 115%,color-mix(in srgb,var(--b) 28%,transparent),transparent 66%),
+    linear-gradient(160deg,color-mix(in srgb,var(--a) 16%,#101328),color-mix(in srgb,var(--b) 12%,#080a18));
+  border-bottom:1px solid color-mix(in srgb,var(--a) 28%,rgba(255,255,255,.06))}
+:root[data-theme="light"] #app .shx-home .shx-prev{background:
+    radial-gradient(90% 125% at 90% -12%,color-mix(in srgb,var(--a) 40%,transparent),transparent 62%),
+    radial-gradient(72% 115% at 2% 115%,color-mix(in srgb,var(--b) 32%,transparent),transparent 66%),
+    linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,#1a2044),color-mix(in srgb,var(--b) 16%,#10153a))}
+#app .shx-home .shx-prev:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8;background:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.3px) 0 0/13px 13px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000);mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}
+#app .shx-home .shx-prev:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+#app .shx-home .shx-prev .hpv{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+#app .shx-home .shx-prev .hpv *{transform-box:fill-box;transform-origin:center;pointer-events:none}
+#app .shx-home .shx-prev .hpv .pv-ic{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#app .shx-home .shx-prev .hpv .pv-ic *{fill:none}
+
+/* card chrome that now sits over / beside the preview */
+#app .shx-home .shx-tool:before{top:calc(var(--pvh) + 14px)}
+#app .shx-home .shx-tool.is-key:after{z-index:4}
+#app .shx-home .shx-pin{z-index:5;isolation:isolate}
+#app .shx-home .shx-pin:before{content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(8,10,24,.55);border:1px solid rgba(255,255,255,.14);z-index:-1;transition:background .2s}
+#app .shx-home .shx-pin{color:#ece6d4}
+#app .shx-home .shx-pin:hover{background:transparent;color:#fff}
+#app .shx-home .shx-pin:hover:before{background:rgba(8,10,24,.78)}
+#app .shx-home .shx-pin[aria-pressed="true"]{color:#ffc65a}
+@media (hover:hover) and (pointer:fine){
+  #app .shx-home .shx-tool:hover:before{top:calc(var(--pvh) + 10px)}
+  #app .shx-home .shx-prev .hpv{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  #app .shx-home .shx-tool:hover .shx-prev .hpv{transform:scale(1.035)}
+}
+
+/* ── palette utility classes (accents come from --a --b --c set on .shx-prev) ── */
+#app .shx-home .shx-prev .pv-p{fill:rgba(255,255,255,.075);stroke:rgba(255,255,255,.15);stroke-width:.8}
+#app .shx-home .shx-prev .pv-p2{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.2);stroke-width:.8}
+#app .shx-home .shx-prev .pv-pd{fill:rgba(6,8,22,.55);stroke:rgba(255,255,255,.12);stroke-width:.8}
+#app .shx-home .shx-prev .pv-fa{fill:var(--a)}
+#app .shx-home .shx-prev .pv-fb{fill:var(--b)}
+#app .shx-home .shx-prev .pv-fc{fill:var(--c)}
+#app .shx-home .shx-prev .pv-fw{fill:#fff}
+#app .shx-home .shx-prev .pv-fy{fill:#fbbf24}
+#app .shx-home .shx-prev .pv-fr{fill:#fb7185}
+#app .shx-home .shx-prev .pv-fg{fill:#4ade80}
+#app .shx-home .shx-prev .pv-fo{fill:#fb923c}
+#app .shx-home .shx-prev .pv-fm{fill:rgba(255,255,255,.2)}
+#app .shx-home .shx-prev .pv-fz{fill:rgba(255,255,255,.1)}
+#app .shx-home .shx-prev .pv-fk{fill:rgba(6,8,22,.7)}
+#app .shx-home .shx-prev .pv-ink{fill:#f7f5ff}
+#app .shx-home .shx-prev .pv-mut{fill:rgba(255,255,255,.62)}
+#app .shx-home .shx-prev .pv-dim{fill:rgba(255,255,255,.34)}
+#app .shx-home .shx-prev .pv-sa,#app .shx-home .shx-prev .pv-sb,#app .shx-home .shx-prev .pv-sc,#app .shx-home .shx-prev .pv-sw,#app .shx-home .shx-prev .pv-sm,#app .shx-home .shx-prev .pv-sy,#app .shx-home .shx-prev .pv-sr,#app .shx-home .shx-prev .pv-sg,#app .shx-home .shx-prev .pv-so{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#app .shx-home .shx-prev .pv-sa{stroke:var(--a)}
+#app .shx-home .shx-prev .pv-sb{stroke:var(--b)}
+#app .shx-home .shx-prev .pv-sc{stroke:var(--c)}
+#app .shx-home .shx-prev .pv-sw{stroke:#fff}
+#app .shx-home .shx-prev .pv-sm{stroke:rgba(255,255,255,.2)}
+#app .shx-home .shx-prev .pv-sy{stroke:#fbbf24}
+#app .shx-home .shx-prev .pv-sr{stroke:#fb7185}
+#app .shx-home .shx-prev .pv-sg{stroke:#4ade80}
+#app .shx-home .shx-prev .pv-so{stroke:#fb923c}
+#app .shx-home .shx-prev .pv-w1{stroke-width:1}
+#app .shx-home .shx-prev .pv-w2{stroke-width:2.2}
+#app .shx-home .shx-prev .pv-w3{stroke-width:3.4}
+#app .shx-home .shx-prev .pv-w4{stroke-width:5}
+#app .shx-home .shx-prev .pv-ds{stroke-dasharray:3 3}
+#app .shx-home .shx-prev .pv-bt{stroke-linecap:butt}
+#app .shx-home .shx-prev .pv-tx{font-family:Inter,"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-weight:700;letter-spacing:0}
+#app .shx-home .shx-prev .pv-sf{font-family:Georgia,"STIX Two Text","Times New Roman",serif;font-style:italic;font-weight:600}
+#app .shx-home .shx-prev .pv-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+#app .shx-home .shx-prev .pv-bn{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;font-weight:600}
+
+/* ── animation classes: --d duration, --t (negative) offset, --x/--y/--r/--o per scene ── */
+#app .shx-home .shx-prev .pv-fl{animation:hpvFl var(--d,4s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-pls{animation:hpvPls var(--d,3s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-glow{animation:hpvGlow var(--d,3.4s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-tw{animation:hpvTw var(--d,2.6s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-rot{animation:hpvRot var(--d,10s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-rotr{animation:hpvRotR var(--d,10s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-pop{animation:hpvPop var(--d,5s) cubic-bezier(.2,.8,.2,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-up{transform-origin:50% 100%;animation:hpvUp var(--d,5s) cubic-bezier(.3,.7,.2,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-rt{transform-origin:0% 50%;animation:hpvRt var(--d,5s) cubic-bezier(.3,.7,.2,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-dr{stroke-dasharray:1;stroke-linecap:butt;animation:hpvDr var(--d,5s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-mv{animation:hpvMv var(--d,4s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-on2{animation:hpvOn2 var(--d,6s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-on3{animation:hpvOn3 var(--d,6s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-on4{animation:hpvOn4 var(--d,8s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-ring{stroke-dasharray:100;stroke-linecap:round;transform:rotate(-90deg);animation:hpvRing var(--d,6s) cubic-bezier(.3,.7,.2,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-dep{stroke-dasharray:100;stroke-linecap:round;transform:rotate(-90deg);animation:hpvDep var(--d,8s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-dot{animation:hpvDot var(--d,8s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-swg{animation:hpvSw var(--d,3s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-mch{stroke-dasharray:1 7;stroke-linecap:round;animation:hpvMarch var(--d,1.2s) linear infinite}
+#app .shx-home .shx-prev .pv-sh{animation:hpvSh var(--d,4s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-blk{animation:hpvBlk var(--d,1.1s) steps(1) infinite both}
+#app .shx-home .shx-prev .pv-drp{animation:hpvDrop var(--d,2.4s) ease-in var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-flag{transform-origin:0% 50%;animation:hpvFlag var(--d,2s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-fpf{animation:hpvFpF var(--d,6s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-fpb{animation:hpvFpB var(--d,6s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-pgf{transform-origin:0% 50%;animation:hpvPage var(--d,6s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-kan{animation:hpvKan var(--d,7s) cubic-bezier(.5,0,.2,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-hl{animation:hpvHL var(--d,8s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-scn{animation:hpvScan var(--d,7s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-cya{animation:hpvCyA var(--d,8s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-cyb{animation:hpvCyB var(--d,8s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-cyc{animation:hpvCyC var(--d,8s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-bal{animation:hpvBal var(--d,6s) cubic-bezier(.4,0,.2,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-px{animation:hpvPX var(--d,4s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-py{animation:hpvPY var(--d,4s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-ph{animation:hpvPH var(--d,6s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-eye{animation:hpvEye var(--d,5s) ease-in-out var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-pkt{animation:hpvPkt var(--d,3s) linear var(--t,0s) infinite both}
+#app .shx-home .shx-prev .pv-trn{animation:hpvTurn var(--d,8s) cubic-bezier(.6,0,.3,1) var(--t,0s) infinite both}
+
+@keyframes hpvFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes hpvPls{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes hpvGlow{0%,100%{opacity:.18}50%{opacity:.85}}
+@keyframes hpvTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes hpvRot{to{transform:rotate(360deg)}}
+@keyframes hpvRotR{to{transform:rotate(-360deg)}}
+@keyframes hpvPop{0%{opacity:0;transform:scale(.5)}8%{opacity:1;transform:scale(1.1)}13%,82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.9)}}
+@keyframes hpvUp{0%{transform:scaleY(.06)}20%,80%{transform:scaleY(1)}94%,100%{transform:scaleY(.06)}}
+@keyframes hpvRt{0%{transform:scaleX(.02)}22%,80%{transform:scaleX(1)}94%,100%{transform:scaleX(.02)}}
+@keyframes hpvDr{0%{stroke-dashoffset:1;opacity:0}3%{opacity:1}26%,80%{stroke-dashoffset:0;opacity:1}94%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes hpvMv{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x,0px),var(--y,0px))}}
+@keyframes hpvOn2{0%,45%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+@keyframes hpvOn3{0%,29%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}
+@keyframes hpvOn4{0%,21%{opacity:1}25%,95%{opacity:0}100%{opacity:1}}
+@keyframes hpvRing{0%{stroke-dashoffset:100}24%,82%{stroke-dashoffset:var(--o,30)}96%,100%{stroke-dashoffset:100}}
+@keyframes hpvDep{0%{stroke-dashoffset:0}84%,90%{stroke-dashoffset:var(--o,72)}100%{stroke-dashoffset:0}}
+@keyframes hpvDot{0%{transform:rotate(0)}84%,90%{transform:rotate(var(--r,260deg))}100%{transform:rotate(0)}}
+@keyframes hpvSw{0%,100%{transform:rotate(calc(var(--r,10deg) * -1))}50%{transform:rotate(var(--r,10deg))}}
+@keyframes hpvMarch{to{stroke-dashoffset:-16}}
+@keyframes hpvSh{0%{transform:translateX(-130%)}60%,100%{transform:translateX(230%)}}
+@keyframes hpvBlk{0%,50%{opacity:1}50.1%,100%{opacity:0}}
+@keyframes hpvDrop{0%{transform:translateY(-16px);opacity:0}15%{opacity:1}58%{transform:translateY(0);opacity:1}68%,100%{transform:translateY(2px);opacity:0}}
+@keyframes hpvFlag{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-9deg) scaleX(.92)}}
+@keyframes hpvFpF{0%,42%{transform:scaleX(1)}50%,96%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes hpvFpB{0%,50%{transform:scaleX(0)}58%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+@keyframes hpvPage{0%,12%{transform:scaleX(1)}40%,82%{transform:scaleX(-1)}96%,100%{transform:scaleX(1)}}
+@keyframes hpvKan{0%,14%{transform:translate(0,0)}34%,50%{transform:translate(70px,0)}70%,88%{transform:translate(140px,0)}96%,100%{transform:translate(140px,0);opacity:0}}
+@keyframes hpvHL{0%,18%{transform:translateY(0)}26%,44%{transform:translateY(14px)}52%,68%{transform:translateY(28px)}76%,94%{transform:translateY(42px)}100%{transform:translateY(0)}}
+@keyframes hpvScan{0%,8%{transform:translate(0,0)}16%,22%{transform:translate(102px,0)}34%,40%{transform:translate(102px,21px)}50%,94%{transform:translate(0,21px)}100%{transform:translate(0,0)}}
+@keyframes hpvCyA{0%,18%{transform:translateX(0)}30%,48%{transform:translateX(72px)}60%,78%{transform:translateX(36px)}90%,100%{transform:translateX(0)}}
+@keyframes hpvCyB{0%,18%{transform:translateX(0)}30%,48%{transform:translateX(-36px)}60%,78%{transform:translateX(36px)}90%,100%{transform:translateX(0)}}
+@keyframes hpvCyC{0%,18%{transform:translateX(0)}30%,48%{transform:translateX(-36px)}60%,78%{transform:translateX(-72px)}90%,100%{transform:translateX(0)}}
+@keyframes hpvBal{0%,36%{transform:rotate(-13deg)}48%{transform:rotate(3deg)}56%,92%{transform:rotate(0)}100%{transform:rotate(-13deg)}}
+@keyframes hpvPX{0%{transform:translateX(0)}88%,100%{transform:translateX(var(--x,100px))}}
+@keyframes hpvPY{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,.6,.4,1)}44%{transform:translateY(var(--y,-40px));animation-timing-function:cubic-bezier(.6,0,.7,.4)}88%,100%{transform:translateY(0)}}
+@keyframes hpvPH{0%,16%{transform:translateX(0)}30%,46%{transform:translateX(var(--x,40px))}60%,76%{transform:translateX(calc(var(--x,40px) * 2))}90%,100%{transform:translateX(0)}}
+@keyframes hpvTurn{0%,14%{transform:rotate(0)}30%,64%{transform:rotate(var(--r,90deg))}80%,100%{transform:rotate(0)}}
+
+@keyframes hpvEye{0%,82%,100%{transform:scaleY(1)}88%{transform:scaleY(.08)}94%{transform:scaleY(1)}}
+@keyframes hpvPkt{0%{opacity:0;transform:translateX(0)}12%{opacity:1}78%{opacity:1;transform:translateX(var(--x,80px))}90%,100%{opacity:0;transform:translateX(var(--x,80px))}}
+
+/* off-screen scenes are paused; during touch scrolling on low-power devices everything holds still */
+#app .shx-home .shx-prev:not(.is-live) .hpv *{animation-play-state:paused!important}
+html.cl-low-power.cl-scrolling #app .shx-home .shx-prev .hpv *{animation-play-state:paused!important}
+
+/* ── phones ── */
+@media (max-width:640px){
+  #app .shx-home{--pvh:94px}
+  #app .shx-home .shx-grid{gap:16px}
+  #app .shx-home .shx-prev{margin:0 -12px 10px -16px}
+}
+@media (max-width:350px){#app .shx-home{--pvh:88px}}
+
+/* ── reduced motion: calm, complete static frame ── */
+@media (prefers-reduced-motion:reduce){
+  #app .shx-home .shx-prev .hpv *{animation:none!important;transition:none!important}
+  #app .shx-home .shx-prev .pv-on2:not(.pv-k0),#app .shx-home .shx-prev .pv-on3:not(.pv-k0),#app .shx-home .shx-prev .pv-on4:not(.pv-k0){opacity:0}
+  #app .shx-home .shx-prev .pv-fpb{transform:scaleX(0)}
+  #app .shx-home .shx-prev .pv-rs{opacity:0}
+}
+
+/* ── premium tool titles (v185e): original site font restored, category-tinted gradient, animated accent rule ── */
+#app .shx-home .shx-name{position:relative;display:block;width:max-content;max-width:calc(100% - 30px);padding:0 .45em 7px 0;box-sizing:border-box;
+  
+  color:var(--shx-text);
+  background:linear-gradient(100deg,var(--shx-text) 0%,var(--shx-text) 52%,color-mix(in srgb,var(--c) 78%,var(--shx-text)) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+#app .shx-home .shx-name:after{content:"";position:absolute;left:0;bottom:0;width:26px;height:2.5px;border-radius:3px;
+  background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 10%,transparent));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+#app .shx-home .shx-tool:hover .shx-name:after,#app .shx-home .shx-tool:focus-within .shx-name:after{width:100%}
+#app .shx-home .shx-desc{margin-top:5px}
+@media (max-width:640px){
+  #app .shx-home .shx-name{padding-right:.45em;max-width:calc(100% - 34px)}
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  #app .shx-home .shx-name{-webkit-text-fill-color:currentColor;background:none}
+}
+
+/* ── v186: smaller star (pin) on phones — tap area stays 40px, only the glyph and its disc shrink ── */
+@media (max-width:640px){
+  #app .shx-home .shx-pin{font-size:11px}
+  #app .shx-home .shx-pin .shx-ic{width:1em;height:1em}
+  #app .shx-home .shx-pin:before{inset:11px}
+}
