@@ -635,10 +635,10 @@ html[data-theme="light"] #app .tfrow .tfb.t:hover,html[data-theme="light"] #app 
 html[data-theme="light"] #app .tfrow .tfb.f:hover,html[data-theme="light"] #app .tfrow .tfb.no{background:#fff1f2!important}
 
 /* ---------- footer ---------- */
-html[data-theme="light"] .site-footer{background:#fff!important;background-image:none!important;border-top:1px solid var(--lp-line)!important}
-html[data-theme="light"] .site-footer a,html[data-theme="light"] .site-footer p,html[data-theme="light"] .site-footer small{color:var(--lp-ink-3)!important}
-html[data-theme="light"] .site-footer h4{color:var(--lp-ink)!important}
-html[data-theme="light"] .site-footer a:hover{color:var(--lp-brand)!important}
+
+
+
+
 
 /* ---------- new UI: welcome / search / resume ---------- */
 html[data-theme="light"] .cl-welcome,html[data-theme="light"] .cl-search{background:rgba(38,32,19,.45)}
@@ -741,8 +741,7 @@ html:not([data-theme="light"]) .cl-notice-overlay{background:rgba(19,15,6,.86)!i
 
 /* Let the browser skip layout/paint for heavy blocks that are far below the fold. */
 @supports (content-visibility:auto){
-  #app>section:not(.sci):not(.home-launchpad),
-  .footer-formula-motion,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 560px}}
+  #app>section:not(.sci):not(.home-launchpad),.footer-formula-motion{content-visibility:auto;contain-intrinsic-size:auto 560px}}
 /* hit-testing + transitions cost on big grids */
 #app .card{transition-property:transform,border-color,background-color,box-shadow,opacity}
 
@@ -889,7 +888,7 @@ html:not([data-theme="light"]) .cl-decor .cl-dots{background-image:radial-gradie
 html:not([data-theme="light"]) .cl-decor .cl-di{opacity:.11}
 
 /* keep real content above the layer */
-#app,main#app,.footer-formula-motion,footer.site-footer{position:relative;z-index:1}
+#app,main#app,.footer-formula-motion{position:relative;z-index:1}
 header{z-index:100}
 
 /* ================================================================= 2. LIGHT CANVAS */
@@ -1006,37 +1005,29 @@ html[data-theme="light"] .footer-formula-track i{color:#ec4899!important}
 html[data-theme="light"] .footer-formula-caption{color:#b4954e!important}
 
 /* ================================================================= 6. FOOTER (both themes get the decor; light gets the colourful gradient) */
-footer.site-footer{overflow:hidden}
-footer.site-footer .pf-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-footer.site-footer .pf-deco span{position:absolute;width:var(--sz);height:var(--sz);color:var(--c);opacity:.30;filter:blur(1px);transform:rotate(var(--rot));
-}
-footer.site-footer .pf-deco svg{width:100%;height:100%;display:block}
-footer.site-footer>.w{position:relative;z-index:2}
-footer.site-footer .pf-rainbow{position:absolute;left:0;right:0;top:0;height:5px;z-index:3;
-  background:linear-gradient(90deg,#C5A15C 0%,#D9B873 35%,#f472b6 70%,#fb923c 100%)}
-@media(prefers-reduced-motion:reduce){footer.site-footer .pf-deco span{animation:none}}
-@media(max-width:700px){footer.site-footer .pf-deco span:nth-child(n+7){display:none}}
 
-html[data-theme="light"] footer.site-footer.pf{
-  background:radial-gradient(700px 320px at 8% 0%,rgba(197,161,92,.45),transparent 70%),radial-gradient(640px 320px at 95% 10%,rgba(236,72,153,.40),transparent 70%),
-    radial-gradient(600px 300px at 55% 110%,rgba(245,158,11,.30),transparent 70%),linear-gradient(135deg,#67511e 0%,#a38540 48%,#be9943 100%)!important;
-  color:#faf6ed!important;border-top:0!important;box-shadow:none!important}
-html[data-theme="light"] footer.site-footer .pf-aurora,html[data-theme="light"] footer.site-footer .pf-grain{opacity:.35}
-html[data-theme="light"] footer.site-footer h4{color:#fff!important;position:relative;padding-bottom:10px}
-html[data-theme="light"] footer.site-footer h4::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;border-radius:9px;background:linear-gradient(90deg,#fbbf24,#f472b6)}
-html[data-theme="light"] footer.site-footer p,
-html[data-theme="light"] footer.site-footer small,
-html[data-theme="light"] footer.site-footer .pf-legal,
-html[data-theme="light"] footer.site-footer .pf-legal span{color:#f7f1e3!important}
-html[data-theme="light"] footer.site-footer #fb,html[data-theme="light"] footer.site-footer .pf-brand-lock b{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-theme="light"] footer.site-footer .pf-links a,html[data-theme="light"] footer.site-footer .pf-legal a{color:#faf6ed!important;transition:color .2s,transform .2s}
-html[data-theme="light"] footer.site-footer .pf-links a:hover,html[data-theme="light"] footer.site-footer .pf-legal a:hover{color:#fde68a!important;transform:translateX(4px)}
-html[data-theme="light"] footer.site-footer .pf-subjects a{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:99px}
-html[data-theme="light"] footer.site-footer .pf-subjects a:hover{background:rgba(255,255,255,.28)!important}
-html[data-theme="light"] footer.site-footer .footer-social{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
-html[data-theme="light"] footer.site-footer .footer-social svg{fill:#fff}
-html[data-theme="light"] footer.site-footer .pf-top{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;color:#1b140c!important;border:0!important}
-html[data-theme="light"] footer.site-footer .pf-bottom{border-top:1px solid rgba(255,255,255,.22)!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ================================================================= 7. ABOUT: creator portraits (Light) */
 #app .creator-avatar-ring{position:relative!important;isolation:isolate}
@@ -1084,20 +1075,14 @@ html[data-theme="light"] #app .about-grid>.card:nth-child(4n+3) .about-icon{back
 html[data-theme="light"] #app .about-grid>.card:nth-child(4n+4) .about-icon{background:linear-gradient(135deg,#f59e0b,#ef4444)!important}
 
 /* footer: glass cards on the deep gradient, all text readable */
-html[data-theme="light"] footer.site-footer.pf :is(.pf-brand,.pf-col){
-  background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.26)!important;
-  box-shadow:0 18px 40px -22px rgba(52,41,16,.7)!important;backdrop-filter:none!important}
-html[data-theme="light"] footer.site-footer.pf .pf-brand-lock small{color:#f2e9d3!important}
-html[data-theme="light"] footer.site-footer.pf .pf-credit,
-html[data-theme="light"] footer.site-footer.pf .pf-credit span,
-html[data-theme="light"] footer.site-footer.pf #ft,
-html[data-theme="light"] footer.site-footer.pf #footerTagline{color:#fbf8f2!important}
-html[data-theme="light"] footer.site-footer.pf .pf-links a{color:#fcfaf4!important}
-html[data-theme="light"] footer.site-footer.pf h4{color:#fff!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col h4::before,
-html[data-theme="light"] footer.site-footer.pf .pf-col h4 i{background:#fbbf24!important}
-html[data-theme="light"] footer.site-footer.pf .footer-social span{color:#fff!important}
-html[data-theme="light"] footer.site-footer.pf .pf-top{box-shadow:0 12px 24px -10px rgba(236,72,153,.8)!important}
+
+
+
+
+
+
+
+
 
 /* nav is portalled out of <header>: style the tiles directly */
 html[data-theme="light"] #nav a.menu-tile{
@@ -1117,7 +1102,7 @@ html[data-theme="light"] body #nav a.menu-tile.on :is(b,strong,small,span,svg,em
 
 /* ================================================================= 10. v18: instant sections (no waiting on scroll reveal), darker Dark theme */
 /* v22: light scroll-reveal animations are active again (they run only when the block is near the viewport) */
-html[data-theme="light"] .footer-formula-motion,html[data-theme="light"] .site-footer{content-visibility:visible!important}
+html[data-theme="light"] .footer-formula-motion{content-visibility:visible!important}
 html[data-theme="light"] #app,html[data-theme="light"] #app *{content-visibility:visible}
 html[data-theme="light"] #app .card::before{transition:none}
 
@@ -1501,8 +1486,8 @@ html[data-theme="purple"] .bottom-nav a.on .bottom-nav-icon,html[data-theme="pur
 html[data-theme="purple"] .horizon{background:radial-gradient(75% 75% at 50% 125%,rgba(207,171,88,.24),rgba(131,106,47,.10) 42%,transparent 74%)!important}
 html[data-theme="purple"] .horizon .hl{background:linear-gradient(90deg,transparent,#eee1c4,transparent)!important;box-shadow:0 0 24px 5px rgba(216,188,122,.23)!important}
 html[data-theme="purple"] #stars{opacity:.52!important}
-html[data-theme="purple"] .site-footer{background:linear-gradient(180deg,rgba(21,17,9,.92),rgba(12,10,6,.98))!important;border-top-color:rgba(238,225,196,.15)!important}
-html[data-theme="purple"] .site-footer :is(a,p,small){color:#d5cfc1}
+
+
 html[data-theme="purple"] :focus-visible{outline-color:#eee1c4!important}
 
 /* ── Theme selector: true three-choice layout with live visual samples ── */
@@ -1665,8 +1650,8 @@ html[data-theme="purple"] #app :is(.px-note,.px-pref-section p,.px-pref-label,.p
 html[data-theme="purple"] #app h1,html[data-theme="purple"] #app h2,html[data-theme="purple"] #app h3{color:#fcfaf4}
 html[data-theme="purple"] .bottom-nav a.on,html[data-theme="purple"] .bottom-nav a[aria-current]{color:#fdfcfa!important;background:linear-gradient(135deg,rgba(228,208,161,.25),rgba(207,171,88,.17))!important;border:1px solid rgba(240,230,205,.29)!important;box-shadow:inset 0 1px rgba(255,255,255,.10),0 0 22px rgba(216,188,122,.15)!important}
 html[data-theme="purple"] .bottom-nav a.on .bottom-nav-icon,html[data-theme="purple"] .bottom-nav a[aria-current] .bottom-nav-icon{color:#f5eede!important}
-html[data-theme="purple"] .site-footer{background:linear-gradient(180deg,rgba(30,25,13,.90),rgba(11,9,4,.98))!important;border-top-color:rgba(238,225,196,.17)!important}
-html[data-theme="purple"] .site-footer :is(a,p,small){color:#dcd6c8}
+
+
 html[data-theme="purple"] :focus-visible{outline-color:#efe4ca!important}
 
 /* ── Remove leftover blue from every primary and secondary home action ── */
@@ -2272,7 +2257,7 @@ html[data-theme="purple"] .horizon,
 html[data-theme="purple"] .horizon *{display:none!important;visibility:hidden!important;opacity:0!important;animation:none!important}
 html[data-theme="purple"] #app,
 html[data-theme="purple"] header,
-html[data-theme="purple"] footer{position:relative;z-index:2}
+html[data-theme="purple"] footer:not(.site-footer){position:relative;z-index:2}
 html[data-theme="purple"] #app :is(.card,.launch-feature-card,.launch-tool,.launch-subject-card,.stage-premium-card,.feature-premium-card,.subj-card,.graph-card,.lab-sim-card,.home-stat-card,.discovery-motion-card,.road-flow-card,.px-panel,.px-pref-section,.hub-extra-tools,.study-panel,.profile-head,.px-power-card,.brain-sprint-shell,.brain-sprint-play){
   background:linear-gradient(145deg,rgba(255,255,255,.085),transparent 44%),linear-gradient(145deg,rgba(53,48,35,.76),rgba(26,23,14,.78))!important;
   border-color:rgba(237,227,205,.23)!important;
@@ -2389,7 +2374,7 @@ html[data-theme="dark"] .cl-decor .cl-di{
   filter:blur(calc(var(--bl,0px)*.55)) saturate(1.1)!important;
 }
 html[data-theme="dark"] .cl-decor .cl-dots{background-image:radial-gradient(rgba(188,152,69,.10) 1.2px,transparent 1.6px)!important}
-html[data-theme="dark"] .pf-deco span{--c:#bc9845!important;color:#bc9845!important}
+
 html[data-theme="dark"] #intro .layer :is(.t,.t.c-a,.t.c-t){color:#bc9845!important}
 html[data-theme="dark"] #intro .t svg{filter:drop-shadow(0 0 7px rgba(188,152,69,.55))!important}
 @media(max-width:700px){html[data-theme="dark"] .cl-decor .cl-di{opacity:.17!important}}
@@ -2441,13 +2426,8 @@ html[data-theme="purple"].cl-scrolling #app::before{animation-play-state:paused}
 @media(max-width:760px),(prefers-reduced-motion:reduce){html[data-theme="purple"] #app::before{animation:none;opacity:.5}}
 
 /* Remove every space-like decoration in Purple. */
-html[data-theme="purple"] #stars,
-html[data-theme="purple"] .horizon,
-html[data-theme="purple"] .horizon *,
-html[data-theme="purple"] .cl-decor,
-html[data-theme="purple"] .pf-deco,
-html[data-theme="purple"] .footer-formula-orbits{display:none!important;visibility:hidden!important;animation:none!important}
-html[data-theme="purple"] #app,html[data-theme="purple"] header,html[data-theme="purple"] footer{position:relative;z-index:2}
+html[data-theme="purple"] #stars,html[data-theme="purple"] .horizon,html[data-theme="purple"] .horizon *,html[data-theme="purple"] .cl-decor,html[data-theme="purple"] .footer-formula-orbits{display:none!important;visibility:hidden!important;animation:none!important}
+html[data-theme="purple"] #app,html[data-theme="purple"] header,html[data-theme="purple"] footer:not(.site-footer){position:relative;z-index:2}
 
 
 /* Glass UI: satin panels, champagne hairline, amethyst buttons. */
@@ -2708,11 +2688,7 @@ html[data-theme="light"] body::after{display:none!important;content:none!importa
 html[data-theme="light"] #app::before,
 html[data-theme="light"] #app::after{display:none!important}
 /* Remove the "circus": glow layers, orbs, horizon, stars, scattered coloured doodles. */
-html[data-theme="light"] #stars,
-html[data-theme="light"] .horizon,
-html[data-theme="light"] .horizon *,
-html[data-theme="light"] .footer-formula-orbits,
-html[data-theme="light"] .pf-deco{display:none!important}
+html[data-theme="light"] #stars,html[data-theme="light"] .horizon,html[data-theme="light"] .horizon *,html[data-theme="light"] .footer-formula-orbits{display:none!important}
 html[data-theme="light"] #clDecor,
 html[data-theme="light"] .cl-decor{opacity:.5!important;filter:grayscale(1) contrast(.9)!important}
 html[data-theme="light"] #clDecor *,
@@ -2795,9 +2771,7 @@ html[data-theme="purple"] body::before{
 }
 html[data-theme="purple"] body::after{display:none!important;content:none!important;animation:none!important}
 html[data-theme="purple"] #app::before,html[data-theme="purple"] #app::after{display:none!important;animation:none!important}
-html[data-theme="purple"] #stars,html[data-theme="purple"] .horizon,html[data-theme="purple"] .horizon *,
-html[data-theme="purple"] #clDecor,html[data-theme="purple"] .cl-decor,html[data-theme="purple"] .pf-deco,
-html[data-theme="purple"] .footer-formula-orbits{display:none!important}
+html[data-theme="purple"] #stars,html[data-theme="purple"] .horizon,html[data-theme="purple"] .horizon *,html[data-theme="purple"] #clDecor,html[data-theme="purple"] .cl-decor,html[data-theme="purple"] .footer-formula-orbits{display:none!important}
 
 /* Panels: dark glass with a hairline violet edge. Depth comes from black shadow, not glow. */
 html[data-theme="purple"] #app :is(.card,.launch-feature-card,.launch-tool,.launch-subject-card,.subj-card,.stage-premium-card,.feature-premium-card,.gdeck-card,.lab-sim-card,.graph-card,.ga-game-card,.hub-launch-tile,.home-stat-card,.discovery-motion-card,.road-flow-card,.px-panel,.px-pref-section,.study-panel,.profile-head,.px-power-card,.hub-extra-tools,.home-lab-card,.motivation-card,.ayat-hadith-card,.tk-card,.brain-sprint-shell){
@@ -2933,8 +2907,8 @@ html[data-theme="purple"] #app :is(.launch-feature-card,.launch-tool,.subj-card,
 html[data-theme="purple"] #app :is(.launch-feature-card,.launch-tool,.subj-card,.stage-premium-card,.feature-premium-card,.gdeck-card,.hub-launch-tile)::after{
   box-shadow:none!important;opacity:0!important;background:none!important;
 }
-html[data-theme="purple"] footer,html[data-theme="purple"] .site-footer{background:rgba(11,9,4,.72)!important;border-top:1px solid var(--sp-edge)!important}
-html[data-theme="purple"] footer :is(i,.dot){box-shadow:none!important}
+html[data-theme="purple"] footer:not(.site-footer){background:rgba(11,9,4,.72)!important;border-top:1px solid var(--sp-edge)!important}
+html[data-theme="purple"] footer:not(.site-footer) :is(i,.dot){box-shadow:none!important}
 
 /* ═════════════ 7 · small fixes ═════════════ */
 #app .launch-feature-card>.launch-feature-tag{position:absolute!important;top:18px!important;right:18px!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important}
@@ -3431,10 +3405,9 @@ html[data-theme="light"] body::after{
   background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.66),transparent 55%);
   opacity:.82!important;animation:none!important;
 }
-html[data-theme="light"] #stars,html[data-theme="light"] .horizon,html[data-theme="light"] .horizon *,
-html[data-theme="light"] #clDecor,html[data-theme="light"] .cl-decor,html[data-theme="light"] .pf-deco{display:none!important}
+html[data-theme="light"] #stars,html[data-theme="light"] .horizon,html[data-theme="light"] .horizon *,html[data-theme="light"] #clDecor,html[data-theme="light"] .cl-decor{display:none!important}
 html[data-theme="light"] #app{position:relative;z-index:1}
-html[data-theme="light"] body>header,html[data-theme="light"] .bottom-nav,html[data-theme="light"] .site-footer{position:relative;z-index:2}
+html[data-theme="light"] body>header,html[data-theme="light"] .bottom-nav{position:relative;z-index:2}
 html[data-theme="light"] #app :is(.card,.launch-feature-card,.launch-tool,.stage-premium-card,.feature-premium-card,.home-stat-card,.discovery-motion-card){
   background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(251,250,249,.97))!important;
   border-color:rgba(110,117,128,.14)!important;
@@ -3489,9 +3462,7 @@ html[data-theme="purple"] body{
 }
 html[data-theme="purple"] body::before,html[data-theme="purple"] body::after,
 html[data-theme="purple"] #app::before,html[data-theme="purple"] #app::after{content:none!important;display:none!important;animation:none!important;filter:none!important}
-html[data-theme="purple"] #stars,html[data-theme="purple"] .horizon,html[data-theme="purple"] .horizon *,
-html[data-theme="purple"] #clDecor,html[data-theme="purple"] .cl-decor,html[data-theme="purple"] .pf-deco,
-html[data-theme="purple"] .footer-formula-orbits{display:none!important;opacity:0!important}
+html[data-theme="purple"] #stars,html[data-theme="purple"] .horizon,html[data-theme="purple"] .horizon *,html[data-theme="purple"] #clDecor,html[data-theme="purple"] .cl-decor,html[data-theme="purple"] .footer-formula-orbits{display:none!important;opacity:0!important}
 html[data-theme="purple"] body>header,html[data-theme="purple"] header,html[data-theme="purple"] .bottom-nav{
   background:#2d281c!important;border-color:#4c4638!important;box-shadow:0 12px 28px -20px rgba(0,0,0,.8)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
@@ -3713,14 +3684,14 @@ html[data-theme="light"] body{
 html[data-theme="light"] body::before{opacity:.68!important;background-image:radial-gradient(circle,rgba(96,92,83,.2) 1.1px,transparent 1.5px),linear-gradient(135deg,transparent 0 46%,rgba(88,85,77,.055) 46.2% 46.55%,transparent 46.8% 100%)!important;background-size:21px 21px,180px 180px!important}
 html[data-theme="light"] #clDecor .cl-blob{filter:grayscale(1)!important;opacity:.14!important}
 html[data-theme="light"] #clDecor .cl-di{--c:#77818d!important;color:#77818d!important;opacity:.18!important;filter:grayscale(1)!important}
-html[data-theme="light"] footer.site-footer{position:relative!important;overflow:hidden!important;background:linear-gradient(145deg,#f5f5f3,#eeece9 55%,#f9f8f7)!important;border-top:1px solid #dddbd6!important;color:#4a4538!important;box-shadow:0 -18px 38px -32px rgba(47,43,33,.22)!important}
-html[data-theme="light"] footer.site-footer :is(h2,h3,h4,b,strong){color:#342f24!important}
-html[data-theme="light"] footer.site-footer :is(a,p,small,li,span){color:#6f695c!important}
-html[data-theme="light"] footer.site-footer a:hover{color:#342f24!important}
-html[data-theme="light"] footer.site-footer .pf-deco{display:block!important;position:absolute!important;inset:0!important;opacity:.52!important;pointer-events:none!important}
-html[data-theme="light"] footer.site-footer .pf-deco span{--c:#7c8793!important;color:#7c8793!important;opacity:.22!important}
-html[data-theme="light"] footer.site-footer .pf-deco svg{filter:grayscale(1)!important}
-html[data-theme="light"] footer.site-footer .pf-rainbow{display:none!important}
+
+
+
+
+
+
+
+
 
 /* ── Dark: reduce the number and size of science icons on small screens ── */
 @media(max-width:700px){
@@ -3749,8 +3720,8 @@ html[data-theme="purple"] #app .hub-home-spotlight-kicker{color:#b5ae9f!importan
 html[data-theme="purple"] #app .hub-home-spotlight-cta{background:#413d33!important;color:#f6f4ef!important;box-shadow:none!important}
 html[data-theme="purple"] #app .hub-home-spotlight-tags i{background:#232019!important;border-color:#403c33!important;color:#cdc8bc!important}
 html[data-theme="purple"] #app .ga-game-card{background:linear-gradient(145deg,#201d17,#15130f)!important}
-html[data-theme="purple"] .site-footer{background:linear-gradient(180deg,#14120e,#0a0907)!important;border-top-color:#343129!important}
-html[data-theme="purple"] .site-footer :is(a,p,small){color:#c8c3b9!important}
+
+
 html[data-theme="purple"] #stars{opacity:.12!important}
 html[data-theme="purple"] .horizon{opacity:.08!important}
 html[data-theme="purple"] :focus-visible{outline-color:#b5ae9f!important}
@@ -3841,9 +3812,9 @@ html[data-theme="purple"] .px-theme-violet[aria-pressed="true"]{border-color:#7c
 
 /* Light: sharpen the grayscale architectural backdrop and keep it colour-neutral. */
 html[data-theme="light"] body{background-color:#faf9f7!important;background-image:radial-gradient(ellipse at 14% 9%,#fff 0,transparent 30%),radial-gradient(ellipse at 88% 28%,rgba(204,202,196,.3),transparent 29%),repeating-linear-gradient(0deg,rgba(59,56,47,.035) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(59,56,47,.03) 0 1px,transparent 1px 32px),linear-gradient(145deg,#fff,#f2f1ef 58%,#fcfbfa)!important}
-html[data-theme="light"] footer.site-footer{background:linear-gradient(145deg,#f1f0ed,#e7e5e1 52%,#f7f6f5)!important}
-html[data-theme="light"] footer.site-footer .pf-deco{opacity:.66!important}
-html[data-theme="light"] footer.site-footer .pf-deco span{opacity:.3!important}
+
+
+
 
 /* Violet is almost-black first, charcoal-violet second; remove the blue cast and excess glow. */
 html[data-theme="purple"]{--bg:#070605!important;--p:#928c7e!important;--s:#b9b5ac!important;--a:#c7c4bc!important;--glow:transparent!important;background:#070605!important}
@@ -4092,7 +4063,7 @@ html[data-theme="light"] body::after{
     radial-gradient(ellipse at 22% 28%,rgba(255,255,255,.8),transparent 45%);
 }
 html[data-theme="light"] #app{position:relative;z-index:1}
-html[data-theme="light"] body>header,html[data-theme="light"] .bottom-nav,html[data-theme="light"] .site-footer{position:relative;z-index:2}
+html[data-theme="light"] body>header,html[data-theme="light"] .bottom-nav{position:relative;z-index:2}
 
 /* Stronger colour in the Violet theme swatch preview (the live palette remains unchanged). */
 .px-theme-violet .px-theme-preview{
@@ -4186,11 +4157,7 @@ html[data-theme="purple"] body::after{
     linear-gradient(0deg,transparent 0 13%,rgba(208,198,173,.035) 13.05% 13.13%,transparent 13.2% 87%,rgba(208,198,173,.03) 87.05% 87.13%,transparent 87.2%),
     radial-gradient(ellipse at 50% 50%,transparent 28%,rgba(0,0,0,.25) 100%);
 }
-html[data-theme="purple"] #app,
-html[data-theme="purple"] body>header,
-html[data-theme="purple"] header,
-html[data-theme="purple"] .bottom-nav,
-html[data-theme="purple"] footer.site-footer{position:relative;z-index:2}
+html[data-theme="purple"] #app,html[data-theme="purple"] body>header,html[data-theme="purple"] header,html[data-theme="purple"] .bottom-nav{position:relative;z-index:2}
 html[data-theme="purple"] #app::before,
 html[data-theme="purple"] #app::after{pointer-events:none}
 
@@ -4251,10 +4218,7 @@ html[data-theme="light"] body::after{
     linear-gradient(150deg,transparent 0 61%,rgba(170,165,154,.11) 61.1% 61.22%,transparent 61.35%),
     radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.85),transparent 55%);
 }
-html[data-theme="light"] #app,
-html[data-theme="light"] header,
-html[data-theme="light"] footer.site-footer,
-html[data-theme="light"] .bottom-nav{position:relative;z-index:2}
+html[data-theme="light"] #app,html[data-theme="light"] header,html[data-theme="light"] .bottom-nav{position:relative;z-index:2}
 html[data-theme="purple"] body{
   background-color:#080603!important;
   background-image:
@@ -5332,33 +5296,33 @@ html[data-theme="purple"] #app .creator-profile-meta span{color:#eee5cf!importan
  #app .ayat-hadith-section .ah-card-footer{margin-top:9px!important}}
 
 /* FOOTER ACCENT BAR + FORMULA STRIP: one theme colour only. */
-footer.site-footer .pf-rainbow{height:3px!important;background:#bb963f!important;box-shadow:0 0 12px rgba(187,150,63,.22)!important}
+
 .footer-formula-motion{border-top:1px solid rgba(187,150,63,.18)!important;border-bottom:1px solid rgba(187,150,63,.18)!important;background:linear-gradient(180deg,rgba(251,249,243,.98),#fff)!important}
 .footer-formula-track span{color:#bb963f!important;border-color:rgba(187,150,63,.22)!important;background:rgba(255,255,255,.72)!important;box-shadow:none!important}
 .footer-formula-track i,.footer-formula-caption,.footer-formula-dot{color:#bb963f!important}
 .footer-formula-dot{background:#bb963f!important;box-shadow:0 0 8px rgba(187,150,63,.25)!important}
-html[data-theme="dark"] footer.site-footer .pf-rainbow{background:#75d8f4!important;box-shadow:0 0 13px rgba(117,216,244,.26)!important}
+
 html[data-theme="dark"] .footer-formula-motion{border-color:rgba(117,216,244,.22)!important;background:linear-gradient(180deg,rgba(38,30,13,.9),rgba(16,13,5,.98))!important}
 html[data-theme="dark"] .footer-formula-track span{color:#ecddbc!important;border-color:rgba(117,216,244,.24)!important;background:rgba(46,37,15,.62)!important}
 html[data-theme="dark"] .footer-formula-track i,html[data-theme="dark"] .footer-formula-caption{color:#75d8f4!important}
 html[data-theme="dark"] .footer-formula-dot{background:#75d8f4!important;box-shadow:0 0 9px rgba(117,216,244,.35)!important}
 
 /* VIOLET FOOTER: replace leftover cyan/blue accents throughout the footer with violet only. */
-html[data-theme="purple"] footer.site-footer.pf{--footer-accent:#e4d0a1!important;background:linear-gradient(180deg,#2e2614 0%,#171309 100%)!important;border-top:1px solid rgba(228,208,161,.32)!important;color:#f7f2e5!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-rainbow{background:#e4d0a1!important;box-shadow:0 0 14px rgba(228,208,161,.38)!important}
-html[data-theme="purple"] footer.site-footer.pf :is(.pf-brand,.pf-col){border-color:rgba(228,208,161,.22)!important;background:linear-gradient(145deg,rgba(61,53,35,.78),rgba(29,24,12,.88))!important;box-shadow:inset 0 1px rgba(255,255,255,.045)!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-brand::before,html[data-theme="purple"] footer.site-footer.pf .pf-col::before{background:radial-gradient(circle at top right,rgba(228,208,161,.13),transparent 72%)!important}
-html[data-theme="purple"] footer.site-footer.pf :is(.pf-brand-lock b,.pf-brand-lock small,#footerTagline,.pf-credit,.pf-col h4,.pf-links a,.pf-legal,.pf-legal span,.pf-legal a,.footer-social span){color:#f6f0e1!important;-webkit-text-fill-color:#f6f0e1!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-col h4{color:#f3ead5!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-col h4::before{background:#e4d0a1!important;box-shadow:0 0 10px rgba(228,208,161,.34)!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-links a:hover,html[data-theme="purple"] footer.site-footer.pf .pf-legal a:hover{color:#fff!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-subjects a{color:#f6f0e1!important;border-color:rgba(228,208,161,.3)!important;background:rgba(155,135,89,.16)!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-subjects .sd{background:#e4d0a1!important;box-shadow:0 0 8px rgba(228,208,161,.32)!important}
-html[data-theme="purple"] footer.site-footer.pf #footerSocials .footer-social{border-color:rgba(228,208,161,.36)!important;background:linear-gradient(135deg,rgba(135,118,78,.5),rgba(55,46,24,.88))!important;color:#faf7ef!important}
-html[data-theme="purple"] footer.site-footer.pf #footerSocials .footer-social svg{fill:#faf7ef!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-bottom{border-top-color:rgba(228,208,161,.24)!important;color:#e7dec8!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-bottom .dot{background:#e4d0a1!important;box-shadow:0 0 8px rgba(228,208,161,.28)!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-top{color:#fcf9f3!important;border:1px solid rgba(238,225,196,.38)!important;background:linear-gradient(135deg,#a18b59,#5e5132)!important;box-shadow:0 8px 22px rgba(49,40,20,.36)!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 html[data-theme="purple"] .footer-formula-motion{border-color:rgba(228,208,161,.25)!important;background:linear-gradient(180deg,rgba(46,38,20,.96),rgba(20,17,9,.99))!important}
 html[data-theme="purple"] .footer-formula-track span{color:#f6efde!important;border-color:rgba(228,208,161,.28)!important;background:rgba(78,68,44,.46)!important}
 html[data-theme="purple"] .footer-formula-track i,html[data-theme="purple"] .footer-formula-caption{color:#ecdebd!important}
@@ -5397,95 +5361,42 @@ html[data-theme="purple"] body #app .creator-team-section{background:radial-grad
 html[data-theme="dark"] body #app .creator-team-section{background:linear-gradient(145deg,rgba(46,39,24,.94),rgba(26,21,11,.97))!important;border-color:rgba(167,144,92,.32)!important}
 
 /* Keep the daylight footer line visible and blue, never rainbow-coloured. */
-html[data-theme="light"] footer.site-footer.pf .pf-rainbow{display:block!important;visibility:visible!important;background:#bb963f!important;box-shadow:0 0 12px rgba(187,150,63,.22)!important}
+
 html[data-theme="light"] .footer-formula-motion{border-color:rgba(187,150,63,.18)!important;background:linear-gradient(180deg,#fcfaf4,#fff)!important}
 html[data-theme="light"] .footer-formula-track span{color:#bb963f!important;border-color:rgba(187,150,63,.22)!important;background:rgba(255,255,255,.82)!important}
 html[data-theme="light"] .footer-formula-track i,html[data-theme="light"] .footer-formula-caption{color:#bb963f!important}
-html[data-theme="purple"] footer.site-footer.pf :is(#ft,.pf-credit span,.pf-bottom a){color:#f6f0e1!important}
+
 
 /* ==== premium-polish-v12.css ==== */
 /* Golden Snitch v16 — quieter, icon-led Light footer and robust home rendering recovery. */
-html[data-theme="light"] footer.site-footer.pf{
-  position:relative!important;overflow:hidden!important;
-  background:linear-gradient(180deg,#fdfcf9 0%,#faf8f3 100%)!important;
-  border-top:1px solid rgba(130,109,59,.18)!important;
-  color:#574b2f!important;box-shadow:0 -16px 42px -34px rgba(119,98,51,.18)!important;
-}
-html[data-theme="light"] footer.site-footer.pf::before{
-  height:2px!important;opacity:1!important;animation:none!important;
-  background:linear-gradient(90deg,transparent 0%,#e5dabf 16%,#a58a4c 50%,#e5dabf 84%,transparent 100%)!important;
-  background-size:100% 100%!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-aurora{
-  opacity:1!important;background:radial-gradient(70% 65% at 12% 0%,rgba(172,148,91,.075),transparent 72%),radial-gradient(55% 55% at 92% 8%,rgba(172,148,91,.045),transparent 74%),linear-gradient(180deg,transparent,#fbf9f4 100%)!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-grain{
-  opacity:.18!important;background-image:radial-gradient(rgba(142,121,70,.16) .7px,transparent 1px)!important;background-size:24px 24px!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-brand,
-html[data-theme="light"] footer.site-footer.pf .pf-col{
-  border:1px solid rgba(142,121,72,.16)!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(253,251,248,.82))!important;
-  box-shadow:0 10px 28px rgba(106,88,48,.045),inset 0 1px rgba(255,255,255,.9)!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-brand::before,
-html[data-theme="light"] footer.site-footer.pf .pf-col::before{background:radial-gradient(circle at top right,rgba(167,143,86,.07),transparent 70%)!important}
-html[data-theme="light"] footer.site-footer.pf .pf-brand-lock b{color:#4e4122!important;-webkit-text-fill-color:#4e4122!important}
-html[data-theme="light"] footer.site-footer.pf .pf-brand-lock small,
-html[data-theme="light"] footer.site-footer.pf #footerTagline{color:#80714d!important;-webkit-text-fill-color:#80714d!important}
-html[data-theme="light"] footer.site-footer.pf .pf-credit{color:#80755b!important}
-html[data-theme="light"] footer.site-footer.pf .pf-subjects a{
-  color:#7f6c3f!important;border:1px solid rgba(142,121,72,.2)!important;
-  background:linear-gradient(145deg,#fff,#faf8f3)!important;box-shadow:inset 0 1px rgba(255,255,255,.9)!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-subjects a:hover{border-color:rgba(146,121,64,.42)!important;background:#fff!important}
-html[data-theme="light"] footer.site-footer.pf .pf-subjects .sd{color:#9c834a!important;background:none!important;box-shadow:none!important}
-html[data-theme="light"] footer.site-footer.pf #footerSocials .footer-social{
-  color:#7f6c3f!important;border:1px solid rgba(142,121,72,.22)!important;
-  background:linear-gradient(145deg,#fff,#fbf8f3)!important;box-shadow:0 7px 20px rgba(106,88,48,.05)!important;
-}
-html[data-theme="light"] footer.site-footer.pf #footerSocials .footer-social svg{fill:#9c834a!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col h4{
-  display:flex!important;align-items:center!important;gap:9px!important;
-  color:#766336!important;font-size:10px!important;letter-spacing:.14em!important;
-  margin:2px 0 13px!important;padding:0!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-col h4::before,
-html[data-theme="light"] footer.site-footer.pf .pf-col h4::after{content:none!important;display:none!important}
-html[data-theme="light"] footer.site-footer.pf .pf-heading-icon{
-  display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;
-  fill:none!important;stroke:#9c834a!important;stroke-width:1.55!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;
-  padding:5px!important;box-sizing:content-box!important;border-radius:9px!important;
-  background:linear-gradient(145deg,#f8f5ec,#fdfcfa)!important;
-  border:1px solid rgba(142,121,72,.16)!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-links{gap:4px!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col a{
-  display:flex!important;align-items:center!important;gap:8px!important;
-  padding:5px 0!important;color:#605438!important;font-size:12.5px!important;
-  line-height:1.5!important;transition:color .16s,transform .16s!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-col a::before{content:none!important;display:none!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col a:hover{color:#725b27!important;transform:translateX(2px)!important}
-html[data-theme="light"] footer.site-footer.pf .pf-link-icon{
-  display:block!important;width:15px!important;height:15px!important;flex:0 0 15px!important;
-  fill:none!important;stroke:#a99a76!important;stroke-width:1.55!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;opacity:.9!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom{
-  border-top:1px solid rgba(142,121,72,.16)!important;color:#8a7f67!important;
-}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom .dot{background:#bdad89!important;box-shadow:none!important}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom a{color:#7f6c3f!important}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom a:hover{color:#5b4a23!important}
-html[data-theme="light"] footer.site-footer.pf button.pf-top{
-  color:#7f6c3f!important;border:1px solid rgba(142,121,72,.23)!important;
-  background:linear-gradient(145deg,#fff,#f9f6ef)!important;box-shadow:0 7px 18px rgba(106,88,48,.06)!important;
-}
-html[data-theme="light"] footer.site-footer.pf button.pf-top::after{
-  color:#1b140c!important;background:linear-gradient(145deg,#a28b57,#826d3b)!important;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* The formula strip above the footer stays within the same restrained blue family. */
 html[data-theme="light"] .footer-formula-motion{
   border-top:1px solid rgba(142,121,72,.14)!important;border-bottom:1px solid rgba(142,121,72,.14)!important;
@@ -5499,135 +5410,78 @@ html[data-theme="light"] .footer-formula-track i,
 html[data-theme="light"] .footer-formula-caption{color:#9c8e6c!important}
 html[data-theme="light"] .footer-formula-dot{background:#a48f5c!important;box-shadow:none!important}
 /* Ensure no legacy orange, pink, purple or green accent survives in Light footer elements. */
-html[data-theme="light"] footer.site-footer.pf :is(.pf-col h4::before,.pf-col h4::after,.pf-bottom .dot,.pf-subjects .sd){filter:none!important}
+
 
 /* Theme-coloured footer top edge — no multicolour sweep in any theme. */
-html[data-theme="dark"] footer.site-footer.pf::before{
-  height:2px!important;opacity:1!important;animation:none!important;
-  background:linear-gradient(90deg,transparent,#75d8f4 18%,#75d8f4 82%,transparent)!important;
-  background-size:100% 100%!important;
-}
-html[data-theme="purple"] footer.site-footer.pf::before{
-  height:2px!important;opacity:1!important;animation:none!important;
-  background:linear-gradient(90deg,transparent,#e4d0a1 18%,#e4d0a1 82%,transparent)!important;
-  background-size:100% 100%!important;
-}
+
+
 /* Subject symbols replace the old coloured dots and stay legible in every theme. */
-footer.site-footer.pf .pf-subjects .sd{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:16px!important;height:16px!important;flex:0 0 16px!important;
-  border-radius:0!important;background:none!important;box-shadow:none!important;
-  font:700 14px/1 "Hind Siliguri",Manrope,sans-serif!important;font-style:normal!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-subjects .sd{color:#75d8f4!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-subjects .sd{color:#e4d0a1!important}
-html[data-theme="light"] footer.site-footer.pf .pf-subjects .sd{color:#9c834a!important}
+
+
+
+
 
 /* =====================================================================
    v17 — Footer: one shared, theme-independent layout + per-theme colours.
    Fixes: oversized/misplaced SVG icons and broken text wrapping in Dark &
    Purple, white-on-light text in Light, and the Daily Challenges icon.
    ===================================================================== */
-footer.site-footer.pf .pf-col h4{
-  display:flex!important;align-items:center!important;gap:10px!important;
-  margin:2px 0 14px!important;padding:0!important;line-height:1.25!important;
-  white-space:normal!important;text-align:left!important;
-}
-footer.site-footer.pf .pf-col h4::before,
-footer.site-footer.pf .pf-col h4::after{content:none!important;display:none!important}
-footer.site-footer.pf .pf-col h4 span{min-width:0!important;overflow-wrap:normal!important;word-break:normal!important}
-footer.site-footer.pf .pf-heading-icon{
-  display:block!important;width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important;
-  flex:0 0 19px!important;box-sizing:content-box!important;padding:5px!important;margin:0!important;
-  fill:none!important;stroke:currentColor!important;stroke-width:1.55!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;border-radius:9px!important;
-}
-footer.site-footer.pf .pf-col .pf-links{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important}
-footer.site-footer.pf .pf-col .pf-links a,
-footer.site-footer.pf .pf-col a{
-  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;
-  padding:5px 0!important;text-align:left!important;white-space:normal!important;
-  overflow-wrap:normal!important;word-break:normal!important;line-height:1.45!important;
-}
-footer.site-footer.pf .pf-col a::before,
-footer.site-footer.pf .pf-col a::after{content:none!important;display:none!important;width:0!important;margin:0!important}
-footer.site-footer.pf .pf-link-icon{
-  display:block!important;width:15px!important;height:15px!important;min-width:15px!important;max-width:15px!important;
-  flex:0 0 15px!important;margin:0!important;padding:0!important;
-  fill:none!important;stroke:currentColor!important;stroke-width:1.55!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;opacity:.92!important;
-}
-footer.site-footer.pf #pfInstallLi{display:block!important}
-footer.site-footer.pf #pfInstallLi[hidden]{display:none!important}
-footer.site-footer.pf .pf-subjects a{display:inline-flex!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
-footer.site-footer.pf #footerSocials .footer-social{display:inline-flex!important;align-items:center!important;gap:10px!important}
-footer.site-footer.pf #footerSocials .footer-social svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
-footer.site-footer.pf .pf-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:14px!important}
-footer.site-footer.pf .pf-legal{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important}
-footer.site-footer.pf .pf-legal > span{display:inline-flex!important;gap:4px!important;white-space:nowrap!important}
-footer.site-footer.pf .pf-legal .dot{display:inline-block!important;width:5px!important;height:5px!important;flex:0 0 5px!important;border-radius:50%!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ---------- Dark (cyan) ---------- */
-html[data-theme="dark"] footer.site-footer.pf .pf-col h4,
-html[data-theme="dark"] footer.site-footer.pf .pf-col h4 span{color:#efe3c7!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-heading-icon{
-  color:#75d8f4!important;background:linear-gradient(145deg,rgba(117,216,244,.16),rgba(117,216,244,.05))!important;
-  border:1px solid rgba(117,216,244,.24)!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-col a{color:#dfdad0!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-col a:hover{color:#fff!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-link-icon{color:#75d8f4!important}
-html[data-theme="dark"] footer.site-footer.pf #footerSocials .footer-social svg{fill:#75d8f4!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-legal,
-html[data-theme="dark"] footer.site-footer.pf .pf-legal > span{color:#dbd5c7!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-legal .dot{background:#75d8f4!important;box-shadow:none!important}
+
+
+
+
+
+
+
+
 
 /* ---------- Purple (violet) ---------- */
-html[data-theme="purple"] footer.site-footer.pf .pf-col h4,
-html[data-theme="purple"] footer.site-footer.pf .pf-col h4 span{color:#f6f0e1!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-heading-icon{
-  color:#e9d9b4!important;background:linear-gradient(145deg,rgba(228,208,161,.22),rgba(228,208,161,.06))!important;
-  border:1px solid rgba(228,208,161,.3)!important;
-}
-html[data-theme="purple"] footer.site-footer.pf .pf-col a{color:#f0e9d8!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-col a:hover{color:#fff!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-link-icon{color:#e9d9b4!important}
-html[data-theme="purple"] footer.site-footer.pf #footerSocials .footer-social svg{fill:#e9d9b4!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-legal,
-html[data-theme="purple"] footer.site-footer.pf .pf-legal > span{color:#ede4d0!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-legal .dot{background:#e4d0a1!important;box-shadow:none!important}
-html[data-theme="purple"] footer.site-footer.pf .pf-subjects .sd{background:none!important;box-shadow:none!important}
+
+
+
+
+
+
+
+
+
 
 /* ---------- Light: legacy white text overrides (vibrant.css / theme-light.css) ---------- */
-html[data-theme="light"] footer.site-footer.pf .pf-brand-lock #fb,
-html[data-theme="light"] footer.site-footer.pf .pf-brand-lock b{color:#4e4122!important;-webkit-text-fill-color:#4e4122!important;background:none!important}
-html[data-theme="light"] footer.site-footer.pf .pf-brand #footerTagline,
-html[data-theme="light"] footer.site-footer.pf .pf-brand .pf-credit,
-html[data-theme="light"] footer.site-footer.pf .pf-brand .pf-credit span,
-html[data-theme="light"] footer.site-footer.pf .pf-brand #ft{color:#7a6e53!important;-webkit-text-fill-color:#7a6e53!important}
-html[data-theme="light"] footer.site-footer.pf .pf-brand .pf-subjects a{color:#6d5c33!important;-webkit-text-fill-color:#6d5c33!important}
-html[data-theme="light"] footer.site-footer.pf .pf-brand #footerSocials .footer-social,
-html[data-theme="light"] footer.site-footer.pf .pf-brand #footerSocials .footer-social span,
-html[data-theme="light"] footer.site-footer.pf .pf-brand #footerSocials .footer-social #footerFacebookLabel{color:#6d5c33!important;-webkit-text-fill-color:#6d5c33!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col h4,
-html[data-theme="light"] footer.site-footer.pf .pf-col h4 span{color:#766336!important;-webkit-text-fill-color:#766336!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col a{color:#605438!important;-webkit-text-fill-color:#605438!important}
-html[data-theme="light"] footer.site-footer.pf .pf-col a:hover{color:#725b27!important;-webkit-text-fill-color:#725b27!important}
-html[data-theme="light"] footer.site-footer.pf .pf-heading-icon{color:#9c834a!important}
-html[data-theme="light"] footer.site-footer.pf .pf-link-icon{color:#a08c5d!important}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom .pf-legal,
-html[data-theme="light"] footer.site-footer.pf .pf-bottom .pf-legal span,
-html[data-theme="light"] footer.site-footer.pf .pf-bottom .pf-legal span span{color:#7e7257!important;-webkit-text-fill-color:#7e7257!important}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom .pf-legal a{color:#6d5c33!important;-webkit-text-fill-color:#6d5c33!important}
-html[data-theme="light"] footer.site-footer.pf .pf-bottom .pf-legal .dot{background:#bdad89!important}
-html[data-theme="light"] footer.site-footer.pf button.pf-top{color:#6d5c33!important;-webkit-text-fill-color:#6d5c33!important}
 
-@media(max-width:600px){
-  footer.site-footer.pf .pf-col a{font-size:12px!important}
-  footer.site-footer.pf .pf-heading-icon{width:16px!important;height:16px!important;min-width:16px!important;max-width:16px!important;flex-basis:16px!important;padding:4px!important}
-  footer.site-footer.pf .pf-col h4{font-size:9.5px!important;gap:7px!important}
-  footer.site-footer.pf .pf-bottom{justify-content:center!important}}
-html[data-theme="light"] footer.site-footer.pf button.pf-top::after{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* =====================================================================
    v20 — Fast card reveal (Four stages / Why Golden Snitch) + Dark top bar scrolls away
@@ -6800,13 +6654,10 @@ html[data-theme="purple"] :is(input,select,textarea):focus{
 html[data-theme="purple"] ::placeholder{color:#ab9e7f!important}
 
 /* ── Footer ── */
-html[data-theme="purple"] .site-footer{
-  background:linear-gradient(180deg,rgba(19,16,8,.0),rgba(26,21,10,.92) 40%,#171207)!important;
-  border-top:1px solid rgba(224,202,149,.20)!important;
-}
-html[data-theme="purple"] .site-footer :is(a,p,span){color:#d5cbb2}
-html[data-theme="purple"] .site-footer a:hover{color:#fff}
-html[data-theme="purple"] .site-footer :is(h4,b){color:#fcfaf6}
+
+
+
+
 
 /* ── Intro screen: same navy world ── */
 html[data-theme="purple"] #intro{
@@ -7426,46 +7277,22 @@ html[data-theme="dark"] #app[data-page="home"] .cl-dark-particles i:nth-child(6)
 @media(max-width:860px){#app[data-page="home"] .fc-core img{width:67px!important;height:67px!important;padding:4px!important}}
 
 /* Make the Dark-theme footer read as part of the same Midnight Indigo system. */
-html[data-theme="dark"] footer.site-footer.pf{
-  color:#f7f1e4!important;background:linear-gradient(180deg,#231d0f 0%,#120e06 48%,#080603 100%)!important;
-  border-top:1px solid rgba(223,199,144,.30)!important;
-  box-shadow:0 -22px 70px -48px rgba(213,183,112,.30)!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-aurora{
-  background:radial-gradient(58% 60% at 14% 0%,rgba(215,186,118,.22),transparent 72%),
-    radial-gradient(48% 46% at 88% 14%,rgba(204,166,79,.13),transparent 72%),
-    radial-gradient(52% 55% at 55% 100%,rgba(180,149,75,.16),transparent 74%)!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-grain{
-  opacity:.22!important;background-image:radial-gradient(rgba(228,209,163,.23) .8px,transparent 1px)!important;
-}
-html[data-theme="dark"] footer.site-footer.pf :is(.pf-brand,.pf-col){
-  border-color:rgba(223,199,144,.22)!important;
-  background:linear-gradient(145deg,rgba(60,49,25,.68),rgba(24,19,8,.82))!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.055),0 16px 34px -27px #000!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-brand-lock img{filter:drop-shadow(0 0 14px rgba(221,196,137,.42))!important}
-html[data-theme="dark"] footer.site-footer.pf :is(.pf-brand-lock b,.pf-brand-lock small,#footerTagline,.pf-credit,.pf-col h4,.pf-links a,.pf-legal,.pf-legal span,.pf-legal a,.footer-social span){
-  color:#f7f1e4!important;-webkit-text-fill-color:#f7f1e4!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-col h4{color:#e9d9b4!important;-webkit-text-fill-color:#e9d9b4!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-col h4::before{background:#dfc891!important;box-shadow:0 0 10px rgba(223,200,145,.38)!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-links a:hover,html[data-theme="dark"] footer.site-footer.pf .pf-legal a:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-subjects a{
-  color:#f8f3e6!important;border-color:rgba(223,200,145,.34)!important;
-  background:linear-gradient(135deg,rgba(188,160,96,.20),rgba(41,34,16,.78))!important;
-}
-html[data-theme="dark"] footer.site-footer.pf .pf-subjects .sd{background:#dfc891!important;box-shadow:0 0 9px rgba(223,200,145,.45)!important}
-html[data-theme="dark"] footer.site-footer.pf #footerSocials .footer-social{
-  border-color:rgba(223,200,145,.40)!important;background:linear-gradient(135deg,rgba(154,129,72,.38),rgba(32,26,12,.92))!important;color:#faf7ef!important;
-}
-html[data-theme="dark"] footer.site-footer.pf #footerSocials .footer-social svg{fill:#8de7ff!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-bottom{border-top-color:rgba(223,200,145,.24)!important;color:#d8cdb2!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-bottom .dot{background:#dfc891!important;box-shadow:0 0 8px rgba(223,200,145,.4)!important}
-html[data-theme="dark"] footer.site-footer.pf .pf-top{
-  color:#fdfbf7!important;border:1px solid rgba(228,208,162,.44)!important;
-  background:linear-gradient(135deg,#d4b56c,#89713a)!important;box-shadow:0 8px 24px rgba(129,106,54,.38)!important;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 html[data-theme="dark"] .footer-formula-motion{
   border-color:rgba(223,200,145,.26)!important;
   background:radial-gradient(ellipse at 18% 45%,rgba(208,173,93,.16),transparent 40%),radial-gradient(ellipse at 82% 50%,rgba(192,152,60,.10),transparent 38%),linear-gradient(180deg,#2a2311,#110e06)!important;
@@ -7480,7 +7307,7 @@ html[data-theme="dark"] .footer-formula-track span{
 }
 html[data-theme="dark"] .footer-formula-track i,html[data-theme="dark"] .footer-formula-caption{color:#e6d4ab!important}
 html[data-theme="dark"] .footer-formula-dot{background:#70dfff!important;box-shadow:0 0 10px rgba(112,223,255,.48)!important}
-html[data-theme="dark"] footer.site-footer .pf-rainbow{background:linear-gradient(90deg,#d5b770,#e0c993,#68dfff)!important;box-shadow:0 0 15px rgba(221,195,136,.42)!important}
+
 
 /* Dark-theme sections are already rendered in document flow. Remove the long reveal fade. */
 html[data-theme="dark"].js .rv,

@@ -62,7 +62,7 @@
 .hp-class img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .hp-owl-art img{filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
 /* below-the-fold bottom blocks are not rendered until they get close */
-.hx-home-b,.hx-spark,.footer-formula-motion,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+.hx-home-b,.hx-spark,.footer-formula-motion{content-visibility:auto;contain-intrinsic-size:auto 700px}
 }
 
 

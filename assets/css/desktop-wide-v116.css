@@ -10,22 +10,12 @@
 
 /* ───────────────────────── 1) WIDE, SPACIOUS CONTAINER ───────────────────────── */
 @media (min-width:1024px){
-  html:root body .w,
-  html:root body main.w,
-  html:root body #app .w,
-  html:root body header .w,
-  html:root body .pf .w,
-  html:root body .home-page,
-  html:root body .pgw,
-  html:root body .arcade-page{
+  html:root body .w,html:root body main.w,html:root body #app .w,html:root body header .w,html:root body .home-page,html:root body .pgw,html:root body .arcade-page{
     width:min(var(--cl-wide-w),var(--cl-wide-max))!important;
     max-width:var(--cl-wide-max)!important;
     margin-left:auto!important;margin-right:auto!important;
   }
-  html:root body .w,
-  html:root body #app .w,
-  html:root body header .w,
-  html:root body .pf .w{
+  html:root body .w,html:root body #app .w,html:root body header .w{
     padding-left:0!important;padding-right:0!important;
   }
   /* sections that used to be pinched into a narrow column */
@@ -59,12 +49,9 @@
 @media (min-width:1680px){:root{--cl-z:1.20}}
 @media (min-width:1920px){:root{--cl-z:1.28}}
 @media (min-width:1024px){
-  html:root body #app[data-page="home"] > section:not(.sci),
-  html:root body .footer-formula-motion,
-  html:root body .site-footer{zoom:var(--cl-z)}
+  html:root body #app[data-page="home"] > section:not(.sci),html:root body .footer-formula-motion{zoom:var(--cl-z)}
   /* inside a zoomed block, px caps are multiplied by the zoom → divide so the visual cap stays right */
-  html:root body #app[data-page="home"] > section:not(.sci) .w,
-  html:root body .site-footer .w{
+  html:root body #app[data-page="home"] > section:not(.sci) .w{
     width:min(var(--cl-wide-w),calc(var(--cl-wide-max) / var(--cl-z)))!important;
     max-width:calc(var(--cl-wide-max) / var(--cl-z))!important;
   }}

@@ -476,10 +476,10 @@
   function doInstall() {
     if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; syncInstall(); }); }
     else if (isIOS) toast('Tap Share, then “Add to Home Screen”');
-    else toast('Use your browser menu → Install app');
+    else toast('Open your browser menu and choose “Install app” or “Add to Home screen”');
   }
   function syncInstall() {
-    var li = $('#pfInstallLi'); if (li) li.hidden = !installable();
+    var li = $('#pfInstallLi'); if (li) li.hidden = !!isStandalone;
     var b = $('#pxInstallBtn'); if (b) b.hidden = !installable();
     var n = $('#pxInstallNote'); if (n) n.textContent = isStandalone ? 'Golden Snitch is already installed on this device.' : (installable() ? 'Install Golden Snitch like an app — it opens full-screen and keeps working on weak connections.' : 'Your browser hasn’t offered installation yet. Open the browser menu and look for “Install app” or “Add to Home Screen”.');
   }

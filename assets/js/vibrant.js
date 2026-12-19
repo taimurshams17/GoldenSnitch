@@ -80,8 +80,11 @@
   }
 
   function buildFooterDecor() {
+    /* v189: the footer owns its own decoration (aurora, sparks) in footer-v189.css; the old icon scatter + rainbow bar are retired. */
     var f = doc.querySelector('footer.site-footer');
-    if (!f || f.querySelector('.pf-deco')) return;
+    if (!f) return;
+    var old = f.querySelectorAll('.pf-deco,.pf-rainbow'); for (var k = 0; k < old.length; k++) old[k].remove();
+    return;
     var names = ['atom', 'flask', 'book', 'bulb', 'gear', 'cap', 'pencil', 'calc', 'dna', 'globe', 'prism', 'magnet', 'ruler', 'pi', 'clip', 'beaker'];
     var cols = ['#7dd3fc', '#fda4af', '#fde68a', '#86efac', '#c4b5fd', '#fdba74', '#67e8f9', '#f9a8d4'];
     var x = '<div class="pf-deco" aria-hidden="true">';

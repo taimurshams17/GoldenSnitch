@@ -129,13 +129,7 @@ html[data-theme] .footer-formula-motion::before,
 html[data-theme] .footer-formula-motion::after{
   content:none!important;display:none!important;background:none!important;
 }
-html[data-theme] .footer-formula-motion,
-html[data-theme] .site-footer,
-html[data-theme] .hx-home,
-html[data-theme] .hp-gate,
-html[data-theme] .hp-classes,
-html[data-theme] .ayat-hadith-section,
-html[data-theme] .motivation-section{
+html[data-theme] .footer-formula-motion,html[data-theme] .hx-home,html[data-theme] .hp-gate,html[data-theme] .hp-classes,html[data-theme] .ayat-hadith-section,html[data-theme] .motivation-section{
   background:none!important;background-image:none!important;
 }
 

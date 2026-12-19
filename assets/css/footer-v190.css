@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Golden Snitch — footer v190  (single source of truth for footer.site-footer.pf)
+   Compact, mobile-first. Three link groups (Learn / Student Hub tools / Your space),
+   a premium "Install as an Application" button, Hogwarts skyline + castle backdrop.
+   The footer now runs all the way to the bottom of the page, behind the floating
+   bottom navigation, so no empty strip is left under it.
+   Structure: tokens -> shell -> scene -> brand -> panels/links -> install -> divider
+              -> bottom bar -> entrance -> keyframes -> desktop -> motion prefs
+   Themes are token swaps only: html[data-theme=dark|light|purple].
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+footer.site-footer.pf{
+  --pf-bg-a:#0d1119;--pf-bg-b:#06080d;
+  --pf-ink:#f7f0de;--pf-text:#d8cfb9;--pf-muted:#a39a84;
+  --pf-gold:#e6c985;--pf-gold-hi:#f6e2ae;--pf-gold-lo:#b98f3f;
+  --pf-line:rgba(230,201,133,.15);--pf-line-hi:rgba(230,201,133,.4);
+  --pf-surface:rgba(255,246,221,.035);--pf-surface-hi:rgba(255,246,221,.07);
+  --pf-aurora-a:rgba(214,171,82,.2);--pf-aurora-b:rgba(88,108,206,.16);
+  --pf-star:rgba(246,226,174,.55);
+  --pf-on-gold:#1d1608;--pf-hover-bg:rgba(230,201,133,.09);
+  --pf-scene-op:.5;--pf-scene-filter:none;
+  --pf-nav:86px;            /* room reserved for the floating bottom bar */
+  --pf-tile:400px;--pf-tile-h:35px;
+}
+html[data-theme="purple"] footer.site-footer.pf{
+  --pf-bg-a:#1a1745;--pf-bg-b:#090820;
+  --pf-ink:#f4f1ff;--pf-text:#d6d2f0;--pf-muted:#a8a3cc;
+  --pf-line:rgba(170,160,255,.2);--pf-line-hi:rgba(196,181,253,.5);
+  --pf-surface:rgba(160,150,255,.055);--pf-surface-hi:rgba(160,150,255,.11);
+  --pf-aurora-a:rgba(150,120,255,.28);--pf-aurora-b:rgba(214,171,82,.12);
+  --pf-star:rgba(214,208,255,.6);--pf-hover-bg:rgba(170,160,255,.12);
+  --pf-scene-op:.42;
+}
+html[data-theme="light"] footer.site-footer.pf{
+  --pf-bg-a:#fcf9f1;--pf-bg-b:#f0e7d4;
+  --pf-ink:#2b200c;--pf-text:#4b3e25;--pf-muted:#6a5c3f;
+  --pf-gold:#8a6317;--pf-gold-hi:#e9c677;--pf-gold-lo:#a87a1f;
+  --pf-line:rgba(138,99,23,.22);--pf-line-hi:rgba(138,99,23,.5);
+  --pf-surface:rgba(255,255,255,.62);--pf-surface-hi:rgba(255,255,255,.92);
+  --pf-aurora-a:rgba(224,176,70,.26);--pf-aurora-b:rgba(120,150,230,.14);
+  --pf-star:rgba(150,108,30,.35);--pf-hover-bg:rgba(138,99,23,.09);
+  --pf-scene-op:.17;--pf-scene-filter:sepia(.55) saturate(.9);
+}
+
+/* ---------- 2. Shell ---------- */
+html body{padding-bottom:0!important}   /* the footer itself now covers the bottom-bar zone */
+footer.site-footer.pf{
+  position:relative;z-index:1;isolation:isolate;overflow:hidden;
+  margin:clamp(24px,5vw,52px) 0 0;
+  padding:54px 0 calc(var(--pf-nav) + env(safe-area-inset-bottom,0px));
+  color:var(--pf-text);font-size:12.5px;line-height:1.45;
+  background:linear-gradient(180deg,var(--pf-bg-a),var(--pf-bg-b));border:0;
+}
+footer.site-footer.pf>.w{width:min(1080px,100% - 2*clamp(14px,4vw,28px));margin-inline:auto;padding:0;max-width:none;position:relative;z-index:1}
+footer.site-footer.pf a{-webkit-tap-highlight-color:transparent}
+footer.site-footer.pf .pf-col h4{font-size:14px;font-weight:400;letter-spacing:.03em}
+
+/* ---------- 3. Scene: skyline, castle backdrop, sparks ---------- */
+.pf-skyline{position:absolute;left:0;right:0;top:0;height:var(--pf-tile-h);z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--pf-aurora-a))}
+.pf-skyline::after{
+  content:"";position:absolute;inset:0;background:var(--pf-bg-a);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 46'%3E%3Cpath d='M0 46V35H520V46ZM22 35V22H46V35ZM20 22 34 4 48 22ZM80 35V26H92V35ZM78 26 86 14 94 26ZM120 35V16H144V35ZM117 16 132 0 147 16ZM160 35V27H250V35ZM185 27 205 14 225 27ZM270 35V20H292V35ZM267 20 281 3 295 20ZM340 35V24H358V35ZM337 24 349 9 361 24ZM400 35V14H430V35ZM396 14 415 1 434 14ZM436 35V26H450V35ZM434 26 443 15 452 26ZM480 35V22H500V35ZM477 22 490 6 503 22Z'/%3E%3C/svg%3E") left bottom/var(--pf-tile) var(--pf-tile-h) repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 46'%3E%3Cpath d='M0 46V35H520V46ZM22 35V22H46V35ZM20 22 34 4 48 22ZM80 35V26H92V35ZM78 26 86 14 94 26ZM120 35V16H144V35ZM117 16 132 0 147 16ZM160 35V27H250V35ZM185 27 205 14 225 27ZM270 35V20H292V35ZM267 20 281 3 295 20ZM340 35V24H358V35ZM337 24 349 9 361 24ZM400 35V14H430V35ZM396 14 415 1 434 14ZM436 35V26H450V35ZM434 26 443 15 452 26ZM480 35V22H500V35ZM477 22 490 6 503 22Z'/%3E%3C/svg%3E") left bottom/var(--pf-tile) var(--pf-tile-h) repeat-x;
+}
+/* the Hogwarts night image fills the whole lower part of the footer, including the zone behind the bottom bar */
+.pf-scene{
+  position:absolute;left:0;right:0;bottom:0;height:min(460px,76%);z-index:-2;pointer-events:none;
+  background:url("../images/hero-castle-night.webp") 50% 58%/cover no-repeat;
+  opacity:var(--pf-scene-op);filter:var(--pf-scene-filter);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 58%);mask-image:linear-gradient(180deg,transparent 0,#000 58%);
+}
+.pf-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--pf-bg-b) 0,transparent 46%,transparent 100%)}
+.pf-aurora{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+.pf-aurora::before,.pf-aurora::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;will-change:transform}
+.pf-aurora::before{left:-18%;top:-40%;background:radial-gradient(closest-side,var(--pf-aurora-a),transparent 72%);animation:pf-drift-a 26s ease-in-out infinite alternate}
+.pf-aurora::after{right:-20%;bottom:-30%;background:radial-gradient(closest-side,var(--pf-aurora-b),transparent 72%);animation:pf-drift-b 32s ease-in-out infinite alternate}
+.pf-sparks{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pf-sparks i{position:absolute;bottom:-8px;left:var(--x);width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+  background:var(--pf-gold-hi);box-shadow:0 0 8px 1px var(--pf-gold);opacity:0;animation:pf-rise var(--d,12s) linear var(--t,0s) infinite}
+html[data-theme="light"] .pf-sparks i{background:var(--pf-gold-lo);box-shadow:0 0 6px var(--pf-gold-hi)}
+
+/* ---------- 4. Brand strip ---------- */
+.pf-brand{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;
+  padding:12px 14px;border-radius:18px;border:1px solid var(--pf-line);
+  background:linear-gradient(150deg,var(--pf-surface-hi),var(--pf-surface));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.pf-brand-lock{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:var(--pf-ink);border-radius:14px}
+.pf-brand-lock img{flex:none;width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid var(--pf-line-hi);
+  box-shadow:0 0 0 3px var(--pf-surface),0 6px 16px -6px rgba(214,171,82,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pf-brand-lock:hover img{transform:rotate(-6deg) scale(1.06)}
+.pf-brand-lock>span{display:grid;gap:2px;min-width:0}
+.pf-brand-lock b{font-size:17px;line-height:1.1;
+  background:linear-gradient(180deg,var(--pf-gold-hi),var(--pf-gold) 70%,var(--pf-gold-lo));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme="light"] .pf-brand-lock b{background:linear-gradient(180deg,#b78721,#8a6317);-webkit-background-clip:text;background-clip:text}
+#footerTagline{display:block;overflow:visible;font-size:11.5px;line-height:1.4;color:var(--pf-muted)}
+.pf-credit{grid-column:1/-1;margin:0;font-size:11px;line-height:1.4;color:var(--pf-muted);padding-top:8px;border-top:1px solid var(--pf-line)}
+#footerSocials{display:flex;gap:8px}
+.footer-social{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:36px;min-width:36px;padding:0 4px;
+  border-radius:999px;border:1px solid var(--pf-line-hi);color:var(--pf-ink);text-decoration:none;font-size:12px;line-height:1;white-space:nowrap;
+  background:linear-gradient(140deg,var(--pf-surface-hi),var(--pf-surface));transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.footer-social>svg{flex:none;box-sizing:border-box;width:26px;height:26px;padding:6px;border-radius:50%;fill:currentColor;color:var(--pf-on-gold);
+  background:linear-gradient(145deg,var(--pf-gold-hi),var(--pf-gold-lo))}
+html[data-theme="light"] .footer-social>svg{color:#fff}
+.footer-social>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* icon-only on phones */
+.footer-social:hover{transform:translateY(-2px);border-color:var(--pf-gold);box-shadow:0 0 0 3px var(--pf-hover-bg)}
+
+/* ---------- 5. Link panels ---------- */
+.pf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:9px}
+.pf-col{min-width:0;padding:11px;border-radius:16px;border:1px solid var(--pf-line);
+  background:linear-gradient(150deg,var(--pf-surface-hi),var(--pf-surface));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pf-col h4{display:flex;align-items:center;gap:9px;margin:0 0 9px;line-height:1.2;color:var(--pf-ink)}
+.pf-ic,.pf-heading-icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pf-heading-icon{box-sizing:content-box;width:12px;height:12px;padding:6px;border-radius:9px;color:var(--pf-on-gold);
+  background:linear-gradient(145deg,var(--pf-gold-hi),var(--pf-gold-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -5px rgba(214,171,82,.6)}
+html[data-theme="light"] .pf-heading-icon{color:#fff}
+.pf-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;padding:0}
+.pf-links a{
+  display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 9px;border-radius:10px;
+  border:1px solid var(--pf-line);background:var(--pf-surface);
+  color:var(--pf-text);text-decoration:none;font-size:13px;line-height:1.2;
+  transition:color .2s,background-color .2s,border-color .2s,transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.pf-links a:last-child:nth-child(odd){grid-column:1/-1}
+.pf-links .pf-ic{width:15px;height:15px;color:var(--pf-gold);opacity:.9;transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.pf-links a:active{transform:scale(.97);background:var(--pf-hover-bg)}
+.pf-links a:focus-visible,.pf-brand-lock:focus-visible,.footer-social:focus-visible,.pf-top:focus-visible,.pf-install:focus-visible,.pf-legal a:focus-visible{outline:2px solid var(--pf-gold);outline-offset:2px}
+/* "there is more in Student Hub" marker */
+.pf-links a.pf-more{grid-column:1/-1;justify-content:center;gap:8px;border:1px dashed var(--pf-line-hi);background:transparent;color:var(--pf-gold);font-weight:600}
+.pf-more-plus{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pf-gold);color:var(--pf-on-gold);font-size:13px;font-weight:800;line-height:1}
+html[data-theme="light"] .pf-more-plus{color:#fff}
+.pf-more .pf-ic{width:13px;height:13px;transition:transform .25s}
+
+/* ---------- 6. Install button ---------- */
+.pf-install-wrap{display:flex;justify-content:center;margin-top:14px}
+.pf-install-wrap[hidden]{display:none}
+.pf-install{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;box-sizing:border-box;
+  width:100%;max-width:460px;height:58px;padding:0 10px;border:0;border-radius:18px;cursor:pointer;
+  font:inherit;text-align:left;color:var(--pf-on-gold);
+  background:linear-gradient(135deg,#f8e6b4 0%,#e6c985 40%,#c8993f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,80,10,.25),0 12px 26px -12px rgba(214,171,82,.75);
+  animation:pf-pulse 3.6s ease-out infinite;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s;
+}
+.pf-install::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.6) 49%,transparent 66%);
+  transform:translateX(-130%);animation:pf-shine 4.4s ease-in-out 1.2s infinite}
+.pf-install::after{content:"";position:absolute;inset:3px;border-radius:15px;border:1px solid rgba(255,255,255,.4);pointer-events:none}
+.pf-install:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.pf-install:active{transform:scale(.985)}
+.pf-snitch{flex:none;width:46px;height:32px;display:grid;place-items:center;animation:pf-bob 3.2s ease-in-out infinite}
+.pf-snitch svg{width:100%;height:100%;overflow:visible}
+.pf-snitch .w{fill:rgba(29,22,8,.88);transform-box:view-box;transform-origin:24px 16px}
+.pf-snitch .wl{animation:pf-flap-l .42s ease-in-out infinite alternate}
+.pf-snitch .wr{animation:pf-flap-r .42s ease-in-out infinite alternate}
+.pf-snitch .b{fill:#1d1608}.pf-snitch .h{fill:#f6e2ae}.pf-snitch .v{fill:none;stroke:#f6e2ae;stroke-width:.9;stroke-linecap:round;opacity:.8}
+.pf-install-txt{display:grid;gap:2px;min-width:0;flex:1}
+.pf-install-txt b{font-size:14px;font-weight:700;line-height:1.15;letter-spacing:.01em}
+.pf-install-txt small{font-size:11px;line-height:1.2;color:rgba(29,22,8,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-install-go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1d1608;color:var(--pf-gold-hi);
+  box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
+.pf-install-go .pf-ic{width:17px;height:17px;stroke-width:2.1;animation:pf-nudge 2s ease-in-out infinite}
+
+/* ---------- 7. Bottom bar ---------- */
+.pf-bottom{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pf-legal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;line-height:1.4;color:var(--pf-muted)}
+.pf-legal .dot{width:3px;height:3px;border-radius:50%;background:var(--pf-gold);opacity:.7;flex:none}
+.pf-legal a{display:inline-flex;align-items:center;min-height:30px;color:var(--pf-text);text-decoration:none;
+  background:linear-gradient(var(--pf-gold),var(--pf-gold)) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .3s,color .2s}
+.pf-legal a:hover{color:var(--pf-ink);background-size:100% 1px}
+.pf-top{
+  display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:32px;padding:0 5px 0 13px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:12px;line-height:1;color:var(--pf-ink);border:1px solid var(--pf-line-hi);white-space:nowrap;
+  background:linear-gradient(140deg,var(--pf-surface-hi),var(--pf-surface));transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.pf-top::after{
+  content:"";flex:none;width:22px;height:22px;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1608' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V6M6 11l6-6 6 6'/%3E%3C/svg%3E") center/12px no-repeat,linear-gradient(145deg,var(--pf-gold-hi),var(--pf-gold-lo));
+  transition:transform .3s}
+.pf-top:hover{transform:translateY(-2px);border-color:var(--pf-gold);box-shadow:0 0 0 3px var(--pf-hover-bg)}
+.pf-top:hover::after{transform:translateY(-2px)}
+.pf-top:active{transform:scale(.97)}
+
+/* ---------- 8. Entrance (only hides once JS has marked the footer ready) ---------- */
+footer.site-footer.pf.pf-ready:not(.pf-in) :is(.pf-brand,.pf-col,.pf-install-wrap,.pf-bottom){opacity:0;transform:translateY(14px)}
+footer.site-footer.pf.pf-ready :is(.pf-brand,.pf-col,.pf-install-wrap,.pf-bottom){
+  transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
+.pf-brand{--i:0}.pf-col:nth-child(1){--i:1}.pf-col:nth-child(2){--i:2}.pf-col:nth-child(3){--i:3}.pf-install-wrap{--i:4}.pf-bottom{--i:5}
+
+/* ---------- 9. Keyframes ---------- */
+@keyframes pf-drift-a{to{transform:translate3d(16%,12%,0) scale(1.15)}}
+@keyframes pf-drift-b{to{transform:translate3d(-14%,-10%,0) scale(1.1)}}
+@keyframes pf-rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}70%{opacity:.5}100%{transform:translate3d(var(--dx,12px),-170px,0);opacity:0}}
+@keyframes pf-shine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes pf-pulse{
+  0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,80,10,.25),0 12px 26px -12px rgba(214,171,82,.75),0 0 0 0 rgba(230,201,133,.5)}
+  70%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,80,10,.25),0 12px 26px -12px rgba(214,171,82,.75),0 0 0 14px rgba(230,201,133,0)}}
+@keyframes pf-bob{0%,100%{transform:translate(0,1px) rotate(-3deg)}50%{transform:translate(2px,-3px) rotate(3deg)}}
+@keyframes pf-flap-l{from{transform:rotate(8deg) scaleY(1)}to{transform:rotate(-16deg) scaleY(.82)}}
+@keyframes pf-flap-r{from{transform:rotate(-8deg) scaleY(1)}to{transform:rotate(16deg) scaleY(.82)}}
+@keyframes pf-nudge{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+
+/* ---------- 10. Tablet / desktop ---------- */
+@media (min-width:720px){
+  footer.site-footer.pf{--pf-nav:108px;--pf-tile:520px;--pf-tile-h:46px;font-size:13.5px;padding-top:74px}
+  .pf-brand{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;padding:14px 20px;gap:16px}
+  .pf-brand-lock img{width:46px;height:46px}
+  .pf-brand-lock b{font-size:20px}
+  #footerTagline{font-size:12.5px}
+  .pf-credit{grid-column:auto;padding:0 0 0 18px;border-top:0;border-left:1px solid var(--pf-line);font-size:12px}
+  .footer-social{padding:0 14px 0 4px;font-size:12.5px}
+  .footer-social>span{position:static;width:auto;height:auto;clip:auto}
+  .pf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+  .pf-col{padding:16px 14px 14px}
+  footer.site-footer.pf .pf-col h4{font-size:16px}
+  .pf-col h4{margin-bottom:10px}
+  .pf-links{grid-template-columns:minmax(0,1fr);gap:2px}
+  .pf-links a{min-height:32px;padding:4px 8px;font-size:13px;border-color:transparent;background:transparent}
+  .pf-links a:hover{color:var(--pf-ink);background:var(--pf-hover-bg);transform:translateX(3px)}
+  .pf-links a:hover .pf-ic{transform:scale(1.12) rotate(-6deg);filter:drop-shadow(0 0 5px var(--pf-gold))}
+  .pf-links a.pf-more{margin-top:4px;border-color:var(--pf-line-hi)}
+  .pf-links a.pf-more:hover{transform:none}
+  .pf-links a.pf-more:hover .pf-ic{transform:translateX(3px)}
+  .pf-install-wrap{margin-top:18px}
+  .pf-install{height:62px}
+  .pf-install-txt b{font-size:15px}
+  .pf-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+  .pf-legal{justify-content:flex-start;font-size:12.5px}
+}
+@media (max-width:340px){
+  .pf-links{grid-template-columns:minmax(0,1fr)}
+  .pf-install-txt small{display:none}
+}
+
+/* ---------- 11. Reduced motion / touch ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pf-aurora::before,.pf-aurora::after,.pf-install,.pf-install::before,.pf-snitch,.pf-snitch .w,.pf-install-go .pf-ic{animation:none}
+  .pf-sparks{display:none}
+  footer.site-footer.pf.pf-ready:not(.pf-in) :is(.pf-brand,.pf-col,.pf-install-wrap,.pf-bottom){opacity:1;transform:none}
+  footer.site-footer.pf *{transition-duration:.01ms;transition-delay:0s}
+}
+@media (hover:none){.pf-links a:hover{transform:none}}

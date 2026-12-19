@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Golden Snitch — About tab · "Enchanted Observatory" redesign (v188)
+   Scope: everything lives under `.about-page`, so no other tab is touched.
+   Animations: transform + opacity only, paused off-screen by the site's
+   existing .cl-off rule, fully disabled under prefers-reduced-motion.
+   ========================================================================== */
+
+/* ---------- theme tokens ---------- */
+html body #app .about-page.about-page{
+  --ab-gold:#e3c27e; --ab-gold-d:#c5a15c; --ab-gold-l:#f5db9c;
+  --ab-card:linear-gradient(155deg,rgba(27,36,84,.92) 0%,rgba(20,16,48,.95) 56%,rgba(14,13,34,.97) 100%);
+  --ab-card-2:linear-gradient(160deg,rgba(32,26,74,.94),rgba(16,14,40,.97));
+  --ab-bd:rgba(227,194,126,.34); --ab-bd-h:rgba(245,219,156,.75);
+  --ab-tx:#efe8d6; --ab-mut:#bdb9d0; --ab-head:#f5db9c;
+  --ab-glow:rgba(227,194,126,.30); --ab-royal:rgba(74,104,214,.30); --ab-violet:rgba(139,92,246,.22);
+  --ab-in-bg:rgba(7,9,26,.66); --ab-in-bd:rgba(227,194,126,.24);
+  --ab-btn-tx:#17110a; --ab-shadow:0 14px 34px -14px rgba(0,0,0,.75);
+  --ab-star:rgba(255,236,190,.95);
+  position:relative;
+}
+html[data-theme="purple"] body #app .about-page.about-page{
+  --ab-card:linear-gradient(155deg,rgba(56,34,118,.9) 0%,rgba(34,20,78,.94) 58%,rgba(20,13,50,.96) 100%);
+  --ab-card-2:linear-gradient(160deg,rgba(62,38,128,.92),rgba(28,17,66,.96));
+  --ab-bd:rgba(196,181,253,.38); --ab-bd-h:rgba(233,213,255,.8);
+  --ab-head:#efe4ff; --ab-glow:rgba(167,139,250,.34); --ab-royal:rgba(99,102,241,.32); --ab-violet:rgba(168,85,247,.28);
+  --ab-mut:#c9c2e6; --ab-in-bd:rgba(196,181,253,.3);
+}
+html[data-theme="light"] body #app .about-page.about-page{
+  --ab-gold:#a47c2c; --ab-gold-d:#8a6d34; --ab-gold-l:#7a5a14;
+  --ab-card:linear-gradient(155deg,#fffdf8 0%,#f9f1dc 60%,#f3e8cb 100%);
+  --ab-card-2:linear-gradient(160deg,#fffdf8,#f4ead0);
+  --ab-bd:rgba(164,124,44,.42); --ab-bd-h:rgba(138,109,52,.85);
+  --ab-tx:#3a2f16; --ab-mut:#6a5c3a; --ab-head:#5b4210;
+  --ab-glow:rgba(197,161,92,.32); --ab-royal:rgba(80,110,200,.16); --ab-violet:rgba(139,92,246,.12);
+  --ab-in-bg:#fffdf6; --ab-in-bd:rgba(164,124,44,.38);
+  --ab-btn-tx:#2a1d05; --ab-shadow:0 12px 28px -14px rgba(120,90,30,.45);
+  --ab-star:rgba(197,161,92,.85);
+}
+
+/* ---------- ambient stars / floating motes (18 tiny elements) ---------- */
+html body #app .about-page.about-page>.ab-stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+html body #app .about-page.about-page>.ab-stars i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:var(--ab-star);box-shadow:0 0 6px 1px var(--ab-glow);opacity:0;animation:abTwinkle var(--t) ease-in-out var(--d) infinite}
+html body #app .about-page.about-page>.ab-stars i:nth-child(3n){width:2px;height:2px}
+html body #app .about-page.about-page>.ab-stars i:nth-child(4n+1){animation-name:abMote;width:4px;height:4px;background:radial-gradient(circle,#fff6d6 0,var(--ab-gold) 45%,transparent 70%);box-shadow:none}
+html body #app .about-page.about-page>*:not(.ab-stars){position:relative;z-index:1}
+@keyframes abTwinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.95;transform:scale(1.25)}}
+@keyframes abMote{0%{opacity:0;transform:translate3d(0,14px,0) scale(.7)}30%{opacity:.85}100%{opacity:0;transform:translate3d(10px,-46px,0) scale(1.1)}}
+
+/* ---------- decorative golden sparkles (4-point stars, CSS only) ---------- */
+html body #app .about-page.about-page .ab-sp{position:absolute;display:block;width:14px;height:14px;pointer-events:none;background:linear-gradient(135deg,#fff6d6,var(--ab-gold) 60%,#b88a2c);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);opacity:0;animation:abSparkle 6.5s ease-in-out infinite}
+html body #app .about-page.about-page .ab-sp-h1{top:14px;left:58%;animation-delay:.6s}
+html body #app .about-page.about-page .ab-sp-h2{top:58px;right:26%;width:10px;height:10px;animation-delay:2.6s}
+html body #app .about-page.about-page .ab-sp-h3{bottom:12px;left:18%;width:11px;height:11px;animation-delay:4.4s}
+html body #app .about-page.about-page .ab-sp-c1{top:16%;left:12%;width:11px;height:11px;animation-delay:1.2s}
+html body #app .about-page.about-page .ab-sp-c2{bottom:20%;right:12%;width:9px;height:9px;animation-delay:3.8s}
+html[data-theme="light"] body #app .about-page.about-page .ab-sp{background:linear-gradient(135deg,#f3d88a,#b88a2c)}
+@keyframes abSparkle{0%,62%,100%{opacity:0;transform:scale(.3) rotate(0)}74%{opacity:1;transform:scale(1.15) rotate(45deg)}88%{opacity:0;transform:scale(.5) rotate(90deg)}}
+
+/* ---------- HERO ---------- */
+html body #app .about-page.about-page .about-hero{position:relative;display:grid;gap:9px;padding:clamp(10px,2.4vw,20px) 0 clamp(10px,2vw,16px)!important;margin-bottom:2px}
+html body #app .about-page.about-page .about-hero::before{content:"";position:absolute;z-index:-1;left:-4%;top:-30px;width:62%;height:150%;background:radial-gradient(closest-side,var(--ab-royal),transparent 72%);opacity:.9;pointer-events:none;animation:abBreathe 7s ease-in-out infinite}
+html body #app .about-page.about-page .about-hero::after{content:"";position:relative;display:block;height:1px;margin-top:4px;background:linear-gradient(90deg,var(--ab-gold),rgba(227,194,126,.15) 60%,transparent);transform-origin:left center;animation:abRule 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
+html body #app .about-page.about-page .about-project-kicker{justify-self:start;display:inline-flex;align-items:center;gap:7px;padding:5px 13px;font-size:10.5px!important;font-weight:700;letter-spacing:.2em!important;color:var(--ab-gold)!important;border:1px solid var(--ab-bd);border-radius:999px;background:linear-gradient(90deg,rgba(227,194,126,.14),rgba(227,194,126,.03));animation:abRise .7s .05s cubic-bezier(.2,.7,.2,1) both}
+html body #app .about-page.about-page .about-hero h1{position:relative;margin:2px 0 0!important;padding-right:clamp(70px,16vw,150px);font-family:var(--gs-display,"Harry P",serif)!important;font-weight:400!important;font-size:clamp(34px,6.4vw,58px)!important;line-height:1.06!important;letter-spacing:.03em;color:var(--ab-head)!important;background:linear-gradient(180deg,#fff3c9 0%,#f0cf86 48%,#c5a15c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:abRise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+html[data-theme="light"] body #app .about-page.about-page .about-hero h1{background:linear-gradient(180deg,#8a6420,#5b4210);-webkit-background-clip:text;background-clip:text}
+html body #app .about-page.about-page .about-hero h1::after{content:none}
+html body #app .about-page.about-page .about-hero .lead{max-width:62ch!important;color:var(--ab-tx)!important;opacity:.92;animation:abRise .8s .28s cubic-bezier(.2,.7,.2,1) both}
+html body #app .about-page.about-page .about-hero .cv{max-width:100%;border-radius:14px;border:1px solid var(--ab-bd)}
+html body #app .about-page.about-page .ab-snitch{position:absolute;z-index:2;top:2px;right:0;width:clamp(84px,15vw,138px);pointer-events:none;filter:drop-shadow(0 0 10px var(--ab-glow));animation:abFloat 5.5s ease-in-out infinite}
+html body #app .about-page.about-page .ab-snitch svg{display:block;width:100%;height:auto;overflow:visible}
+html body #app .about-page.about-page .ab-wing{transform-box:fill-box;transform-origin:100% 60%;animation:abFlutter 1.7s ease-in-out infinite}
+html body #app .about-page.about-page .ab-wing-r{animation-delay:.04s}
+@keyframes abFloat{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(-6px,-9px,0) rotate(3deg)}}
+@keyframes abFlutter{0%,100%{transform:rotate(7deg) scaleY(.96)}50%{transform:rotate(-10deg) scaleY(1.04)}}
+@keyframes abBreathe{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes abRule{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes abRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+
+/* ---------- CARDS (shared) ---------- */
+html body #app .about-page.about-page .about-grid{gap:clamp(10px,1.6vw,16px)!important;margin:8px 0!important}
+html body #app .about-page.about-page .about-card,
+html body #app .about-page.about-page .about-legal{position:relative;overflow:hidden;border:1px solid var(--ab-bd)!important;border-radius:18px!important;background:var(--ab-card)!important;background-size:auto!important;color:var(--ab-tx);box-shadow:var(--ab-shadow),inset 0 1px 0 rgba(255,244,205,.08),inset 0 0 0 1px rgba(0,0,0,.2)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .35s ease}
+html[data-theme="light"] body #app .about-page.about-page .about-card,
+html[data-theme="light"] body #app .about-page.about-page .about-legal{box-shadow:var(--ab-shadow),inset 0 1px 0 #fff!important}
+/* golden top hairline + corner light */
+html body #app .about-page.about-page .about-card::before,
+html body #app .about-page.about-page .about-legal::before{content:"";position:absolute;inset:0 0 auto 0;width:auto;height:2px;z-index:2;background:linear-gradient(90deg,transparent,var(--ab-gold) 30%,#fff1c2 50%,var(--ab-gold) 70%,transparent);opacity:.55;transform:scaleX(.55);transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s ease;pointer-events:none}
+html body #app .about-page.about-page .about-card::after,
+html body #app .about-page.about-page .about-legal::after{content:"";position:absolute;z-index:0;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,var(--ab-violet),transparent 72%);opacity:.55;transition:opacity .4s ease,transform .6s ease;pointer-events:none}
+html body #app .about-page.about-page .about-card:hover,
+html body #app .about-page.about-page .about-card:focus-within{transform:translate3d(0,-4px,0);border-color:var(--ab-bd-h)!important;box-shadow:0 22px 40px -16px rgba(0,0,0,.7),0 0 32px -6px var(--ab-glow),inset 0 1px 0 rgba(255,244,205,.14)!important}
+html[data-theme="light"] body #app .about-page.about-page .about-card:hover,
+html[data-theme="light"] body #app .about-page.about-page .about-card:focus-within{box-shadow:0 20px 34px -16px rgba(120,90,30,.5),0 0 26px -6px var(--ab-glow),inset 0 1px 0 #fff!important}
+html body #app .about-page.about-page .about-card:hover::before,
+html body #app .about-page.about-page .about-card:focus-within::before{transform:scaleX(1);opacity:1}
+html body #app .about-page.about-page .about-card:hover::after{opacity:1;transform:translate3d(-14px,10px,0)}
+html body #app .about-page.about-page .about-card>*,
+html body #app .about-page.about-page .about-legal>*{position:relative;z-index:1}
+html body #app .about-page.about-page .about-card>.ab-sp{position:absolute}
+
+/* card header: icon + title on one row (keeps the page compact) */
+html body #app .about-page.about-page .about-card{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:13px;row-gap:7px;align-items:center;align-content:start;padding:clamp(15px,2.2vw,22px)!important}
+html body #app .about-page.about-page .about-card>*{grid-column:1/-1;min-width:0}
+html body #app .about-page.about-page .about-card>.about-icon{grid-column:1;grid-row:1}
+html body #app .about-page.about-page .about-card>h2,
+html body #app .about-page.about-page .about-card>.ab-kicker{grid-column:2}
+html body #app .about-page.about-page .about-card>h2{grid-row:1;align-self:center}
+html body #app .about-page.about-page .creator-team-section>.about-icon,
+html body #app .about-page.about-page .student-review-card>.about-icon{grid-row:1 / span 2}
+html body #app .about-page.about-page .creator-team-section>.ab-kicker,
+html body #app .about-page.about-page .student-review-card .student-review-kicker{grid-row:1;align-self:end}
+html body #app .about-page.about-page .creator-team-section>h2{grid-row:2;align-self:start}
+
+html body #app .about-page.about-page .about-card h2,
+html body #app .about-page.about-page .about-legal h2{margin:0!important;padding:0!important;background:none!important;font-family:var(--gs-display,"Harry P",serif);font-weight:400;letter-spacing:.03em;font-size:clamp(18px,2.3vw,23px)!important;line-height:1.3!important;color:var(--ab-head)!important;text-shadow:0 0 18px var(--ab-glow)}
+html[data-theme="light"] body #app .about-page.about-page .about-card h2,
+html[data-theme="light"] body #app .about-page.about-page .about-legal h2{text-shadow:none}
+html body #app .about-page.about-page .about-card p,
+html body #app .about-page.about-page .about-legal p{margin:0!important;font-size:13.5px!important;line-height:1.78!important;color:var(--ab-mut)!important}
+html body #app .about-page.about-page .ab-kicker,
+html body #app .about-page.about-page .student-review-kicker{display:block;font-size:10px!important;font-weight:700;letter-spacing:.24em!important;color:var(--ab-gold)!important}
+
+/* icon medallion */
+html body #app .about-page.about-page .about-card .about-icon{position:relative;display:grid!important;place-items:center;width:46px!important;height:46px!important;flex:none;margin:0!important;border-radius:15px!important;color:var(--ab-gold-l)!important;border:1px solid var(--ab-bd)!important;background:radial-gradient(circle at 30% 25%,rgba(255,244,205,.22),rgba(227,194,126,.08) 55%,rgba(20,16,48,.4))!important;box-shadow:0 0 18px -4px var(--ab-glow),inset 0 0 0 3px rgba(0,0,0,.18)!important;animation:abIconFloat 6s ease-in-out infinite!important}
+html body #app .about-page.about-page .about-card:nth-child(even) .about-icon{animation-delay:-2.4s!important}
+html body #app .about-page.about-page .about-card .about-icon svg{width:23px;height:23px;fill:none;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:1!important}
+html body #app .about-page.about-page .about-card .about-icon .cl-icon-wrap{width:23px;height:23px;max-width:none;max-height:none}
+html[data-theme="light"] body #app .about-page.about-page .about-card .about-icon{background:linear-gradient(135deg,#c9a24f,#8a6420)!important;color:#fff!important;border-color:rgba(138,100,32,.6)!important}
+html[data-theme="light"] body #app .about-page.about-page .about-card .about-icon svg{stroke:#fff!important}
+@keyframes abIconFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+
+/* scroll reveal — overrides site .rv timing, staggered per card */
+html.js body #app .about-page.about-page .rv{opacity:0;transform:translate3d(0,26px,0) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .35s ease}
+html.js body #app .about-page.about-page .rv.in,
+html.js body #app .about-page.about-page .rv.is-visible{opacity:1;transform:none}
+html.js body #app .about-page.about-page .about-hero.rv{opacity:1;transform:none;transition:none}
+html.js body #app .about-page.about-page .about-grid>.rv.in:hover,
+html.js body #app .about-page.about-page .about-grid>.rv.in:focus-within{transform:translate3d(0,-4px,0)}
+html body #app .about-page.about-page .about-grid>:nth-child(1){transition-delay:.05s,.05s,0s,0s}
+html body #app .about-page.about-page .about-grid>:nth-child(2){transition-delay:.15s,.15s,0s,0s}
+html body #app .about-page.about-page .about-grid>:nth-child(4){transition-delay:.08s,.08s,0s,0s}
+/* site rule disabled the reveal on this card; re-enable it (profiles animate separately) */
+html body #app .about-page.about-page .about-grid>.creator-team-section.rv{opacity:0!important;transform:translate3d(0,26px,0) scale(.985)!important;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .35s ease!important}
+html body #app .about-page.about-page .about-grid>.creator-team-section.rv.in{opacity:1!important;transform:none!important}
+
+/* ---------- PROJECT CREATORS ---------- */
+html body #app .about-page.about-page .creator-team-section{grid-column:1/-1;padding:clamp(16px,2.6vw,26px)!important;background:radial-gradient(ellipse 60% 70% at 50% 0%,var(--ab-royal),transparent 70%),var(--ab-card)!important;border-color:var(--ab-bd-h)!important;border-width:1px!important;border-radius:22px!important}
+html body #app .about-page.about-page .creator-team-section>p:not(.creator-note){max-width:62ch;font-size:13.5px!important}
+html body #app .about-page.about-page .creator-profiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(10px,2vw,20px)!important;margin:6px 0 2px!important;width:100%}
+html body #app .about-page.about-page .creator-profile{position:relative;isolation:isolate;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:0!important;padding:clamp(18px,2.6vw,28px) clamp(8px,1.6vw,18px) clamp(16px,2.2vw,24px)!important;text-align:center!important;border:1px solid var(--ab-bd)!important;border-radius:20px!important;overflow:hidden;background:linear-gradient(165deg,rgba(255,244,205,.07),rgba(255,244,205,.01) 40%,rgba(10,10,30,.28))!important;box-shadow:0 12px 28px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,244,205,.1)!important;opacity:1;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .4s ease!important;animation:none!important}
+html[data-theme="light"] body #app .about-page.about-page .creator-profile{background:linear-gradient(165deg,#fffefa,#f7eed6)!important;box-shadow:0 12px 26px -14px rgba(120,90,30,.45),inset 0 1px 0 #fff!important;border-color:var(--ab-bd)!important}
+html[data-theme="light"] body #app .about-page.about-page .creator-profile:nth-child(2){background:linear-gradient(165deg,#fffefa,#f7eed6)!important;border-color:var(--ab-bd)!important}
+html body #app .about-page.about-page .creator-profile::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--ab-glow),transparent 70%);transform:translate(-50%,-52%);opacity:.7;transition:opacity .4s ease;animation:none!important}
+html body #app .about-page.about-page .creator-profile::after{display:block!important;content:"";position:absolute;z-index:0;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--ab-gold),transparent);opacity:.7}
+html body #app .about-page.about-page .creator-profile:hover{transform:translate3d(0,-6px,0)!important;border-color:var(--ab-bd-h)!important;box-shadow:0 24px 40px -16px rgba(0,0,0,.75),0 0 34px -6px var(--ab-glow),inset 0 1px 0 rgba(255,244,205,.16)!important}
+html[data-theme="light"] body #app .about-page.about-page .creator-profile:hover{box-shadow:0 22px 36px -16px rgba(120,90,30,.5),0 0 28px -6px var(--ab-glow),inset 0 1px 0 #fff!important}
+html body #app .about-page.about-page .creator-profile:hover::before{opacity:1}
+
+/* portrait ring: 128px desktop, 96px mobile */
+html body #app .about-page.about-page .creator-avatar-ring{position:relative!important;display:block!important;width:clamp(120px,16vw,172px)!important;height:clamp(120px,16vw,172px)!important;flex:0 0 auto!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:0 0 28px -2px var(--ab-glow),0 10px 22px -8px rgba(0,0,0,.7)!important;animation:none!important;isolation:isolate;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+html body #app .about-page.about-page .creator-avatar-ring::before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;border-radius:50%!important;background:conic-gradient(from 0deg,#8a6420,#fff1c2,#e3c27e,#6f56d9,#e3c27e,#fff1c2,#8a6420)!important;animation:abSpin 14s linear infinite}
+html body #app .about-page.about-page .creator-avatar-ring::after{content:""!important;position:absolute!important;inset:5px!important;z-index:1!important;border-radius:50%!important;border:0!important;background:#0c0c22!important;box-shadow:inset 0 0 0 2px rgba(10,10,30,.6)}
+html[data-theme="light"] body #app .about-page.about-page .creator-avatar-ring::after{background:#fffaf0!important}
+html body #app .about-page.about-page .creator-avatar-ring img{position:absolute!important;inset:7px!important;width:calc(100% - 14px)!important;height:calc(100% - 14px)!important;max-width:none!important;z-index:2!important;border:0!important;border-radius:50%!important;object-fit:cover!important;object-position:center 30%!important;background:#1a1636!important;opacity:1!important;visibility:visible!important}
+html body #app .about-page.about-page .creator-avatar-ring .creator-avatar-fallback{position:absolute;inset:7px;z-index:1;display:grid;place-items:center;border-radius:50%;color:var(--ab-gold-l);font-weight:700;font-size:28px}
+html body #app .about-page.about-page .creator-avatar-ring.image-loaded .creator-avatar-fallback{display:none!important}
+html body #app .about-page.about-page .creator-profile:hover .creator-avatar-ring{transform:scale(1.045)}
+html body #app .about-page.about-page .creator-avatar-ring .ab-orbit{position:absolute;inset:-9px;z-index:3;border-radius:50%;pointer-events:none;animation:abSpin 9s linear infinite}
+html body #app .about-page.about-page .creator-avatar-ring .ab-orbit::before{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9dd,#e3c27e 60%,#b88a2c);box-shadow:0 0 10px 2px var(--ab-glow)}
+html body #app .about-page.about-page .creator-profile:nth-child(2) .ab-orbit{animation-direction:reverse;animation-duration:11s}
+html body #app .about-page.about-page .creator-profile .creator-spark{top:12px!important;right:14px!important;color:var(--ab-gold)!important}
+html body #app .about-page.about-page .creator-profile-meta{display:grid;justify-items:center;gap:5px;width:100%}
+html body #app .about-page.about-page .creator-profile-meta .ab-role-en{display:block;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ab-gold)}
+html body #app .about-page.about-page .creator-profile-meta h3{margin:0!important;font-family:var(--gs-display,"Harry P",serif)!important;font-weight:400!important;font-size:clamp(20px,3.2vw,36px)!important;line-height:1.2!important;letter-spacing:.03em;color:var(--ab-head)!important;text-shadow:0 0 18px var(--ab-glow);overflow-wrap:break-word}
+html[data-theme="light"] body #app .about-page.about-page .creator-profile-meta h3{color:#4a3510!important;text-shadow:none}
+html body #app .about-page.about-page .creator-profile-meta>span{display:inline-block;margin-top:2px;padding:4px 13px!important;font-size:11.5px!important;font-weight:600;letter-spacing:.02em;color:var(--ab-gold-l)!important;border:1px solid var(--ab-bd)!important;border-radius:999px;background:linear-gradient(90deg,rgba(227,194,126,.16),rgba(227,194,126,.05))!important}
+html[data-theme="light"] body #app .about-page.about-page .creator-profile-meta>span{color:#6b4d10!important;background:rgba(197,161,92,.16)!important}
+html body #app .about-page.about-page .creator-note{font-size:12px!important;text-align:center;align-self:center;opacity:.85;color:var(--ab-mut)!important}
+/* creator entrance: portraits pop in, staggered, when the section is revealed */
+html.js body #app .about-page.about-page .creator-team-section:not(.in) .creator-profile{opacity:0;transform:translate3d(0,22px,0) scale(.96)}
+html.js body #app .about-page.about-page .creator-team-section.in .creator-profile{animation:abProfileIn .9s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(.25s + var(--creator-delay,0ms))!important}
+html.js body #app .about-page.about-page .creator-team-section.in .creator-profile .creator-avatar-ring{animation:abPortraitIn 1s cubic-bezier(.2,.9,.25,1.15) both!important;animation-delay:calc(.45s + var(--creator-delay,0ms))!important}
+@keyframes abProfileIn{from{opacity:0;transform:translate3d(0,22px,0) scale(.96)}to{opacity:1;transform:none}}
+@keyframes abPortraitIn{from{opacity:0;transform:scale(.6) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes abSpin{to{transform:rotate(360deg)}}
+
+/* ---------- FEEDBACK + REVIEW FORMS ---------- */
+html body #app .about-page.about-page .feedback-form,
+html body #app .about-page.about-page .student-review-form{display:grid;gap:5px;width:100%}
+html body #app .about-page.about-page .feedback-label,
+html body #app .about-page.about-page .student-review-form>label,
+html body #app .about-page.about-page .feedback-form>label{margin:6px 0 0!important;font-size:12px!important;font-weight:600;letter-spacing:.03em;color:var(--ab-gold-l)!important;transition:color .25s ease,transform .25s ease}
+html body #app .about-page.about-page .student-review-form>label span{color:var(--ab-mut);font-weight:400}
+html body #app .about-page.about-page .feedback-form:focus-within>label:has(+ :focus),
+html body #app .about-page.about-page .student-review-form:focus-within>label:has(+ :focus){color:#fff1c2!important;transform:translate3d(2px,0,0)}
+html body #app .about-page.about-page .feedback-form input:not([tabindex="-1"]),
+html body #app .about-page.about-page .student-review-form input:not([tabindex="-1"]),
+html body #app .about-page.about-page .about-card textarea{display:block;width:100%;max-width:100%;margin:0!important;padding:11px 14px!important;font:inherit;font-size:13.5px!important;line-height:1.6;color:var(--ab-tx)!important;background:var(--ab-in-bg)!important;border:1px solid var(--ab-in-bd)!important;border-radius:13px!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.28);outline:0;transition:border-color .25s ease,box-shadow .3s ease,background-color .3s ease}
+html body #app .about-page.about-page .about-card textarea{min-height:104px;resize:vertical}
+html[data-theme="light"] body #app .about-page.about-page .feedback-form input:not([tabindex="-1"]),
+html[data-theme="light"] body #app .about-page.about-page .student-review-form input:not([tabindex="-1"]),
+html[data-theme="light"] body #app .about-page.about-page .about-card textarea{box-shadow:inset 0 1px 3px rgba(120,90,30,.15)}
+html body #app .about-page.about-page .about-card input::placeholder,
+html body #app .about-page.about-page .about-card textarea::placeholder{color:var(--ab-mut);opacity:.6}
+html body #app .about-page.about-page .feedback-form input:not([tabindex="-1"]):hover,
+html body #app .about-page.about-page .student-review-form input:not([tabindex="-1"]):hover,
+html body #app .about-page.about-page .about-card textarea:hover{border-color:var(--ab-bd-h)!important}
+html body #app .about-page.about-page .feedback-form input:not([tabindex="-1"]):focus,
+html body #app .about-page.about-page .student-review-form input:not([tabindex="-1"]):focus,
+html body #app .about-page.about-page .about-card textarea:focus{border-color:var(--ab-gold)!important;box-shadow:0 0 0 3px rgba(227,194,126,.2),0 0 22px -4px var(--ab-glow),inset 0 2px 8px rgba(0,0,0,.2)!important}
+html body #app .about-page.about-page .feedback-honey{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* status line */
+html body #app .about-page.about-page #feedbackStatus,
+html body #app .about-page.about-page #reviewStatus{min-height:1.2em;margin:2px 0 0!important;font-size:12.5px!important;color:var(--ab-gold-l)!important}
+html body #app .about-page.about-page #feedbackStatus:empty,
+html body #app .about-page.about-page #reviewStatus:empty{min-height:0}
+
+/* submit buttons */
+html body #app .about-page.about-page #sendFeedback,
+html body #app .about-page.about-page #sendReview{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:4px;padding:11px 20px;border:1px solid rgba(255,241,194,.55)!important;border-radius:14px!important;font-size:14px!important;font-weight:700;letter-spacing:.02em;color:var(--ab-btn-tx)!important;background:linear-gradient(135deg,#f5db9c 0%,#e3c27e 45%,#c5a15c 100%)!important;box-shadow:0 10px 22px -10px rgba(227,194,126,.7),inset 0 1px 0 rgba(255,255,255,.55)!important;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,filter .25s ease}
+html body #app .about-page.about-page #sendFeedback::after,
+html body #app .about-page.about-page #sendReview::after{content:"";position:absolute;z-index:-1;inset:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translate3d(0,0,0) skewX(-20deg);animation:abBtnSheen 5.5s ease-in-out infinite}
+html body #app .about-page.about-page #sendFeedback:hover:not(:disabled),
+html body #app .about-page.about-page #sendReview:hover:not(:disabled){transform:translate3d(0,-3px,0);filter:brightness(1.06);box-shadow:0 16px 28px -10px rgba(227,194,126,.8),0 0 26px -4px var(--ab-glow),inset 0 1px 0 rgba(255,255,255,.6)!important}
+html body #app .about-page.about-page #sendFeedback:active:not(:disabled),
+html body #app .about-page.about-page #sendReview:active:not(:disabled){transform:translate3d(0,0,0) scale(.985)}
+html body #app .about-page.about-page #sendFeedback:disabled,
+html body #app .about-page.about-page #sendReview:disabled{opacity:.6;cursor:progress}
+html body #app .about-page.about-page #sendFeedback:focus-visible,
+html body #app .about-page.about-page #sendReview:focus-visible,
+html body #app .about-page.about-page .review-star-picker button:focus-visible{outline:2px solid var(--ab-gold-l);outline-offset:3px}
+@keyframes abBtnSheen{0%,55%{transform:translate3d(0,0,0) skewX(-20deg)}100%{transform:translate3d(520%,0,0) skewX(-20deg)}}
+
+/* review card header (kicker / h2 / p flatten into the card grid) */
+html body #app .about-page.about-page .student-review-heading,
+html body #app .about-page.about-page .student-review-heading>div{display:contents}
+html body #app .about-page.about-page .student-review-card .student-review-kicker{grid-column:2!important;grid-row:1}
+html body #app .about-page.about-page .student-review-card .student-review-heading h2{grid-column:2!important;grid-row:2;align-self:start}
+html body #app .about-page.about-page .student-review-card .student-review-heading p{grid-column:1/-1!important;grid-row:3}
+html body #app .about-page.about-page .student-review-card .student-review-orbit{grid-column:auto!important;grid-row:auto}
+html body #app .about-page.about-page .student-review-orbit{position:absolute!important;top:16px;right:16px;width:16px!important;height:16px!important;flex:none;border:0!important;background:linear-gradient(135deg,#fff6d6,var(--ab-gold) 60%,#b88a2c)!important;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);font-size:0!important;color:transparent!important;animation:abSparkleLoop 4.5s ease-in-out infinite!important}
+html body #app .about-page.about-page .student-review-orbit *{display:none!important}
+@keyframes abSparkleLoop{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(60deg);opacity:1}}
+
+/* star rating */
+html body #app .about-page.about-page .review-rating-block{display:grid;justify-items:start;gap:6px;margin:2px 0 4px;padding:13px 15px;border:1px solid var(--ab-in-bd)!important;border-radius:16px!important;background:radial-gradient(ellipse at 20% 0,rgba(227,194,126,.12),transparent 65%),var(--ab-in-bg)!important}
+html body #app .about-page.about-page .review-field-title{font-size:12px!important;font-weight:600;letter-spacing:.04em;color:var(--ab-gold-l)!important}
+html body #app .about-page.about-page .review-star-picker{display:flex;align-items:center;gap:clamp(2px,1.2vw,8px);margin:0}
+html body #app .about-page.about-page .review-star-picker button{position:relative;display:grid;place-items:center;width:clamp(40px,11vw,52px);height:clamp(40px,11vw,48px);padding:0;font-size:clamp(25px,7vw,32px);line-height:1;color:rgba(190,185,210,.55)!important;background:transparent!important;border:1px solid transparent!important;border-radius:14px;cursor:pointer;filter:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1),color .2s ease,background-color .25s ease,border-color .25s ease,text-shadow .25s ease}
+html[data-theme="light"] body #app .about-page.about-page .review-star-picker button{color:rgba(138,109,52,.35)!important}
+html body #app .about-page.about-page .review-star-picker button:hover,
+html body #app .about-page.about-page .review-star-picker button:has(~ button:hover){color:var(--ab-gold)!important;background:rgba(227,194,126,.1)!important;text-shadow:0 0 14px var(--ab-glow)}
+html body #app .about-page.about-page .review-star-picker button:hover{transform:translate3d(0,-3px,0) scale(1.16) rotate(-6deg)!important;border-color:var(--ab-bd)!important}
+html body #app .about-page.about-page .review-star-picker button.selected{color:#f6c445!important;text-shadow:0 0 16px rgba(246,196,69,.65);filter:none;animation:abStarPop .45s cubic-bezier(.2,.9,.3,1.4)!important}
+html[data-theme="light"] body #app .about-page.about-page .review-star-picker button.selected{color:#c78a0a!important;text-shadow:0 0 12px rgba(199,138,10,.35)}
+html body #app .about-page.about-page .review-star-picker button[aria-pressed="true"]{border-color:var(--ab-bd)!important;background:rgba(227,194,126,.12)!important}
+@keyframes abStarPop{0%{transform:scale(.7) rotate(-20deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
+html body #app .about-page.about-page .review-rating-caption{margin:0!important;min-height:1.3em;font-size:12.5px!important;font-weight:600;color:var(--ab-gold-l)!important;transition:opacity .3s ease}
+
+/* ---------- Privacy / Terms ---------- */
+html body #app .about-page.about-page .about-legal{margin-top:clamp(10px,1.6vw,16px)!important;padding:clamp(15px,2.4vw,24px)!important;border-radius:18px!important}
+html body #app .about-page.about-page .about-legal h2{font-size:clamp(16px,2vw,19px)!important}
+html body #app .about-page.about-page .about-legal h2:not(:first-child){margin-top:16px!important;padding-top:14px!important;border-top:1px dashed var(--ab-bd)}
+html body #app .about-page.about-page .about-legal p{margin-top:7px!important;font-size:13px!important}
+
+/* ---------- responsive ---------- */
+@media(min-width:1100px){
+  html body #app .about-page.about-page .creator-profiles{max-width:880px;margin-inline:auto!important}
+}
+@media(max-width:640px){
+  html body #app .about-page.about-page>.ab-stars i:nth-child(n+11){display:none}
+  html body #app .about-page.about-page .about-hero h1{padding-right:84px}
+  html body #app .about-page.about-page .ab-snitch{width:78px}
+  html body #app .about-page.about-page .about-card .about-icon{width:40px!important;height:40px!important;border-radius:13px!important}
+  html body #app .about-page.about-page .about-card .about-icon svg{width:20px;height:20px}
+  html body #app .about-page.about-page .about-card{column-gap:11px}
+  html body #app .about-page.about-page .creator-profiles{gap:9px!important}
+  html body #app .about-page.about-page .creator-profile{padding:16px 6px 14px!important;gap:10px!important;border-radius:17px!important}
+  html body #app .about-page.about-page .creator-avatar-ring{width:124px!important;height:124px!important}
+  html body #app .about-page.about-page .creator-avatar-ring::after{inset:5px!important}
+  html body #app .about-page.about-page .creator-avatar-ring img{inset:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important}
+  html body #app .about-page.about-page .creator-profile-meta h3{font-size:clamp(17px,5.2vw,21px)!important}
+  html body #app .about-page.about-page .creator-profile-meta>span{font-size:10.5px!important;padding:3px 10px!important}
+  html body #app .about-page.about-page .creator-profile-meta .ab-role-en{font-size:9px;letter-spacing:.2em}
+  html body #app .about-page.about-page .creator-profile .creator-spark{top:8px!important;right:9px!important;font-size:12px}
+}
+@media(max-width:350px){
+  html body #app .about-page.about-page .creator-profiles{grid-template-columns:1fr!important}
+  html body #app .about-page.about-page .creator-avatar-ring{width:112px!important;height:112px!important}
+}
+@media(hover:none){
+  html body #app .about-page.about-page .about-card:hover,
+  html body #app .about-page.about-page .creator-profile:hover{transform:none!important}
+}
+
+/* ---------- reduced motion: everything calm, nothing hidden ---------- */
+@media(prefers-reduced-motion:reduce){
+  html body #app .about-page.about-page *,
+  html body #app .about-page.about-page *::before,
+  html body #app .about-page.about-page *::after{animation:none!important;transition:none!important}
+  html body #app .about-page.about-page>.ab-stars i{opacity:.55}
+  html body #app .about-page.about-page .ab-sp{opacity:.8}
+  html.js body #app .about-page.about-page .rv,
+  html.js body #app .about-page.about-page .about-grid>.creator-team-section.rv,
+  html.js body #app .about-page.about-page .creator-team-section:not(.in) .creator-profile{opacity:1!important;transform:none!important}
+}
+
+/* ---------- light-theme / legacy-rule cleanups ---------- */
+html body #app .about-page.about-page #sendFeedback,
+html body #app .about-page.about-page #sendReview{-webkit-text-fill-color:var(--ab-btn-tx)!important}
+html body #app .about-page.about-page #sendFeedback span,
+html body #app .about-page.about-page #sendReview span{color:inherit!important;-webkit-text-fill-color:inherit!important;opacity:.85}
+html body #app .about-page.about-page .about-card h2::after,
+html body #app .about-page.about-page .about-card h2::before,
+html body #app .about-page.about-page .about-legal h2::after{content:none!important;display:none!important}
+
+html body #app .about-page.about-page .creator-profile-meta>span{display:none!important}
+html body #app .about-page.about-page .creator-avatar-ring .creator-avatar-fallback{font-size:38px}

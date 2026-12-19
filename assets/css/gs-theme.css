@@ -13,11 +13,7 @@ body,button,input,select,textarea,.btn{font-family:var(--gs-body)}
 body{font-size:17px;line-height:1.65;letter-spacing:.005em}
 
 /* Display font: every heading level + common title/lead-in classes across tabs */
-h1,h2,h3,h4,h5,h6,.ttl,.sc-title,.gs-title,
-[class*="-title"]:not(input):not(canvas):not(svg),[class*="Title"]:not(input),
-[class*="-heading"],[class*="__title"],.sec-h,.page-title,.hero-title,.card-title,
-.modal h2,.modal h3,.qz-title,.sim-title,.arcade-title,.hub-title,.pf-brand-lock b,
-.stage-title,.lead-in,.tagline{
+h1,h2,h3,h4,h5,h6,.ttl,.sc-title,.gs-title,[class*="-title"]:not(input):not(canvas):not(svg),[class*="Title"]:not(input),[class*="-heading"],[class*="__title"],.sec-h,.page-title,.hero-title,.card-title,.modal h2,.modal h3,.qz-title,.sim-title,.arcade-title,.hub-title,.stage-title,.lead-in,.tagline{
  font-family:var(--gs-display);font-weight:400;letter-spacing:.035em;line-height:1.18;
  font-synthesis:none;text-rendering:optimizeLegibility}
 

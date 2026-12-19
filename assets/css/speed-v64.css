@@ -35,4 +35,4 @@
   #app .home-stats-grid .home-stat-card.in [data-count]{animation:none!important}}
 
 /* 4) Dark/Violet: sections stay rendered in place (same as Light) instead of being skipped until scrolled into view. */
-*:not(#a):not(#b):not(#c),.site-footer:not(#a):not(#b):not(#c){content-visibility:visible!important;contain-intrinsic-size:none!important}
+*:not(#a):not(#b):not(#c){content-visibility:visible!important;contain-intrinsic-size:none!important}
